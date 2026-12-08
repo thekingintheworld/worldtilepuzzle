@@ -31,4 +31,8 @@ Players are presented with a board of tiles containing Khmer consonants, vowels,
 * **Word Dictionary / Meaning Pop-up:** Displays definitions or pronunciation tips whenever a new word is cleared.
 * **Clean, Accessible UI:** Mobile-first interface using readable Khmer typography (e.g., Kantumruy Pro).
 
+<<<<<<< HEAD
 ---
+=======
+---
+>>>>>>> 7f98358 (add project README and development plan)
