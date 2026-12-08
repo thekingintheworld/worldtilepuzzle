@@ -1,38 +1,80 @@
-# worldtilepuzzle
+# Khmer Word Mahjong – Word Tile Puzzle
 
-# Khmer Word Mahjong 
+A mobile word-puzzle game designed to help learners improve their Khmer vocabulary, spelling, and understanding of Khmer character combinations through fun and interactive gameplay.
 
-A multi-level mobile word-puzzle game inspired by [Word Mahjong](https://play.google.com/store/apps/details?id=com.lunappstudio.wordmahjong&hl=en), designed to help students and learners test their Khmer vocabulary, master character combinations, and discover new words through engaging gameplay.
+Inspired by [Word Mahjong](https://play.google.com/store/apps/details?id=com.lunappstudio.wordmahjong&hl=en).
 
 ---
 
 ## 🎮 Gameplay Overview
 
-Players are presented with a board of tiles containing Khmer consonants, vowels, subscripts (*Cheung*), and syllables. 
+Players are presented with a board of tiles containing Khmer consonants, vowels, subscript consonants (*Cheung*), and syllables.
 
-* **Core Mechanic:** Find and match pairs of characters or valid combinations that form a complete Khmer word to clear them from the board.
-* **Win Condition:** Successfully match and clear all tile pairs on the board to advance to the next level.
-* **Progression:** Multi-level structure that scales in difficulty—starting from simple two-character words and progressing to complex compound words and idioms.
+### Core Gameplay
+- Find and match pairs of Khmer characters or valid combinations that form words.
+- Remove matched tiles from the board.
+- Continue matching until all pairs have been cleared.
+
+### Win Condition
+Clear all matching pairs on the board to complete the level and progress to the next challenge.
 
 ---
 
-## 🎯 Target Audience & Educational Goals
+## 🎯 Project Objectives
 
-* **Pupils & Students:** Reinforces Khmer spelling, consonant-vowel blending, and vocabulary retention outside the classroom.
-* **Language Enthusiasts:** Provides a fun, low-pressure way to explore and discover new Khmer words.
+- Help learners improve their Khmer vocabulary.
+- Practice Khmer spelling and character combinations.
+- Make Khmer language learning more enjoyable through gaming.
+- Promote Khmer language and culture through technology.
+
+---
+
+## 👥 Target Audience
+
+- **Pupils and Students:** Practice Khmer spelling and vocabulary.
+- **Language Learners:** Improve their understanding of Khmer characters and words.
+- **Khmer Language Enthusiasts:** Explore and discover new Khmer words through gameplay.
 
 ---
 
 ## ✨ Planned Features
 
-* **Progressive Level System:** Hundreds of curated levels categorized by difficulty and word themes.
-* **Khmer Script Logic:** Accurate tile-matching rules supporting Khmer consonants, dependent vowels, and subscript combinations.
-* **Hints & Shuffles:** In-game power-ups to assist players when stuck on challenging boards.
-* **Word Dictionary / Meaning Pop-up:** Displays definitions or pronunciation tips whenever a new word is cleared.
-* **Clean, Accessible UI:** Mobile-first interface using readable Khmer typography (e.g., Kantumruy Pro).
+| Feature | Description |
+|---|---|
+| Multi-Level System | Multiple levels with increasing difficulty. |
+| Khmer Character Tiles | Tiles containing consonants, vowels, and subscript consonants. |
+| Word Matching System | Match valid Khmer character combinations to form words. |
+| Tile Removal | Remove matched pairs from the board. |
+| Hint System | Help players when they get stuck. |
+| Shuffle System | Rearrange tiles to create new matching opportunities. |
+| Score and Progress Tracking | Track player scores and completed levels. |
+| Word Meaning | Display word meanings or explanations. |
+| User-Friendly Interface | Simple mobile-friendly design with readable Khmer fonts, such as Kantumruy Pro. |
 
-<<<<<<< HEAD
 ---
-=======
+
+## 📚 Educational Value
+
+Khmer Word Mahjong combines learning and entertainment. It encourages players to practice Khmer spelling, recognize character combinations, build vocabulary, and develop problem-solving skills.
+
 ---
->>>>>>> 7f98358 (add project README and development plan)
+
+## 📌 Project Information
+
+- **Project Name:** Khmer Word Mahjong
+- **Repository:** worldtilepuzzle
+- **Project Type:** Final Year Group Project
+- **Course:** IT Project Management
+- **Academic Year:** 2026–2027
+- **Semester:** 1
+- **Platform:** Mobile Application
+
+---
+
+## 🌱 Project Vision
+
+To make Khmer language learning more accessible and enjoyable through interactive technology while encouraging the younger generation to appreciate and preserve the Khmer language.
+
+---
+
+*Made with ❤️ to promote Khmer language learning through technology.*
