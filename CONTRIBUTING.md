@@ -92,13 +92,15 @@ Examples: `feat: add leaderboard page`, `fix: score not saving after level compl
 
 - Pull `dev` before starting new work.
 - Make sure the app runs before opening a PR.
+- Mobile (Flutter) changes: run `flutter analyze` and `flutter test` in `mobile/`.
+- Admin (Vue) changes: run `npm run type-check` in `admin/`.
 - Keep PRs small and focused on one task.
 - Link the GitHub issue you are working on.
 
 **Never**
 
 - Commit `.env` files, passwords or secrets (only `.env.example`).
-- Commit `node_modules/` or `dist/`.
+- Commit `node_modules/`, `dist/`, or Flutter `build/` / `.dart_tool/`.
 - Push to `main` or `dev` directly.
 - Change the database schema without a migration (TypeORM `synchronize` is off).
 
