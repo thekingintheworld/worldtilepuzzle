@@ -67,7 +67,7 @@ Khmer Word Mahjong combines learning and entertainment. It encourages players to
 - **Course:** IT Project Management
 - **Academic Year:** 2026–2027
 - **Semester:** 1
-- **Platform:** Mobile Application
+- **Platform:** Mobile application (players) + web admin page
 
 ---
 
@@ -79,11 +79,18 @@ To make Khmer language learning more accessible and enjoyable through interactiv
 
 ## 🛠️ Tech Stack
 
-| Part | Tech | Folder | Dev URL |
-|---|---|---|---|
-| Frontend | Vue 3 + Vite + Vue Router + Pinia + Axios (TypeScript) | `frontend/` | http://localhost:5173 |
-| Backend | NestJS + TypeORM (TypeScript) | `backend/` | http://localhost:3000/api |
-| Database | PostgreSQL 17 (Docker) | `docker-compose.yml` | localhost:5432 |
+| Part | Who uses it | Tech | Folder | Dev URL |
+|---|---|---|---|---|
+| Mobile app | Players | Flutter (Dart) + GetX + Dio | `mobile/` | Android emulator / phone |
+| Admin web | Admins (manage words, levels, users) | Vue 3 + Vite + Vue Router + Pinia + Axios (TypeScript) | `admin/` | http://localhost:5173 |
+| Backend API | Both apps | NestJS + TypeORM (TypeScript) | `backend/` | http://localhost:3000/api |
+| Database | Backend | PostgreSQL 17 (Docker) | `docker-compose.yml` | localhost:5432 |
+
+```
+mobile (Flutter) ─┐
+                  ├──> backend (NestJS, /api) ──> PostgreSQL
+admin  (Vue)    ──┘
+```
 
 ---
 
@@ -92,8 +99,11 @@ To make Khmer language learning more accessible and enjoyable through interactiv
 ### Requirements
 
 - Node.js 22 (version in `.nvmrc`; Vue tooling needs **22.18+**)
+- Flutter 3.38+ (stable) with Android Studio + an Android emulator (`flutter doctor` should show no errors for Android)
 - Docker Desktop (for PostgreSQL)
 - Git
+
+You only need the tools for the part you work on, plus the backend and database to test against.
 
 ### First-time setup
 
@@ -106,28 +116,46 @@ cd backend
 cp .env.example .env      # then edit values if needed
 npm install
 
-# 3. Frontend
-cd ../frontend
+# 3. Admin web
+cd ../admin
 npm install
+
+# 4. Mobile app
+cd ../mobile
+flutter pub get
 ```
 
-### Run the project (3 terminals)
+### Run the project
 
 ```bash
 docker compose up -d                 # database
-cd backend  && npm run start:dev     # API on :3000
-cd frontend && npm run dev           # web on :5173
+cd backend && npm run start:dev      # API on :3000
+cd admin   && npm run dev            # admin web on :5173
+cd mobile  && flutter run            # mobile app (start an emulator first)
 ```
 
-Open http://localhost:5173. The home page should show **Backend connected ✅** and **Database: connected ✅**.
+Both apps show **Backend connected ✅** and **Database: connected ✅** on the home screen when everything works.
 
-### How frontend and backend talk
+### How the apps talk to the backend
 
 - Every backend route starts with `/api` (set in `backend/src/main.ts`).
-- The frontend calls `/api/...` through the shared Axios instance in `frontend/src/services/api.ts`.
-- In development, Vite forwards `/api` to `http://localhost:3000` (proxy in `frontend/vite.config.ts`).
-- CORS in the backend allows `FRONTEND_URL` (default `http://localhost:5173`).
 - Health check: `GET /api/health` returns `{ "status": "ok", "database": "connected" }`.
+
+**Admin (Vue)**
+- Calls `/api/...` through the shared Axios instance in `admin/src/services/api.ts`.
+- In development, Vite forwards `/api` to `http://localhost:3000` (proxy in `admin/vite.config.ts`).
+- CORS in the backend allows `FRONTEND_URL` (default `http://localhost:5173`, the admin web).
+
+**Mobile (Flutter)**
+- Built with **GetX** (routes, state, dependency injection) and **Dio**. Folder layout: [mobile/README.md](mobile/README.md).
+- All backend calls go through one Dio client in `mobile/lib/app/data/providers/api_provider.dart`.
+- The JWT token is kept in secure storage (`mobile/lib/app/service/storage_service.dart`) and sent with every request.
+- The base URL (`ApiProvider.baseUrl`):
+  - Android emulator: `http://10.0.2.2:3000/api` (the emulator's name for your computer's localhost)
+  - iOS simulator: `http://localhost:3000/api`
+  - Real phone on the same Wi-Fi: use your computer's IP, e.g.
+    `flutter run --dart-define=API_URL=http://192.168.1.20:3000/api`
+- Plain `http://` is allowed only in debug builds (Android) and for local network (iOS).
 
 ### Database
 
