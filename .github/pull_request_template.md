@@ -12,17 +12,19 @@ Closes #<!-- issue number -->
 
 ## Area
 
-- [ ] Frontend (Vue)
+- [ ] Mobile app (Flutter)
+- [ ] Admin web (Vue)
 - [ ] Backend (NestJS)
 - [ ] Database (entities / migrations)
 
 ## Checklist
 
 - [ ] My branch is up to date with `dev` (`git pull origin dev`)
-- [ ] The app runs locally (frontend + backend + database)
+- [ ] The app runs locally (the app I changed + backend + database)
 - [ ] Backend tests pass (`cd backend && npm test`)
-- [ ] Frontend type-checks (`cd frontend && npm run type-check`)
-- [ ] I did **not** commit `.env`, `node_modules/` or `dist/`
+- [ ] Admin type-checks, if changed (`cd admin && npm run type-check`)
+- [ ] Mobile passes analyze and tests, if changed (`cd mobile && flutter analyze && flutter test`)
+- [ ] I did **not** commit `.env`, `node_modules/`, `dist/` or Flutter `build/`
 - [ ] This PR targets `dev` (not `main`)
 
 ## Screenshots (if UI changed)

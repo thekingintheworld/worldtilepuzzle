@@ -93,3 +93,4 @@ Keep this file at the root of the repository (or in `docs/`) and update it every
 | Date | Change | Why |
 |---|---|---|
 | 2026-11-02 | First plan | |
+| 2026-12-10 | Player app is now a Flutter mobile app (`mobile/`); the Vue app becomes the admin web page (`admin/`, was `frontend/`). Backend stays NestJS. | Teacher chose a mobile app with Flutter + NestJS; admin page stays web and can use Vue |
