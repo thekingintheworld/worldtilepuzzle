@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — Khmer Word Mahjong</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-angkor-red': '#8B1E1E',
+        'temple-gold': '#C9A227',
+        'parchment-cream': '#F8F1E3',
+        'dark-brown': '#3B2A1A',
+        'jade-green': '#2E7D5B',
+        'soft-red': '#C0392B',
+        'muted-grey': '#9E9488',
+        'primary': '#8B1E1E',
+        'on-primary': '#F8F1E3',
+        'primary-hover': '#680109',
+        'primary-container': '#FFEDEB',
+        'on-primary-container': '#410003',
+        'accent': '#C9A227',
+        'accent-tint': '#FFEFCE',
+        'accent-text': '#755B00',
+        'surface': '#F8F1E3',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#FBEFE1',
+        'on-surface': '#3B2A1A',
+        'on-surface-muted': '#655D53',
+        'outline': '#D0C5B8',
+        'outline-variant': '#EDE1D3',
+        'success': '#2E7D5B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4ED',
+        'on-success-container': '#003824',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#8E130C',
+        'muted': '#9E9488',
+        'on-muted': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kantumruy Pro"', 'sans-serif'],
+        'headline': ['"Kantumruy Pro"', 'sans-serif'],
+        'title': ['"Kantumruy Pro"', 'sans-serif'],
+        'body': ['"Kantumruy Pro"', 'sans-serif'],
+        'label': ['"Kantumruy Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[1024px] bg-surface flex flex-col items-center justify-center p-gutter-xl relative overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle Khmer kbach corner ornaments (temple gold at low opacity) -->
+    <svg aria-hidden="true" class="pointer-events-none absolute top-0 left-0 w-48 h-48 text-accent opacity-15" viewBox="0 0 200 200" fill="none">
+      <path d="M0 0 H160 C120 12 96 32 80 64 C64 32 40 16 0 16 Z" fill="currentColor"></path>
+      <path d="M0 24 H120 C90 36 72 52 60 80 C48 56 28 40 0 40 Z" stroke="currentColor" stroke-width="1.5"></path>
+      <circle cx="28" cy="28" r="6" stroke="currentColor" stroke-width="1.5"></circle>
+      <path d="M16 72 Q36 52 56 72 Q36 92 16 72 Z" stroke="currentColor" stroke-width="1.5"></path>
+    </svg>
+    <svg aria-hidden="true" class="pointer-events-none absolute bottom-0 right-0 w-48 h-48 text-accent opacity-15 rotate-180" viewBox="0 0 200 200" fill="none">
+      <path d="M0 0 H160 C120 12 96 32 80 64 C64 32 40 16 0 16 Z" fill="currentColor"></path>
+      <path d="M0 24 H120 C90 36 72 52 60 80 C48 56 28 40 0 40 Z" stroke="currentColor" stroke-width="1.5"></path>
+      <circle cx="28" cy="28" r="6" stroke="currentColor" stroke-width="1.5"></circle>
+      <path d="M16 72 Q36 52 56 72 Q36 92 16 72 Z" stroke="currentColor" stroke-width="1.5"></path>
+    </svg>
+
+    <!-- Subtle top kbach border line -->
+    <div aria-hidden="true" class="absolute top-0 inset-x-0 h-1 bg-primary"></div>
+
+    <!-- Centered Admin Login Card -->
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative z-10 bg-surface-card text-on-surface rounded-lg border border-outline-variant p-gutter-xl shadow-[0_8px_28px_-6px_rgba(59,42,26,0.08)] max-w-md w-full flex flex-col gap-gutter-lg">
+      <!-- Subtle gold kbach hairline accent inside card top -->
+      <div aria-hidden="true" class="flex items-center gap-gutter-sm">
+        <span class="h-px flex-1 bg-outline-variant"></span>
+        <svg class="w-6 h-3 text-accent" viewBox="0 0 36 16" fill="none">
+          <path d="M18 1 L23 8 L18 15 L13 8 Z" stroke="currentColor" stroke-width="1.5" fill="none"></path>
+          <path d="M2 8 H11 M25 8 H34" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+        </svg>
+        <span class="h-px flex-1 bg-outline-variant"></span>
+      </div>
+
+      <!-- Brand Logo & Header -->
+      <header class="flex flex-col items-center text-center gap-gutter-md">
+        <!-- Game Logo: Mini ivory Khmer Mahjong tiles + Brand lockup -->
+        <div class="flex items-center gap-gutter-sm" aria-label="Khmer Word Mahjong Logo">
+          <div class="flex items-center gap-gutter-xs">
+            <div class="w-10 h-12 rounded bg-surface-card border border-accent shadow-[0_3px_0_0_#D0C5B8] flex items-center justify-center">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">សា</span>
+            </div>
+            <div class="w-10 h-12 rounded bg-surface-card border border-accent shadow-[0_3px_0_0_#D0C5B8] flex items-center justify-center">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">លា</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-accent-text uppercase tracking-wider">
+            Khmer Word Mahjong
+          </p>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+            Admin Login
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            Sign in to manage Khmer words, levels, and player accounts.
+          </p>
+        </div>
+      </header>
+
+      <!-- Error State Banner -->
+      <div id="login-error-alert" role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="flex items-start gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-error-container border border-error text-on-error-container">
+        <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-error" aria-hidden="true">error</span>
+        <span id="login-error-text" data-design-text-token="body-md" class="font-body text-body-md flex-1">
+          You do not have admin access
+        </span>
+        <button id="dismiss-error-btn" type="button" aria-label="Dismiss error" class="p-gutter-xs rounded text-on-error-container hover:bg-surface-card transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="admin-login-form" class="flex flex-col gap-gutter-md" novalidate>
+        <!-- Email or phone number -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+            Email or phone number
+          </span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-3 text-on-surface-muted pointer-events-none flex items-center">
+              <span class="material-symbols-outlined text-[20px]">person</span>
+            </span>
+            <input id="login-identifier" name="identifier" type="text" autocomplete="username" value="sereyvath@khmerwordmahjong.com" placeholder="sereyvath@khmerwordmahjong.com or +855 12 345 678" class="w-full pl-10 pr-gutter-md py-gutter-sm min-h-[44px] rounded bg-surface-card border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none transition-colors duration-state-change ease-state-change">
+          </div>
+        </label>
+
+        <!-- Password -->
+        <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">
+            Password
+          </span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-3 text-on-surface-muted pointer-events-none flex items-center">
+              <span class="material-symbols-outlined text-[20px]">lock</span>
+            </span>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" value="••••••••••••" placeholder="Enter your password" class="w-full pl-10 pr-11 py-gutter-sm min-h-[44px] rounded bg-surface-card border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none transition-colors duration-state-change ease-state-change">
+            <button id="toggle-password-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Show password" class="absolute right-1.5 inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change ease-state-change">
+              <span id="toggle-password-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <!-- Primary Submit Button -->
+        <div class="pt-gutter-xs">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary font-label hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Log in</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Subtle Footer -->
+      <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+          ល្បែងផ្គុំពាក្យខ្មែរ · Admin Portal
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent-text">
+          Role-restricted
+        </span>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('admin-login-form');
+      var errorAlert = document.getElementById('login-error-alert');
+      var errorText = document.getElementById('login-error-text');
+      var dismissBtn = document.getElementById('dismiss-error-btn');
+      var identifierInput = document.getElementById('login-identifier');
+      var passwordInput = document.getElementById('login-password');
+      var togglePasswordBtn = document.getElementById('toggle-password-btn');
+      var togglePasswordIcon = document.getElementById('toggle-password-icon');
+
+      if (togglePasswordBtn && passwordInput && togglePasswordIcon) {
+        togglePasswordBtn.addEventListener('click', function () {
+          var isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          togglePasswordIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          togglePasswordBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+      }
+
+      if (dismissBtn && errorAlert) {
+        dismissBtn.addEventListener('click', function () {
+          errorAlert.setAttribute('hidden', '');
+        });
+      }
+
+      if (form && errorAlert && errorText) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var val = (identifierInput.value || '').trim().toLowerCase();
+          if (!val || !(passwordInput.value || '').trim()) {
+            errorText.textContent = 'Please enter both email or phone number and password.';
+            errorAlert.removeAttribute('hidden');
+            return;
+          }
+          if (!val.includes('admin')) {
+            errorText.textContent = 'You do not have admin access';
+            errorAlert.removeAttribute('hidden');
+            return;
+          }
+          errorAlert.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M12 – Profile · Khmer Word Mahjong</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B1E1E',
+        'on-primary': '#F8F1E3',
+        'primary-container': '#FFDAD6',
+        'on-primary-container': '#410003',
+        'accent': '#C9A227',
+        'on-accent': '#241A00',
+        'gold-surface': '#FFEFCE',
+        'on-gold-surface': '#3D2E00',
+        'surface': '#F8F1E3',
+        'on-surface': '#3B2A1A',
+        'surface-container-lowest': '#FFFDF8',
+        'surface-container-low': '#F3E9D6',
+        'surface-container': '#EDE0C8',
+        'surface-container-high': '#E4D3B5',
+        'on-surface-variant': '#705A47',
+        'outline': '#9E9488',
+        'outline-variant': '#D4C5AE',
+        'success': '#2E7D5B',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDB',
+        'on-success-container': '#002113',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410000',
+        'ice-surface': '#E3F3FF',
+        'on-ice-surface': '#003549',
+        'ice-border': '#7AB2D2',
+        'locked-surface': '#DDD5C7',
+        'on-locked-surface': '#5C5349',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kantumruy Pro"', 'sans-serif'],
+        'headline': ['"Kantumruy Pro"', 'sans-serif'],
+        'title': ['"Kantumruy Pro"', 'sans-serif'],
+        'tile': ['"Kantumruy Pro"', 'sans-serif'],
+        'body': ['"Kantumruy Pro"', 'sans-serif'],
+        'label': ['"Kantumruy Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'tile-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tile-select': '120ms',
+        'card-enter': '220ms',
+      },
+      transitionDelay: {
+        'tile-select': '0ms',
+        'card-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tile-select': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-lg p-lg pb-xl">
+
+      <!-- Player Identity Card -->
+      <section aria-label="Player profile" class="relative rounded-xl bg-surface-container-lowest border-2 border-accent p-lg shadow-sm flex flex-col gap-md overflow-hidden">
+        <!-- Subtle Kbach corner accent -->
+        <svg class="pointer-events-none absolute top-2 right-2 w-8 h-8 text-accent/50 -scale-x-100" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M4 22C4 11 11 4 22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="9" cy="9" r="2" fill="currentColor"></circle>
+        </svg>
+
+        <div class="flex items-center gap-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAuoO-0nWjbFuQA3mjPaqAhwarEOEADM1jhIarMEkeQfF0_OzLlQD3eZVjOi3S9E-mGe0DqhoB5hoB2P67M0T45KHmc0EyIJGYC53qRW8M_NGWhOcKKdhWlTCfll4z4NKAHRVZSz15hrmap03Oyj9L0UMbcvmaFRqCeksUEMcymCv83LtT-Dx1bVBk2GgrpfFLyAjKF_8FKG3VFlA50WwV8B281MYCFx2UZjO2r9U0d-qxFKIcMSo" alt="Sereyvath profile avatar" class="w-16 h-16 rounded-full object-cover border-2 border-accent shrink-0">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Sereyvath</h1>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">+855 12 345 678</span>
+            <span class="inline-flex items-center self-start gap-xs rounded-full bg-gold-surface text-on-gold-surface border border-accent px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-sm text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+              <span>Khmer Explorer</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Rank Progress Bar -->
+        <div class="flex flex-col gap-xs pt-xs border-t border-outline-variant/60">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Rank progress</span>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">42 / 48</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-surface-container overflow-hidden" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="48" aria-label="42 of 48 words to the next rank">
+            <div class="h-full w-10/12 rounded-full bg-accent"></div>
+          </div>
+          <p class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+            42 / 48 – 6 more words to the next rank
+          </p>
+        </div>
+      </section>
+
+      <!-- Stats Cards -->
+      <section aria-label="Player statistics" class="flex flex-col gap-sm">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Your Stats</h2>
+
+        <div class="grid grid-cols-3 gap-sm items-stretch">
+          <div class="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-md flex flex-col items-center justify-center text-center gap-xs">
+            <span class="material-symbols-outlined text-headline-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">18</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total stars</span>
+          </div>
+
+          <div class="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-md flex flex-col items-center justify-center text-center gap-xs">
+            <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">menu_book</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">42</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Words learned</span>
+          </div>
+
+          <div class="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-md flex flex-col items-center justify-center text-center gap-xs">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">bolt</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">x3</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Best combo</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-sm items-stretch">
+          <div class="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-md flex items-center gap-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-gold-surface text-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">5 days</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Daily streak</span>
+            </div>
+          </div>
+
+          <div class="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-md flex items-center gap-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary-container text-on-primary-container shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">7 / 12</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Levels cleared</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievements Grid -->
+      <section aria-label="Achievements" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Achievements</h2>
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">4 of 7 earned</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-sm items-stretch">
+          <!-- 1. First 25 Words (Earned) -->
+          <div class="h-full rounded-lg bg-gold-surface border border-accent p-sm flex flex-col items-center justify-center text-center gap-xs">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent text-on-accent">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_stories</span>
+            </span>
+            <span class="font-label text-label-sm text-on-gold-surface" data-design-text-token="label-sm">First 25 Words</span>
+          </div>
+
+          <!-- 2. Word Collector (Locked) -->
+          <div class="h-full rounded-lg bg-locked-surface/60 border border-outline-variant p-sm flex flex-col items-center justify-center text-center gap-xs">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-locked-surface text-on-locked-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            </span>
+            <span class="font-label text-label-sm text-on-locked-surface" data-design-text-token="label-sm">Word Collector</span>
+          </div>
+
+          <!-- 3. Speed Matcher (Earned) -->
+          <div class="h-full rounded-lg bg-gold-surface border border-accent p-sm flex flex-col items-center justify-center text-center gap-xs">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent text-on-accent">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">speed</span>
+            </span>
+            <span class="font-label text-label-sm text-on-gold-surface" data-design-text-token="label-sm">Speed Matcher</span>
+          </div>
+
+          <!-- 4. On Fire (Earned) -->
+          <div class="h-full rounded-lg bg-gold-surface border border-accent p-sm flex flex-col items-center justify-center text-center gap-xs">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent text-on-accent">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            </span>
+            <span class="font-label text-label-sm text-on-gold-surface" data-design-text-token="label-sm">On Fire</span>
+          </div>
+
+          <!-- 5. Flawless (Locked) -->
+          <div class="h-full rounded-lg bg-locked-surface/60 border border-outline-variant p-sm flex flex-col items-center justify-center text-center gap-xs">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-locked-surface text-on-locked-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            </span>
+            <span class="font-label text-label-sm text-on-locked-surface" data-design-text-token="label-sm">Flawless</span>
+          </div>
+
+          <!-- 6. Every Day (Earned) -->
+          <div class="h-full rounded-lg bg-gold-surface border border-accent p-sm flex flex-col items-center justify-center text-center gap-xs">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent text-on-accent">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_today</span>
+            </span>
+            <span class="font-label text-label-sm text-on-gold-surface" data-design-text-token="label-sm">Every Day</span>
+          </div>
+
+          <!-- 7. Star Master (Locked) -->
+          <div class="h-full rounded-lg bg-locked-surface/60 border border-outline-variant p-sm flex flex-col items-center justify-center text-center gap-xs">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-locked-surface text-on-locked-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            </span>
+            <span class="font-label text-label-sm text-on-locked-surface" data-design-text-token="label-sm">Star Master</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Log out button -->
+      <div class="pt-xs">
+        <!-- COMPONENT: button-secondary -->
+        <a href="../login/Login.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-sm rounded-full bg-surface-container-lowest text-on-surface border-2 border-accent px-xl py-md hover:bg-gold-surface active:scale-95 transition-transform duration-tile-select ease-tile-select focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">logout</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Log out</span>
+        </a>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="Main navigation" class="sticky bottom-0 z-20 w-full bg-surface-container-lowest border-t border-outline-variant px-md py-sm">
+      <ul class="grid grid-cols-4 items-center gap-xs">
+        <li>
+          <a href="../home/Home.html" class="flex flex-col items-center gap-xs py-xs rounded-md text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="../level-select/LevelSelect.html" class="flex flex-col items-center gap-xs py-xs rounded-md text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">grid_view</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Levels</span>
+          </a>
+        </li>
+        <li>
+          <a href="../vocabulary/Vocabulary.html" class="flex flex-col items-center gap-xs py-xs rounded-md text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Vocabulary</span>
+          </a>
+        </li>
+        <li>
+          <a href="Profile.html" aria-current="page" class="flex flex-col items-center gap-xs py-xs rounded-md text-primary">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,774 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Words — Khmer Word Mahjong Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-angkor-red': '#8B1E1E',
+        'temple-gold': '#C9A227',
+        'parchment-cream': '#F8F1E3',
+        'dark-brown': '#3B2A1A',
+        'jade-green': '#2E7D5B',
+        'soft-red': '#C0392B',
+        'muted-grey': '#9E9488',
+        'primary': '#8B1E1E',
+        'on-primary': '#F8F1E3',
+        'primary-hover': '#680109',
+        'primary-container': '#FFEDEB',
+        'on-primary-container': '#410003',
+        'accent': '#C9A227',
+        'accent-tint': '#FFEFCE',
+        'accent-text': '#755B00',
+        'surface': '#F8F1E3',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#FBEFE1',
+        'on-surface': '#3B2A1A',
+        'on-surface-muted': '#655D53',
+        'outline': '#D0C5B8',
+        'outline-variant': '#EDE1D3',
+        'success': '#2E7D5B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4ED',
+        'on-success-container': '#003824',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#8E130C',
+        'muted': '#9E9488',
+        'on-muted': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kantumruy Pro"', 'sans-serif'],
+        'headline': ['"Kantumruy Pro"', 'sans-serif'],
+        'title': ['"Kantumruy Pro"', 'sans-serif'],
+        'body': ['"Kantumruy Pro"', 'sans-serif'],
+        'label': ['"Kantumruy Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar (identical shell to A2) -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-surface-card border-r border-outline-variant flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Lockup -->
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-xs shrink-0" aria-hidden="true">
+            <div class="w-8 h-9 rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] flex items-center justify-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">សា</span>
+            </div>
+            <div class="w-8 h-9 rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] flex items-center justify-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">លា</span>
+            </div>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">Khmer Mahjong</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent-text">Admin Portal</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#words" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Words</span>
+          </a>
+          <a href="#levels" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">layers</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Levels</span>
+          </a>
+          <a href="#users" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Users</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Log Out Action -->
+      <div class="pt-gutter-md border-t border-outline-variant">
+        <a href="#logout" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar (identical shell to A2) -->
+      <header class="h-16 bg-surface-card border-b border-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-md shrink-0">
+        <div class="flex items-center gap-gutter-sm">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Words</h1>
+          <span aria-hidden="true" class="text-outline">·</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">120 Khmer vocabulary pairs</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex flex-col items-end">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Sereyvath</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Administrator</span>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-accent-tint border border-accent flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent-text">SV</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Search, Tier Filter & Add Word Bar -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm flex-1 min-w-[320px]">
+            <!-- Search Bar -->
+            <div class="relative flex items-center w-80">
+              <span aria-hidden="true" class="absolute left-3 text-on-surface-muted pointer-events-none flex items-center">
+                <span class="material-symbols-outlined text-[20px]">search</span>
+              </span>
+              <input id="word-search" type="search" aria-label="Search words" placeholder="Search Khmer word, meaning, or romanization" class="w-full pl-10 pr-gutter-md py-gutter-sm min-h-[44px] rounded bg-surface-card border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none transition-colors duration-state-change ease-state-change">
+            </div>
+
+            <!-- Filter by Tier -->
+            <div class="flex items-center gap-gutter-xs bg-surface-card border border-outline-variant rounded p-gutter-xs" role="group" aria-label="Filter by tier">
+              <button type="button" data-tier-filter="all" class="tier-filter-btn px-gutter-md py-gutter-xs rounded bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">All</span>
+              </button>
+              <button type="button" data-tier-filter="1" class="tier-filter-btn px-gutter-md py-gutter-xs rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Tier 1</span>
+              </button>
+              <button type="button" data-tier-filter="2" class="tier-filter-btn px-gutter-md py-gutter-xs rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Tier 2</span>
+              </button>
+              <button type="button" data-tier-filter="3" class="tier-filter-btn px-gutter-md py-gutter-xs rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Tier 3</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="open-add-word-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary font-label hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add word</span>
+          </button>
+        </section>
+
+        <!-- Words Table Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card text-on-surface rounded-lg border border-outline-variant shadow-[0_8px_28px_-6px_rgba(59,42,26,0.08)] flex flex-col overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-subtle">
+                  <th class="py-gutter-md px-gutter-lg">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Khmer word</span>
+                  </th>
+                  <th class="py-gutter-md px-gutter-md">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Piece 1</span>
+                  </th>
+                  <th class="py-gutter-md px-gutter-md">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Piece 2</span>
+                  </th>
+                  <th class="py-gutter-md px-gutter-md">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Meaning</span>
+                  </th>
+                  <th class="py-gutter-md px-gutter-md">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Romanization</span>
+                  </th>
+                  <th class="py-gutter-md px-gutter-md">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Tier</span>
+                  </th>
+                  <th class="py-gutter-md px-gutter-lg text-right">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="words-table-body" class="divide-y divide-outline-variant">
+                <tr data-tier="1">
+                  <td class="py-gutter-sm px-gutter-lg">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">សាលា</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">សា</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">លា</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">School</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">saa-laa</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Tier 1</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" aria-label="Edit សាលា" class="edit-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Delete សាលា" class="delete-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-error hover:bg-error-container transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-tier="2">
+                  <td class="py-gutter-sm px-gutter-lg">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">ប្រមូល</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">ប្រ</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">មូល</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Collect</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">bra-moul</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-accent-tint text-accent-text font-label text-label-sm">Tier 2</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" aria-label="Edit ប្រមូល" class="edit-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Delete ប្រមូល" class="delete-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-error hover:bg-error-container transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-tier="1">
+                  <td class="py-gutter-sm px-gutter-lg">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">ផ្លែឈើ</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">ផ្លែ</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">ឈើ</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Fruit</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">plae-chheu</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Tier 1</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" aria-label="Edit ផ្លែឈើ" class="edit-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Delete ផ្លែឈើ" class="delete-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-error hover:bg-error-container transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-tier="2">
+                  <td class="py-gutter-sm px-gutter-lg">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">ទឹកដោះ</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">ទឹក</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">ដោះ</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Milk</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">teuk-doh</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-accent-tint text-accent-text font-label text-label-sm">Tier 2</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" aria-label="Edit ទឹកដោះ" class="edit-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Delete ទឹកដោះ" class="delete-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-error hover:bg-error-container transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-tier="2">
+                  <td class="py-gutter-sm px-gutter-lg">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">ភាសា</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">ភា</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">សា</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Language</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">phea-saa</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-accent-tint text-accent-text font-label text-label-sm">Tier 2</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" aria-label="Edit ភាសា" class="edit-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Delete ភាសា" class="delete-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-error hover:bg-error-container transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-tier="3">
+                  <td class="py-gutter-sm px-gutter-lg">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">សៀវភៅ</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">សៀវ</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">ភៅ</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Book</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">siev-phov</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Tier 3</span>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" aria-label="Edit សៀវភៅ" class="edit-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Delete សៀវភៅ" class="delete-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-error hover:bg-error-container transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-tier="3">
+                  <td class="py-gutter-xs px-gutter-lg">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">ស្អាត</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">ស្អា</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">◌ត</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Clean / Pretty</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">sa-aat</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Tier 3</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" aria-label="Edit ស្អាត" class="edit-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Delete ស្អាត" class="delete-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-error hover:bg-error-container transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-tier="1">
+                  <td class="py-gutter-xs px-gutter-lg">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">កីឡា</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">កី</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">ឡា</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Sport</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">kei-laa</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Tier 1</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" aria-label="Edit កីឡា" class="edit-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Delete កីឡា" class="delete-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-error hover:bg-error-container transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-tier="2">
+                  <td class="py-gutter-xs px-gutter-lg">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">ភ្នំពេញ</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">ភ្នំ</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">ពេញ</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Phnom Penh</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">phnom-penh</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-accent-tint text-accent-text font-label text-label-sm">Tier 2</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" aria-label="Edit ភ្នំពេញ" class="edit-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Delete ភ្នំពេញ" class="delete-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-error hover:bg-error-container transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr data-tier="3">
+                  <td class="py-gutter-xs px-gutter-lg">
+                    <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">ប្រទេស</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">ប្រ</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="inline-flex items-center justify-center min-w-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] font-body text-body-md text-on-surface">ទេស</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Country</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">bra-tes</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-md">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Tier 3</span>
+                  </td>
+                  <td class="py-gutter-xs px-gutter-lg text-right">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" aria-label="Edit ប្រទេស" class="edit-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="Delete ប្រទេស" class="delete-word-btn inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-error hover:bg-error-container transition-colors duration-state-change ease-state-change">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+              Showing 1–10 of 120 words
+            </span>
+            <nav aria-label="Pagination" class="flex items-center gap-gutter-xs">
+              <button type="button" disabled class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface-muted opacity-60 cursor-not-allowed">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Previous</span>
+              </button>
+              <button type="button" aria-current="page" class="w-9 h-9 rounded bg-primary text-on-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">1</span>
+              </button>
+              <button type="button" class="w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-subtle">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">2</span>
+              </button>
+              <button type="button" class="w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-subtle">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">3</span>
+              </button>
+              <span data-design-text-token="body-sm" class="px-gutter-xs font-body text-body-sm text-on-surface-muted">…</span>
+              <button type="button" class="w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-subtle">
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">12</span>
+              </button>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded border border-outline-variant text-on-surface hover:bg-surface-subtle">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Next</span>
+              </button>
+            </nav>
+          </footer>
+        </article>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Word Modal (hidden by default; opens on Add word / Edit click) -->
+  <div id="word-modal" hidden class="fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-gutter-xl" role="dialog" aria-modal="true" aria-labelledby="word-modal-title">
+    <article class="bg-surface-card text-on-surface rounded-lg border border-outline-variant p-gutter-xl shadow-[0_8px_28px_-6px_rgba(59,42,26,0.16)] max-w-lg w-full flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+        <h2 id="word-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Add word</h2>
+        <button id="close-word-modal-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Live Ivory Tile Preview -->
+      <div class="bg-surface rounded-md border border-outline-variant p-gutter-md flex flex-col items-center gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Live tile preview</span>
+        <div class="flex items-center gap-gutter-sm">
+          <div class="min-w-[56px] h-14 px-gutter-sm rounded bg-surface-card border border-accent shadow-[0_3px_0_0_#D0C5B8] flex items-center justify-center">
+            <span id="preview-piece-1" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">សា</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-accent-text">+</span>
+          <div class="min-w-[56px] h-14 px-gutter-sm rounded bg-surface-card border border-accent shadow-[0_3px_0_0_#D0C5B8] flex items-center justify-center">
+            <span id="preview-piece-2" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">លា</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface-muted">=</span>
+          <span id="preview-full-word" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">សាលា</span>
+        </div>
+      </div>
+
+      <!-- Mismatch Warning -->
+      <div id="piece-mismatch-warning" hidden role="alert" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-error-container border border-error text-on-error-container">
+        <span class="material-symbols-outlined text-[20px] text-error shrink-0" aria-hidden="true">warning</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">Piece 1 + Piece 2 does not equal the Khmer word.</span>
+      </div>
+
+      <form id="word-modal-form" class="grid grid-cols-2 gap-gutter-md">
+        <label class="col-span-2 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Khmer word</span>
+          <input id="input-khmer-word" type="text" value="សាលា" class="w-full px-gutter-md py-gutter-sm min-h-[44px] rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Piece 1</span>
+          <input id="input-piece-1" type="text" value="សា" class="w-full px-gutter-md py-gutter-sm min-h-[44px] rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Piece 2</span>
+          <input id="input-piece-2" type="text" value="លា" class="w-full px-gutter-md py-gutter-sm min-h-[44px] rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Meaning (English)</span>
+          <input id="input-meaning" type="text" value="School" class="w-full px-gutter-md py-gutter-sm min-h-[44px] rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Romanization</span>
+          <input id="input-romanization" type="text" value="saa-laa" class="w-full px-gutter-md py-gutter-sm min-h-[44px] rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none">
+        </label>
+        <label class="col-span-2 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Tier</span>
+          <select id="input-tier" class="w-full px-gutter-md py-gutter-sm min-h-[44px] rounded bg-surface-card border border-outline text-on-surface font-body text-body-md focus:border-accent focus:ring-2 focus:ring-accent focus:outline-none">
+            <option value="1">Tier 1 — Beginner</option>
+            <option value="2">Tier 2 — Intermediate</option>
+            <option value="3">Tier 3 — Advanced</option>
+          </select>
+        </label>
+      </form>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <button id="cancel-word-modal-btn" type="button" class="px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-surface-card border border-accent text-on-surface hover:bg-accent-tint">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button id="save-word-modal-btn" type="button" class="px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Save word</span>
+        </button>
+      </footer>
+    </article>
+  </div>
+
+  <!-- Delete Confirmation Dialog (hidden by default) -->
+  <div id="delete-dialog" hidden class="fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-gutter-xl" role="dialog" aria-modal="true" aria-labelledby="delete-dialog-title">
+    <article class="bg-surface-card text-on-surface rounded-lg border border-outline-variant p-gutter-xl shadow-[0_8px_28px_-6px_rgba(59,42,26,0.16)] max-w-sm w-full flex flex-col gap-gutter-md">
+      <h2 id="delete-dialog-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Delete word?</h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+        Removing this Khmer word will also unlink it from any levels where it appears. This action cannot be undone.
+      </p>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button id="cancel-delete-btn" type="button" class="px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-surface-card border border-accent text-on-surface hover:bg-accent-tint">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button id="confirm-delete-btn" type="button" class="px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-error text-on-error">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Delete</span>
+        </button>
+      </footer>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      var wordModal = document.getElementById('word-modal');
+      var deleteDialog = document.getElementById('delete-dialog');
+      var modalTitle = document.getElementById('word-modal-title');
+      var openAddBtn = document.getElementById('open-add-word-btn');
+      var closeModalBtn = document.getElementById('close-word-modal-btn');
+      var cancelModalBtn = document.getElementById('cancel-word-modal-btn');
+      var saveModalBtn = document.getElementById('save-word-modal-btn');
+      var cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+      var confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+
+      var inputWord = document.getElementById('input-khmer-word');
+      var inputP1 = document.getElementById('input-piece-1');
+      var inputP2 = document.getElementById('input-piece-2');
+      var previewP1 = document.getElementById('preview-piece-1');
+      var previewP2 = document.getElementById('preview-piece-2');
+      var previewFull = document.getElementById('preview-full-word');
+      var mismatchWarn = document.getElementById('piece-mismatch-warning');
+
+      function updatePreview() {
+        var w = (inputWord.value || '').trim();
+        var p1 = (inputP1.value || '').trim();
+        var p2 = (inputP2.value || '').trim();
+        previewP1.textContent = p1 || '—';
+        previewP2.textContent = p2 || '—';
+        previewFull.textContent = w || '—';
+        var joined = (p1 + p2).replace(/◌/g, '');
+        if (w && p1 && p2 && joined !== w) {
+          mismatchWarn.removeAttribute('hidden');
+        } else {
+          mismatchWarn.setAttribute('hidden', '');
+        }
+      }
+
+      if (inputWord && inputP1 && inputP2) {
+        inputWord.addEventListener('input', updatePreview);
+        inputP1.addEventListener('input', updatePreview);
+        inputP2.addEventListener('input', updatePreview);
+      }
+
+      if (openAddBtn) {
+        openAddBtn.addEventListener('click', function () {
+          modalTitle.textContent = 'Add word';
+          wordModal.removeAttribute('hidden');
+          updatePreview();
+        });
+      }
+
+      document.querySelectorAll('.edit-word-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          modalTitle.textContent = 'Edit word';
+          wordModal.removeAttribute('hidden');
+          updatePreview();
+        });
+      });
+
+      document.querySelectorAll('.delete-word-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          deleteDialog.removeAttribute('hidden');
+        });
+      });
+
+      [closeModalBtn, cancelModalBtn, saveModalBtn].forEach(function (btn) {
+        if (btn) btn.addEventListener('click', function () { wordModal.setAttribute('hidden', ''); });
+      });
+
+      [cancelDeleteBtn, confirmDeleteBtn].forEach(function (btn) {
+        if (btn) btn.addEventListener('click', function () { deleteDialog.setAttribute('hidden', ''); });
+      });
+    })();
+  </script>
+
+
+</body></html>

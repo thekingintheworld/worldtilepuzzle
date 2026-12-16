@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M14 – Daily Challenge &amp; Quick Play · Khmer Word Mahjong</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B1E1E',
+        'on-primary': '#F8F1E3',
+        'primary-container': '#FFDAD6',
+        'on-primary-container': '#410003',
+        'accent': '#C9A227',
+        'on-accent': '#241A00',
+        'gold-surface': '#FFEFCE',
+        'on-gold-surface': '#3D2E00',
+        'surface': '#F8F1E3',
+        'on-surface': '#3B2A1A',
+        'surface-container-lowest': '#FFFDF8',
+        'surface-container-low': '#F3E9D6',
+        'surface-container': '#EDE0C8',
+        'surface-container-high': '#E4D3B5',
+        'on-surface-variant': '#705A47',
+        'outline': '#9E9488',
+        'outline-variant': '#D4C5AE',
+        'success': '#2E7D5B',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDB',
+        'on-success-container': '#002113',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410000',
+        'ice-surface': '#E3F3FF',
+        'on-ice-surface': '#003549',
+        'ice-border': '#7AB2D2',
+        'locked-surface': '#DDD5C7',
+        'on-locked-surface': '#5C5349',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kantumruy Pro"', 'sans-serif'],
+        'headline': ['"Kantumruy Pro"', 'sans-serif'],
+        'title': ['"Kantumruy Pro"', 'sans-serif'],
+        'tile': ['"Kantumruy Pro"', 'sans-serif'],
+        'body': ['"Kantumruy Pro"', 'sans-serif'],
+        'label': ['"Kantumruy Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'tile-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tile-select': '120ms',
+        'card-enter': '220ms',
+      },
+      transitionDelay: {
+        'tile-select': '0ms',
+        'card-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tile-select': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 border-b border-outline-variant px-lg py-md flex items-center gap-sm">
+      <!-- COMPONENT: button-icon -->
+      <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low active:scale-95 transition-transform duration-tile-select ease-tile-select">
+        <span class="material-symbols-outlined text-title-md">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Daily &amp; Quick Play</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-lg p-lg pb-xl">
+
+      <!-- Daily Challenge Card -->
+      <article class="relative rounded-xl bg-surface-container-lowest border-2 border-accent p-lg shadow-md flex flex-col gap-md overflow-hidden">
+        <!-- Kbach corner accents -->
+        <svg class="pointer-events-none absolute top-2 right-2 w-8 h-8 text-accent/60 -scale-x-100" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M4 22C4 11 11 4 22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="9" cy="9" r="2" fill="currentColor"></circle>
+        </svg>
+
+        <header class="flex items-center justify-between gap-sm pr-lg">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+            December 16, 2026
+          </span>
+          <span class="inline-flex items-center gap-xs rounded-full bg-gold-surface text-on-gold-surface border border-accent px-sm py-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-label-sm text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span>5-day streak</span>
+          </span>
+        </header>
+
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">
+            Daily Challenge
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Same board for everyone today
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-sm items-stretch">
+          <div class="h-full rounded-md bg-gold-surface/60 border border-accent p-sm flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-gold-surface" data-design-text-token="label-sm">Bonus</span>
+            <span class="font-headline text-headline-md text-on-gold-surface tabular-nums" data-design-text-token="headline-md">+50</span>
+          </div>
+          <div class="h-full rounded-md bg-surface-container-low border border-outline-variant p-sm flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Best score today</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">1,120</span>
+          </div>
+        </div>
+
+        <footer class="pt-xs">
+          <!-- COMPONENT: button-primary -->
+          <a href="../gameplay-board/GameplayBoard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm rounded-full bg-primary text-on-primary px-xl py-md shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-tile-select ease-tile-select focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Play</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Quick Play Card -->
+      <article class="rounded-xl bg-surface-container-lowest border border-outline-variant p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex items-start gap-md">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-surface-container text-primary shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+          </span>
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+              Quick Play
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Random board from your learned words
+            </p>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+              42 words in your pool
+            </span>
+          </div>
+        </div>
+
+        <footer class="pt-xs">
+          <!-- COMPONENT: button-secondary -->
+          <a href="../gameplay-board/GameplayBoard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-sm rounded-full bg-surface-container-lowest text-on-surface border-2 border-accent px-xl py-md hover:bg-gold-surface active:scale-95 transition-transform duration-tile-select ease-tile-select focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-headline-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Play</span>
+          </a>
+        </footer>
+      </article>
+
+    </main>
+
+  </div>
+
+
+</body></html>
