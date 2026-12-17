@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M1 – Splash · Khmer Word Mahjong</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B1E1E',
+        'on-primary': '#F8F1E3',
+        'primary-container': '#FFDAD6',
+        'on-primary-container': '#410003',
+        'accent': '#C9A227',
+        'on-accent': '#241A00',
+        'gold-surface': '#FFEFCE',
+        'on-gold-surface': '#3D2E00',
+        'surface': '#F8F1E3',
+        'on-surface': '#3B2A1A',
+        'surface-container-lowest': '#FFFDF8',
+        'surface-container-low': '#F3E9D6',
+        'surface-container': '#EDE0C8',
+        'surface-container-high': '#E4D3B5',
+        'on-surface-variant': '#705A47',
+        'outline': '#9E9488',
+        'outline-variant': '#D4C5AE',
+        'success': '#2E7D5B',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDB',
+        'on-success-container': '#002113',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410000',
+        'ice-surface': '#E3F3FF',
+        'on-ice-surface': '#003549',
+        'ice-border': '#7AB2D2',
+        'locked-surface': '#DDD5C7',
+        'on-locked-surface': '#5C5349',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kantumruy Pro"', 'sans-serif'],
+        'headline': ['"Kantumruy Pro"', 'sans-serif'],
+        'title': ['"Kantumruy Pro"', 'sans-serif'],
+        'tile': ['"Kantumruy Pro"', 'sans-serif'],
+        'body': ['"Kantumruy Pro"', 'sans-serif'],
+        'label': ['"Kantumruy Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'tile-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tile-select': '120ms',
+        'card-enter': '220ms',
+      },
+      transitionDelay: {
+        'tile-select': '0ms',
+        'card-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tile-select': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .tile-ivory {
+      box-shadow: 0 4px 0 0 #D4C5AE, 0 8px 16px -4px rgba(59, 42, 26, 0.18);
+    }
+    .tile-ivory-back {
+      box-shadow: 0 3px 0 0 #D4C5AE, 0 6px 12px -4px rgba(59, 42, 26, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="relative min-h-[884px] w-full max-w-md mx-auto bg-surface p-lg flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Kbach Pattern Frame -->
+    <div class="relative flex-1 flex flex-col justify-between rounded-lg border-2 border-accent/40 p-lg bg-surface">
+      <!-- Subtle outer inner-hairline -->
+      <div class="pointer-events-none absolute inset-1.5 rounded-md border border-accent/25"></div>
+
+      <!-- Top-Left Kbach Corner -->
+      <svg class="pointer-events-none absolute top-2 left-2 w-10 h-10 text-accent/70" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 22C4 11 11 4 22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        <path d="M8 26C8 15 15 8 26 8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
+        <path d="M12 12C14 8 18 6 22 6C18 10 14 14 12 12Z" fill="currentColor" fill-opacity="0.35"></path>
+        <circle cx="9" cy="9" r="2" fill="currentColor"></circle>
+      </svg>
+
+      <!-- Top-Right Kbach Corner -->
+      <svg class="pointer-events-none absolute top-2 right-2 w-10 h-10 text-accent/70 -scale-x-100" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 22C4 11 11 4 22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        <path d="M8 26C8 15 15 8 26 8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
+        <path d="M12 12C14 8 18 6 22 6C18 10 14 14 12 12Z" fill="currentColor" fill-opacity="0.35"></path>
+        <circle cx="9" cy="9" r="2" fill="currentColor"></circle>
+      </svg>
+
+      <!-- Bottom-Left Kbach Corner -->
+      <svg class="pointer-events-none absolute bottom-2 left-2 w-10 h-10 text-accent/70 -scale-y-100" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 22C4 11 11 4 22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        <path d="M8 26C8 15 15 8 26 8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
+        <path d="M12 12C14 8 18 6 22 6C18 10 14 14 12 12Z" fill="currentColor" fill-opacity="0.35"></path>
+        <circle cx="9" cy="9" r="2" fill="currentColor"></circle>
+      </svg>
+
+      <!-- Bottom-Right Kbach Corner -->
+      <svg class="pointer-events-none absolute bottom-2 right-2 w-10 h-10 text-accent/70 -scale-x-100 -scale-y-100" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 22C4 11 11 4 22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        <path d="M8 26C8 15 15 8 26 8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
+        <path d="M12 12C14 8 18 6 22 6C18 10 14 14 12 12Z" fill="currentColor" fill-opacity="0.35"></path>
+        <circle cx="9" cy="9" r="2" fill="currentColor"></circle>
+      </svg>
+
+      <!-- Top Spacer / Subtle Lotus Ornament -->
+      <div class="pt-xl flex justify-center">
+        <svg class="w-12 h-6 text-accent/60" viewBox="0 0 64 28" fill="none" aria-hidden="true">
+          <path d="M32 4C35 12 39 18 46 22C39 22 35 20 32 24C29 20 25 22 18 22C25 18 29 12 32 4Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+          <path d="M10 22C16 22 20 20 24 16" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
+          <path d="M54 22C48 22 44 20 40 16" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
+        </svg>
+      </div>
+
+      <!-- Centerpiece: Angkor Silhouette + Stacked Ivory Tiles + Game Logo -->
+      <section class="relative flex flex-col items-center justify-center gap-xl my-auto py-xl">
+
+        <!-- Soft Angkor Temple Silhouette in Gold Behind -->
+        <div class="relative w-full flex items-center justify-center py-lg">
+          <svg class="pointer-events-none absolute w-72 h-44 text-accent/20" viewBox="0 0 320 180" fill="currentColor" aria-hidden="true">
+            <!-- Base terrace -->
+            <rect x="24" y="148" width="272" height="12" rx="3"></rect>
+            <rect x="44" y="136" width="232" height="12" rx="2"></rect>
+            <!-- Left tower -->
+            <path d="M68 136 L76 74 L84 62 L92 74 L100 136 Z"></path>
+            <path d="M74 90 L94 90" stroke="currentColor" stroke-width="2"></path>
+            <!-- Center main tower -->
+            <path d="M132 136 L142 48 L152 24 L160 12 L168 24 L178 48 L188 136 Z"></path>
+            <!-- Right tower -->
+            <path d="M220 136 L228 74 L236 62 L244 74 L252 136 Z"></path>
+            <!-- Connecting galleries -->
+            <rect x="96" y="108" width="40" height="28" rx="2"></rect>
+            <rect x="184" y="108" width="40" height="28" rx="2"></rect>
+          </svg>
+
+          <!-- Stacked Ivory Khmer Tiles (ក, សា, លា) -->
+          <div class="relative z-10 flex items-end justify-center gap-md pt-md">
+            <!-- Left Tile: ក -->
+            <div class="tile-ivory-back w-16 h-20 rounded-md bg-surface-container-lowest border-2 border-accent flex items-center justify-center -rotate-6 translate-y-1">
+              <span class="font-tile text-tile-lg text-on-surface" data-design-text-token="tile-lg">ក</span>
+            </div>
+
+            <!-- Center Elevated Tile: សា -->
+            <div class="tile-ivory w-20 h-24 rounded-md bg-surface-container-lowest border-2 border-accent flex items-center justify-center -translate-y-2 relative">
+              <span class="font-display text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">សា</span>
+            </div>
+
+            <!-- Right Tile: លា -->
+            <div class="tile-ivory-back w-16 h-20 rounded-md bg-surface-container-lowest border-2 border-accent flex items-center justify-center rotate-6 translate-y-1">
+              <span class="font-tile text-tile-lg text-on-surface" data-design-text-token="tile-lg">លា</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Logo & Title -->
+        <div class="flex flex-col items-center text-center gap-xs px-md">
+          <p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            ល្បែងផ្គុំពាក្យខ្មែរ
+          </p>
+          <h1 class="font-display text-display-lg-mobile text-primary text-balance" data-design-text-token="display-lg-mobile">
+            Khmer Word Mahjong
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty pt-xs" data-design-text-token="body-md">
+            Match Khmer syllables &amp; build your vocabulary
+          </p>
+        </div>
+
+      </section>
+
+      <!-- Bottom Gold Loading Bar -->
+      <footer class="pb-lg px-xl flex flex-col items-center gap-sm">
+        <div class="w-full max-w-xs h-2 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Loading game">
+          <div class="h-full w-2/3 rounded-full bg-accent"></div>
+        </div>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+          Loading tiles...
+        </span>
+      </footer>
+
+    </div>
+  </main>
+
+
+</body></html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M13 – Leaderboard (Guest) · Khmer Word Mahjong</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B1E1E',
+        'on-primary': '#F8F1E3',
+        'primary-container': '#FFDAD6',
+        'on-primary-container': '#410003',
+        'accent': '#C9A227',
+        'on-accent': '#241A00',
+        'gold-surface': '#FFEFCE',
+        'on-gold-surface': '#3D2E00',
+        'surface': '#F8F1E3',
+        'on-surface': '#3B2A1A',
+        'surface-container-lowest': '#FFFDF8',
+        'surface-container-low': '#F3E9D6',
+        'surface-container': '#EDE0C8',
+        'surface-container-high': '#E4D3B5',
+        'on-surface-variant': '#705A47',
+        'outline': '#9E9488',
+        'outline-variant': '#D4C5AE',
+        'success': '#2E7D5B',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDB',
+        'on-success-container': '#002113',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410000',
+        'ice-surface': '#E3F3FF',
+        'on-ice-surface': '#003549',
+        'ice-border': '#7AB2D2',
+        'locked-surface': '#DDD5C7',
+        'on-locked-surface': '#5C5349',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kantumruy Pro"', 'sans-serif'],
+        'headline': ['"Kantumruy Pro"', 'sans-serif'],
+        'title': ['"Kantumruy Pro"', 'sans-serif'],
+        'tile': ['"Kantumruy Pro"', 'sans-serif'],
+        'body': ['"Kantumruy Pro"', 'sans-serif'],
+        'label': ['"Kantumruy Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'tile-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tile-select': '120ms',
+        'card-enter': '220ms',
+      },
+      transitionDelay: {
+        'tile-select': '0ms',
+        'card-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tile-select': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 border-b border-outline-variant px-lg py-md flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm">
+        <!-- COMPONENT: button-icon -->
+        <a href="../home-guest/HomeGuest.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low active:scale-95 transition-transform duration-tile-select ease-tile-select">
+          <span class="material-symbols-outlined text-title-md">arrow_back</span>
+        </a>
+        <div class="flex items-center gap-xs">
+          <span class="material-symbols-outlined text-headline-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Leaderboard</h1>
+        </div>
+      </div>
+
+      <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Top 50</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-lg p-lg pb-xl">
+
+      <!-- Top 3 Podium -->
+      <section aria-label="Top 3 players" class="grid grid-cols-3 items-end gap-sm pt-sm">
+
+        <!-- 2nd Place -->
+        <article class="rounded-lg bg-surface-container-lowest border border-outline p-sm shadow-sm flex flex-col items-center text-center gap-xs">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-surface-container text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-high border-2 border-outline font-title text-title-md text-on-surface" data-design-text-token="title-md">BO</span>
+          <h2 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Bopha</h2>
+          <div class="flex items-center gap-xs font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-label-sm text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span>31</span>
+          </div>
+          <span class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">3,180 pts</span>
+        </article>
+
+        <!-- 1st Place -->
+        <article class="rounded-lg bg-gold-surface border-2 border-accent p-md shadow-md flex flex-col items-center text-center gap-xs">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">1</span>
+          <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-surface-container-lowest border-2 border-accent font-headline text-headline-md text-primary" data-design-text-token="headline-md">CH</span>
+          <h2 class="font-title text-title-md text-on-gold-surface" data-design-text-token="title-md">Chantha</h2>
+          <div class="flex items-center gap-xs font-label text-label-sm text-on-gold-surface tabular-nums" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-label-sm text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span>34</span>
+          </div>
+          <span class="font-label text-label-lg text-on-gold-surface tabular-nums" data-design-text-token="label-lg">3,420 pts</span>
+        </article>
+
+        <!-- 3rd Place -->
+        <article class="rounded-lg bg-surface-container-lowest border border-outline-variant p-sm shadow-sm flex flex-col items-center text-center gap-xs">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container border-2 border-outline-variant font-title text-title-md text-on-surface" data-design-text-token="title-md">VA</span>
+          <h2 class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Vanna</h2>
+          <div class="flex items-center gap-xs font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-label-sm text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <span>29</span>
+          </div>
+          <span class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">2,890 pts</span>
+        </article>
+
+      </section>
+
+      <!-- Ranked List (4–50) -->
+      <section aria-label="Ranked players" class="flex flex-col gap-xs">
+        <div class="rounded-lg bg-surface-container-lowest border border-outline-variant divide-y divide-outline-variant/60 overflow-hidden">
+
+          <div class="px-md py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 font-label text-label-lg text-on-surface-variant tabular-nums" data-design-text-token="label-lg">4</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container text-on-surface font-label text-label-sm" data-design-text-token="label-sm">SO</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sokha</span>
+            </div>
+            <div class="flex items-center gap-md tabular-nums">
+              <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-label-sm text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span>27</span>
+              </span>
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">2,640 pts</span>
+            </div>
+          </div>
+
+          <div class="px-md py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 font-label text-label-lg text-on-surface-variant tabular-nums" data-design-text-token="label-lg">5</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container text-on-surface font-label text-label-sm" data-design-text-token="label-sm">MA</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Makara</span>
+            </div>
+            <div class="flex items-center gap-md tabular-nums">
+              <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-label-sm text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span>25</span>
+              </span>
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">2,410 pts</span>
+            </div>
+          </div>
+
+          <div class="px-md py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 font-label text-label-lg text-on-surface-variant tabular-nums" data-design-text-token="label-lg">6</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container text-on-surface font-label text-label-sm" data-design-text-token="label-sm">PI</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pich</span>
+            </div>
+            <div class="flex items-center gap-md tabular-nums">
+              <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-label-sm text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span>24</span>
+              </span>
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">2,190 pts</span>
+            </div>
+          </div>
+
+          <div class="px-md py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 font-label text-label-lg text-on-surface-variant tabular-nums" data-design-text-token="label-lg">7</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container text-on-surface font-label text-label-sm" data-design-text-token="label-sm">RI</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Rithy</span>
+            </div>
+            <div class="flex items-center gap-md tabular-nums">
+              <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-label-sm text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span>22</span>
+              </span>
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">1,980 pts</span>
+            </div>
+          </div>
+
+          <div class="px-md py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 font-label text-label-lg text-on-surface-variant tabular-nums" data-design-text-token="label-lg">8</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container text-on-surface font-label text-label-sm" data-design-text-token="label-sm">NA</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Nary</span>
+            </div>
+            <div class="flex items-center gap-md tabular-nums">
+              <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-label-sm text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span>21</span>
+              </span>
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">1,840 pts</span>
+            </div>
+          </div>
+
+          <div class="px-md py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 font-label text-label-lg text-on-surface-variant tabular-nums" data-design-text-token="label-lg">9</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container text-on-surface font-label text-label-sm" data-design-text-token="label-sm">KO</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kosal</span>
+            </div>
+            <div class="flex items-center gap-md tabular-nums">
+              <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-label-sm text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span>20</span>
+              </span>
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">1,710 pts</span>
+            </div>
+          </div>
+
+          <div class="px-md py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 font-label text-label-lg text-on-surface-variant tabular-nums" data-design-text-token="label-lg">10</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container text-on-surface font-label text-label-sm" data-design-text-token="label-sm">SR</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sreypov</span>
+            </div>
+            <div class="flex items-center gap-md tabular-nums">
+              <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-label-sm text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span>19</span>
+              </span>
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">1,620 pts</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Pinned Guest CTA Bar -->
+    <aside aria-label="Guest leaderboard notice" class="sticky bottom-0 z-20 w-full bg-gold-surface border-t-2 border-accent px-lg py-md shadow-md flex items-center justify-between gap-md">
+      <p class="font-label text-label-lg text-on-gold-surface" data-design-text-token="label-lg">
+        Log in to join the leaderboard
+      </p>
+      <a href="../login/Login.html" class="shrink-0 rounded-full bg-primary text-on-primary px-lg py-sm font-label text-label-lg hover:opacity-95 active:scale-95 transition-transform duration-tile-select" data-design-text-token="label-lg">
+        Log in
+      </a>
+    </aside>
+
+  </div>
+
+
+</body></html>

@@ -6,87 +6,154 @@ Keep this file at the root of the repository (or in `docs/`) and update it every
 
 ## Team
 
-| Member | Role |
-|---|---|
-| SOEURY SREYNO | Project manager |
-| SOEUN SEREYVATH | Developer |
-| SOPHAL MENGCHHIV | Developer |
-| THOU THEARO | Developer |
-| THOUNG SOKET | Developer |
+| Member | Role | Area |
+|---|---|---|
+| SOEURY SREYNO | Project manager | Mobile app (screens & UI) |
+| SOEUN SEREYVATH | Developer, technical lead | Mobile app (game engine + progress screens) |
+| SOPHAL MENGCHHIV | Developer | Admin web |
+| THOU THEARO | Developer | Backend + game content |
+| THOUNG SOKET | Developer | Backend |
+
+| Area | Tech | Folder | Owners |
+|---|---|---|---|
+| Mobile app (players) | Flutter + GetX | `mobile/` | SOEUN SEREYVATH, SOEURY SREYNO |
+| Admin web (words & levels) | Vue 3 | `admin/` | SOPHAL MENGCHHIV |
+| Backend API + database | NestJS + PostgreSQL | `backend/` | THOUNG SOKET, THOU THEARO |
+| Game content (words & levels) | data / seed files | `backend/` seeds | THOU THEARO, THOUNG SOKET |
+
+Game rules and features are described in [GAME_LOGIC.md](GAME_LOGIC.md). Each task below is one `feature/` branch and one pull request into `dev` (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## Milestones
 
 | Milestone | Date |
 |---|---|
-| Proposal approved | 2026-11-06 |
-| Design reviewed | 2026-11-17 |
-| Sprint 1 review | 2026-12-04 |
-| Midterm demo | 2026-12-18 |
-| Sprint 3 review | 2027-01-05 |
+| Proposal approved | 2026-11-13 |
+| Sprint 1 Design Review | 2026-11-30 |
+| Sprint 2 Completion Milestone | 2027-01-08 |
+| Sprint 3 Review Milestone | 2027-01-14 |
 | Release | 2027-01-20 |
 | Final presentation | 2027-01-27 |
 
-## 1. Start (week 1, 2026-11-02 to 2026-11-06)
+## 1. Start (weeks 1–2, 2026-11-06 to 2026-11-13)
 
-- [ ] Kick-off: roles, repository, task board · 2026-11-02 to 2026-11-03 · SOEURY SREYNO, SOEUN SEREYVATH, SOPHAL MENGCHHIV, THOU THEARO, THOUNG SOKET
-- [ ] Define Project Scope & Requirements · 2026-11-04 to 2026-11-06 · SOEURY SREYNO
-- [ ] Research Similar Word Puzzle Games
-- [ ] Identify Game Rules & Features
-- [ ] **Milestone: Proposal approved** · 2026-11-06
+- [x] Meet up, pick roles, set up code folder & task board · 2026-11-06 to 2026-11-10 · SOEURY SREYNO, SOEUN SEREYVATH, SOPHAL MENGCHHIV, THOU THEARO, THOUNG SOKET
+- [x] Define Project Scope & Requirements · 2026-11-11 to 2026-11-13 · SOEURY SREYNO, SOEUN SEREYVATH
+- [x] Research Similar Word Puzzle Games · 2026-11-06 · THOU THEARO
+- [x] Identify Game Rules & Features · 2026-11-06 · SOPHAL MENGCHHIV
+- [x] **Milestone: Proposal approved** · 2026-11-13
 
-## 2. Design (weeks 2–3, 2026-11-10 to 2026-11-17)
+## 2. Sprint 1: Design & Preparation (weeks 3–6, 2026-11-17 to 2026-12-12)
 
-- [ ] UI/UX Design & Wireframes · 2026-11-10 to 2026-11-17 · SOEUN SEREYVATH
-- [ ] Design Game Interface & Layout · 2026-11-10 to 2026-11-17 · SOPHAL MENGCHHIV
-- [ ] Design Game Flow & System Architecture · 2026-11-10 to 2026-11-12 · THOU THEARO
-- [ ] Prepare Characters, Words & Game Data
-- [ ] **Milestone: Design reviewed** · 2026-11-17
+- [x] UI/UX Design & Wireframes · 2026-11-17 to 2026-11-26 · SOEURY SREYNO, THOUNG SOKET
+- [x] Design Game Interface & Layout · 2026-11-27 to 2026-11-30 · SOEURY SREYNO, THOUNG SOKET
+- [x] **Milestone: Sprint 1 Design Review** · 2026-11-30
+- [x] Design Game Flow & System Architecture ([GAME_LOGIC.md](GAME_LOGIC.md)) · 2026-12-01 to 2026-12-12 · SOPHAL MENGCHHIV
+- [x] Set Up Development Environment (Flutter mobile + Vue admin + NestJS + PostgreSQL, branch protection, team workflow) · 2026-12-10 to 2026-12-12 · SOEUN SEREYVATH
 
-## 3. Sprint 1: Game Development (weeks 3–5, 2026-11-18 to 2026-12-04)
+## 3. Before Sprint 2 (week 7, 2026-12-14 to 2026-12-20)
 
-- [ ] Set Up Development Environment · 2026-11-18 · THOUNG SOKET
-- [ ] Develop Main Game Interface · 2026-11-19 to 2026-12-04 · SOEURY SREYNO
-- [ ] Implement Character Tile Generation · 2026-11-19 to 2026-12-04 · SOEUN SEREYVATH
-- [ ] Implement Word Matching Logic
-- [ ] Implement Tile Removal Mechanism
-- [ ] Implement Game Rules & Win Condition
-- [ ] Implement Score & Game Progress
-- [ ] **Milestone: Sprint 1 review** · 2026-12-04
+Light week (other school project). Only small setup so everyone can start on 12-21.
 
-## 4. Sprint 2: Integration & Improvement (weeks 6–7, 2026-12-07 to 2026-12-18)
+- [ ] Clone the repo and run all three apps locally (see README) · 2026-12-14 to 2026-12-20 · SOEURY SREYNO, SOPHAL MENGCHHIV, THOU THEARO, THOUNG SOKET
+- [ ] Update GAME_LOGIC.md Parts 7–12 for Flutter/Dart and the 3 roles (where code lives, guest vs user progress) · 2026-12-14 to 2026-12-20 · SOEUN SEREYVATH
 
-- [ ] Integrate All Game Components · 2026-12-07 to 2026-12-18 · SOPHAL MENGCHHIV
-- [ ] Improve Game UI & User Experience · 2026-12-07 to 2026-12-18 · THOU THEARO
-- [ ] Add Sound Effects & Animations
-- [ ] **Milestone: Midterm demo** · 2026-12-18
+## 4. Sprint 2: Core Game (weeks 8–10, 2026-12-21 to 2027-01-08)
 
-## 5. Sprint 3 (weeks 8–10, 2026-12-21 to 2027-01-05)
+Goal: a real, playable game for levels 1–4 (layers, traps, combos, hints, shuffle, stars), words and levels in the database, login with roles in the backend, and an admin page for words.
 
-- [ ] Remaining use cases · 2026-12-21 to 2027-01-05 · THOUNG SOKET
-- [ ] Search, reports and polish · 2026-12-21 to 2027-01-05 · SOEURY SREYNO
-- [ ] **Milestone: Sprint 3 review** · 2027-01-05
+**Roles**
 
-## 6. Testing and release (weeks 10–12, 2027-01-06 to 2027-01-20)
+| Role | Where | Can do |
+|---|---|---|
+| Guest | Mobile | Play without an account. Nothing is saved: progress lives only while the app is open. Can view the leaderboard but is not on it. |
+| User | Mobile | Register / log in with **email or phone number** + password. Progress (stars, best scores, words learned) is saved on the server. On the **first** login, the guest progress from that moment is copied into the account. Appears on the leaderboard. |
+| Admin | Admin web | Log in, manage words, levels and users. |
 
-- [ ] Perform Game Functionality Testing · 2027-01-06 to 2027-01-20 · SOEUN SEREYVATH
-- [ ] Fix Bugs & Improve Performance · 2027-01-06 to 2027-01-13 · SOPHAL MENGCHHIV
-- [ ] Conduct Final User Testing
-- [ ] User guide · 2027-01-06 to 2027-01-13 · THOU THEARO
+**Mobile – game engine (SOEUN SEREYVATH)**
+- [ ] Khmer text, dictionary and open-tile rules (`khmer.dart`, `dictionary.dart`, `board.dart`) + unit tests · 2026-12-21 to 2026-12-26 · SOEUN SEREYVATH
+- [ ] Board generator (always solvable, seeded random) and scoring (points, combo, stars, missions) + unit tests · 2026-12-27 to 2027-01-01 · SOEUN SEREYVATH
+- [ ] Game engine: tap, hint, shuffle, timer, pause, win / no moves / time's up · 2027-01-02 to 2027-01-05 · SOEUN SEREYVATH
+- [ ] Session progress (stars, best score, unlocking, words learned; kept in memory for guests) + Level Select screen · 2027-01-06 to 2027-01-08 · SOEUN SEREYVATH
+
+**Mobile – screens & UI (SOEURY SREYNO)**
+- [ ] Khmer font (Kantumruy Pro), app theme, Tile and Board widgets (layers, open/locked, selected), tested with the 6-tile board from GAME_LOGIC Part 3 · 2026-12-21 to 2026-12-28 · SOEURY SREYNO
+- [ ] Play screen: header (score, timer, pairs), hint/shuffle/pause buttons, match feedback card · 2026-12-29 to 2027-01-03 · SOEURY SREYNO
+- [ ] Overlays: Pause, Level Complete, No Moves Left, Time's Up · 2027-01-04 to 2027-01-06 · SOEURY SREYNO
+- [ ] Home screen + navigation (Home → Level Select → Play) · 2027-01-06 to 2027-01-08 · SOEURY SREYNO
+
+**Backend (THOUNG SOKET, THOU THEARO)**
+- [ ] Migration setup (`data-source.ts`, `migration:run`, seed script) · 2026-12-21 to 2026-12-22 · THOUNG SOKET
+- [ ] Auth: users table (email or phone, password hash, role `admin` / `user`), register, login with email or phone, JWT, role guard, seed one admin account · 2026-12-23 to 2026-12-30 · THOUNG SOKET
+- [ ] Progress API: save / load a user's stars, best scores and words learned; import guest progress on first login; users list for admin; leaderboard endpoint (top users by stars, then score) · 2027-01-02 to 2027-01-08 · THOUNG SOKET
+- [ ] Prepare Characters, Words & Game Data: ~120 Khmer words (word, 2 pieces, meaning, romanization, tier), groups that share pieces · 2026-12-21 to 2026-12-27 · THOU THEARO
+- [ ] Words module: entity, migration, seed, `GET /api/words` + admin add/edit/delete endpoints · 2026-12-28 to 2027-01-02 · THOU THEARO
+- [ ] Levels module: entity (JSON columns), migration, `GET /api/levels`, `GET /api/levels/:id`, seed levels 1–4 · 2027-01-03 to 2027-01-08 · THOU THEARO
+
+**Admin web (SOPHAL MENGCHHIV)**
+- [ ] Admin layout (sidebar, routing) + Words page UI (table, search, add/edit/delete form) with sample data · 2026-12-21 to 2026-12-31 · SOPHAL MENGCHHIV
+- [ ] Login page + protect admin routes (admin role only) · 2027-01-02 to 2027-01-04 · SOPHAL MENGCHHIV
+- [ ] Connect Words page to the API · 2027-01-04 to 2027-01-08 · SOPHAL MENGCHHIV
+
+- [ ] **Milestone: Sprint 2 Completion Milestone** · 2027-01-08
+
+## 5. Sprint 3: Full Game & Integration (weeks 10–11, 2027-01-08 to 2027-01-14)
+
+Goal: every feature in GAME_LOGIC.md, all 12 levels, user accounts working on mobile, and mobile + admin + backend connected.
+
+**Mobile**
+- [ ] Special tiles (gold, clock, ice) and fog · 2027-01-08 to 2027-01-11 · SOEUN SEREYVATH
+- [ ] Vocabulary screen (learned words, meanings, favourites) + Profile screen (ranks, achievements) · 2027-01-11 to 2027-01-13 · SOEUN SEREYVATH
+- [ ] Daily Challenge + Quick Play · 2027-01-13 to 2027-01-14 · SOEUN SEREYVATH
+- [ ] Missions on level cards + review question on Level Complete · 2027-01-08 to 2027-01-10 · SOEURY SREYNO
+- [ ] Settings + How to Play screens · 2027-01-10 to 2027-01-12 · SOEURY SREYNO
+- [ ] Improve Game UI & User Experience (onboarding, first-time tips for special tiles) · 2027-01-12 to 2027-01-14 · SOEURY SREYNO
+- [ ] Login / Register screens (email or phone), "Play as guest" button, keep the token in secure storage, log out · 2027-01-08 to 2027-01-10 · THOUNG SOKET
+- [ ] Load words and levels from the API (bundled data as fallback); save progress to the server for users; send guest progress on first login · 2027-01-10 to 2027-01-12 · THOUNG SOKET
+- [ ] Leaderboard screen (top players, your own rank highlighted, "log in to join" for guests) · 2027-01-10 to 2027-01-12 · THOU THEARO
+- [ ] Add Sound Effects & Animations · 2027-01-12 to 2027-01-14 · THOU THEARO
+
+**Backend**
+- [ ] Level configs 5–12 (words, layouts, specials, missions, unlock rules) + seed · 2027-01-08 to 2027-01-10 · THOU THEARO
+- [ ] Levels admin endpoints (create/edit/delete) · 2027-01-08 to 2027-01-10 · THOU THEARO
+- [ ] Integrate All Game Components: run mobile + admin + backend together, fix API mismatches · 2027-01-12 to 2027-01-14 · THOUNG SOKET, SOEUN SEREYVATH
+
+**Admin web**
+- [ ] Levels page (list, create/edit: pick words, time, hints, specials, missions) · 2027-01-08 to 2027-01-12 · SOPHAL MENGCHHIV
+- [ ] Users page (list players, see their progress) + dashboard counts (words, levels, users) · 2027-01-12 to 2027-01-14 · SOPHAL MENGCHHIV
+
+- [ ] **Milestone: Sprint 3 Review Milestone** · 2027-01-14
+
+## 6. Testing and release (weeks 11–12, 2027-01-14 to 2027-01-20)
+
+- [ ] Perform Game Functionality Testing (GAME_LOGIC checklist, 500+ random boards per level all solvable) · 2027-01-14 to 2027-01-15 · THOUNG SOKET
+- [ ] Check every Khmer word split and meaning · 2027-01-14 to 2027-01-15 · THOU THEARO
+- [ ] Conduct Final User Testing · 2027-01-14 to 2027-01-15 · SOEURY SREYNO
+- [ ] Fix Bugs & Improve Performance · 2027-01-15 to 2027-01-20 · SOEUN SEREYVATH, SOPHAL MENGCHHIV, THOU THEARO
+- [ ] Release build: Android APK + admin and backend demo setup · 2027-01-19 to 2027-01-20 · SOEUN SEREYVATH
+- [ ] User guide · 2027-01-19 to 2027-01-20 · SOEURY SREYNO
 - [ ] **Milestone: Release** · 2027-01-20
 
 ## 7. Closing (weeks 12–13, 2027-01-21 to 2027-01-27)
 
-- [ ] Final report · 2027-01-21 to 2027-01-27 · THOUNG SOKET
-- [ ] Slides and rehearsal · 2027-01-21 to 2027-01-27 · SOEURY SREYNO
+- [ ] Final report · 2027-01-21 to 2027-01-26 · THOUNG SOKET
+- [ ] Slides and rehearsal · 2027-01-21 to 2027-01-27 · SOEURY SREYNO, SOEUN SEREYVATH, SOPHAL MENGCHHIV, THOU THEARO, THOUNG SOKET
 - [ ] **Milestone: Final presentation** · 2027-01-27
+
+## Future plan (not in this semester)
+
+- OTP check for phone number login (SMS code)
+- Email verification for email login
 
 ## Risks
 
 | Risk | Chance | Impact | What we do |
 |---|---|---|---|
 | A member is ill or leaves the team | Medium | High | Two members know each part; the code is pushed every day |
-| The features take longer than planned | High | Medium | Core use cases first; the rest moves to Sprint 3 |
-| The demo server or a service we use is down | Low | High | A local demo is ready too |
+| The features take longer than planned | High | Medium | Core game first (Sprint 2); special tiles, daily challenge and achievements come after, on top of a working game |
+| Another school project at the same time | High | Medium | Week 7 is kept light; tasks are small (one branch each) so work can continue in short sessions |
+| Mobile has the most work for 2 people | Medium | High | Game rules are plain Dart with no UI, so a backend member can help write or test them |
+| Wrong Khmer word splits break matching | Medium | High | Unit test checks every word; THOU THEARO reviews all words before release |
+| The demo server or a service we use is down | Low | High | The mobile app keeps bundled words and levels, so a local demo still works |
 
 ## Changes to the plan
 
@@ -94,3 +161,7 @@ Keep this file at the root of the repository (or in `docs/`) and update it every
 |---|---|---|
 | 2026-11-02 | First plan | |
 | 2026-12-10 | Player app is now a Flutter mobile app (`mobile/`); the Vue app becomes the admin web page (`admin/`, was `frontend/`). Backend stays NestJS. | Teacher chose a mobile app with Flutter + NestJS; admin page stays web and can use Vue |
+| 2026-12-12 | Ticked finished tasks (scope, proposal, interface design, design review, game flow & architecture). Set Up Development Environment done early (12-10 to 12-12). | These were finished but not ticked |
+| 2026-12-12 | Split the team by area (mobile / backend / admin) and replaced the general Sprint 2–3 tasks with concrete tasks per area, based on GAME_LOGIC.md. Words & game data moved to the backend team. Week 7 kept light. | Tasks were too general and did not match the new stack; team also has another school project |
+| 2026-12-12 | Added 3 roles: guest (plays, nothing saved), user (email or phone login, progress saved on the server, guest progress kept on first login), admin (admin web). New tasks: auth, progress API, mobile login/register, admin users page. Backend login moved earlier so the admin login page does not wait. | Team decided players can have accounts |
+| 2026-12-12 | Added a leaderboard for users (backend endpoint: THOUNG SOKET, mobile screen: THOU THEARO). | Makes the game more interesting and gives players a reason to create an account |
