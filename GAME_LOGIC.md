@@ -1,11 +1,9 @@
-# Word Tile Puzzle: How the Game Works
+# Khmer Word Mahjong: How the Game Works
 
 Team CoreFive, Institute of Technology of Cambodia
 IT Project Management, I5, Semester 1 (2026–2027)
 Written for task T40, "Identify Game Rules & Features"
-Last updated: 12 December 2026
-
-Suggested place in the repo: `docs/GAME_LOGIC.md`
+Last updated: 19 December 2026 (Parts 7–12 rewritten for the Flutter app and the 3 roles)
 
 ---
 
@@ -13,7 +11,7 @@ Suggested place in the repo: `docs/GAME_LOGIC.md`
 
 This document explains our game from top to bottom. The first half is written so that anyone can follow it, even someone who has never seen the project: a classmate, a teacher, a younger student. Read Parts 1 to 6 and you'll know how to play and why the game stays interesting after the first few levels.
 
-The second half (Parts 7 to 12) is for us, the people building it. It explains where each piece of logic lives in our repo (Vue 3 + Pinia on the frontend, NestJS + PostgreSQL on the backend), what the data looks like, and the small algorithms that keep the game fair.
+The second half (Parts 7 to 12) is for us, the people building it. It explains where each piece of logic lives in our repo (Flutter + GetX mobile app, Vue 3 admin web, NestJS + PostgreSQL backend), how guests, users and admins differ, what the data looks like, and the small algorithms that keep the game fair.
 
 ---
 
@@ -21,13 +19,13 @@ The second half (Parts 7 to 12) is for us, the people building it. It explains w
 
 You have probably seen Mahjong Solitaire. A pile of tiles is stacked into a shape, and you remove matching tiles two at a time until the pile is gone.
 
-Word Tile Puzzle works the same way with one twist. In normal Mahjong you match two identical pictures. In our game you match **two pieces of a Khmer word**. Each tile shows part of a word: a syllable, a consonant, a subscript consonant (ជើង), or a vowel ending. When you pick two tiles that join into a real Khmer word, both tiles leave the board, and you learn that word and its meaning.
+Khmer Word Mahjong works the same way with one twist. In normal Mahjong you match two identical pictures. In our game you match **two pieces of a Khmer word**. Each tile shows part of a word: a syllable, a consonant, a subscript consonant (ជើង), or a vowel ending. When you pick two tiles that join into a real Khmer word, both tiles leave the board, and you learn that word and its meaning.
 
 - `សា` + `លា` makes **សាលា** (school)
 - `ប្រ` + `មូល` makes **ប្រមូល** (to collect)
 - `ក` + `◌ាត់` makes **កាត់** (to cut)
 
-We made it for pupils, students and anyone learning Khmer. Every word you match is saved in your own collection so you can review it later.
+We made it for pupils, students and anyone learning Khmer. It's a mobile app. You can play right away as a **guest**, but nothing is kept after you close the app. If you **create an account** (email or phone number), every word you match is saved in your own collection so you can review it later, your stars are kept, and you appear on the leaderboard.
 
 ---
 
@@ -71,7 +69,7 @@ Some pieces can't stand alone in Khmer: vowel endings like `◌ាប់` and su
 - **Shuffle** (usually 2 per level). Re-deals the writing on the remaining tiles. The tiles stay in place. The game makes sure the new deal can still be finished.
 - **Pause.** Stops the clock. From the pause menu you can resume, restart, open settings or exit.
 
-On a computer: **H** for hint, **R** to shuffle, **Esc** to pause.
+If you leave the app in the middle of a level (a phone call, the home button), the game pauses by itself.
 
 ### How a level ends
 
@@ -212,63 +210,112 @@ There are 12 levels in three groups. Each level has 3 stars, so 36 in total.
 
 ## Part 7. How this fits our repo
 
-Our repo is a Vue 3 + Pinia frontend and a NestJS + TypeORM + PostgreSQL backend, connected through `/api`. Here is where each part of the game should live.
+The project has three apps that talk through one API (`/api`):
 
-```
-frontend/src/
-  game/                 ← all game rules, plain TypeScript, no Vue imports
-    types.ts            Tile, WordEntry, LevelConfig, Mission ...
-    khmer.ts            normalize text, dotted-circle display
-    dictionary.ts       findWord, pairUp, canAllBePaired
-    board.ts            overlaps, isOpen, layout builder
-    random.ts           seeded random, dailySeed
-    generator.ts        build a board that can always be finished, special tiles
-    scoring.ts          points, combo, missions, stars, ranks
-    review.ts           the "what does this word mean?" question
-    progress.ts         save data helpers, achievements
-    engine.ts           GameEngine: one round (tap, hint, shuffle, tick, pause)
-    index.ts            startLevel(), startDaily(), startQuickPlay()
-  data/                 ← game content for the midterm (moves to the API later)
-    words.ts  levels.ts  layouts.ts
-  stores/
-    game.ts             Pinia: holds the engine, runs the timer, exposes a snapshot
-    progress.ts         Pinia: stars, vocabulary, settings; the only code touching localStorage
-  components/           Tile.vue, Board.vue, MatchFeedback.vue, MissionList.vue ...
-  views/                one per Stitch screen (list below)
-  services/api.ts       already exists (Axios, baseURL /api)
-
-backend/src/            ← Sprint 3
-  words/                Word entity, GET /api/words
-  levels/               Level entity, GET /api/levels, GET /api/levels/:id
-```
-
-**Why keep `game/` free of Vue?** So we can test the rules with plain unit tests, no browser needed, and so a bug in a component can't break the rules. Components only call store actions and read the snapshot.
-
-### Routes (`frontend/src/router/index.ts`)
-
-| Path | View | Stitch screen |
+| App | Folder | Who uses it |
 |---|---|---|
-| `/intro` | IntroView | 02a–c Onboarding |
-| `/` | HomeView | 03 Home / Desktop 01 |
-| `/levels` | LevelSelectView | 04 / Desktop 03 |
-| `/play/:level` | PlayView (level 1–12) | 05 / Desktop 02 |
-| `/play/daily`, `/play/quick` | PlayView | 05 |
-| `/words` | VocabularyView | 10 |
-| `/profile` | ProfileView | 11 |
-| `/settings` | SettingsView | 12 / Desktop 07 |
-| `/how-to-play` | HowToPlayView | 13 / Desktop 08 |
+| **Mobile game** (Flutter + GetX) | `mobile/` | Players: guests and users |
+| **Admin web** (Vue 3 + Vite) | `admin/` | Admins: manage words, levels, users |
+| **Backend** (NestJS + TypeORM + PostgreSQL) | `backend/` | Both apps |
 
-Pause, Match Feedback, Level Complete, No Moves and Time's Up are **overlays inside PlayView**, not separate routes. That way the board stays underneath and the timer state isn't lost.
+### The three roles
 
-### Where the data lives (two steps)
+| Role | Where | What they can do | What is saved |
+|---|---|---|---|
+| **Guest** | Mobile | Play every unlocked level, Daily Challenge, Quick Play. Can view the leaderboard but is not on it. | Nothing. Progress lives in memory while the app is open, and is gone when the app closes. |
+| **User** | Mobile | Same as guest, plus appears on the leaderboard. Registers / logs in with **email or phone number** + password (no OTP for now). | Everything (stars, best scores, words, achievements, streak) on the **server**. On the **first** login, the guest progress from that moment is copied into the account. |
+| **Admin** | Admin web | Add / edit / delete words and levels, see players and their progress. | n/a |
 
-**Midterm (18 Dec).** Words, levels and layouts are TypeScript files in `frontend/src/data/`. The game works with the backend switched off, which also covers the "local demo" item in our risk table.
+### Mobile (`mobile/lib/`)
 
-**Sprint 3.** Words and levels move to PostgreSQL:
+We use the GetX CLI layout (see `mobile/README.md`). The game rules live in their own folder, `app/game/`, in **plain Dart with no Flutter or GetX imports**.
+
+```
+mobile/lib/
+  main.dart
+  app/
+    game/                 ← all game rules, plain Dart (no Flutter / GetX)
+      models.dart         Tile, Slot, Layout, WordEntry, LevelConfig, Mission ...
+      khmer.dart          clean text, dependent pieces, dotted-circle display
+      dictionary.dart     findWord, pairUp (can the leftovers still be paired?)
+      board.dart          overlaps, isOpen, buildSlots
+      random.dart         seeded random (mulberry32), dailySeed
+      generator.dart      build a board that can always be finished, special tiles
+      scoring.dart        points, combo, missions, stars, ranks, achievements
+      review.dart         the "what does this word mean?" question
+      engine.dart         GameEngine: one round (tap, hint, shuffle, tick, pause)
+      game_factory.dart   startLevel(), startDaily(), startQuickPlay()
+    data/
+      content/            ← bundled game content (fallback when the API is down)
+        words.dart  levels.dart  layouts.dart
+      models/             API models: user.dart, player_progress.dart ...
+      providers/
+        api_provider.dart already exists (Dio, JWT interceptor)
+    service/
+      storage_service.dart  already exists (token in secure storage)
+      auth_service.dart     current user, role, isGuest, login / register / logout
+      progress_service.dart progress in memory (guest) or synced to the server (user)
+      content_service.dart  loads words + levels from the API, falls back to data/content/
+    modules/              one folder per screen: bindings / controllers / views
+      splash/  onboarding/  login/  register/  home/  level_select/
+      play/               + widgets/: tile_widget, board_widget, match_card, overlays
+      vocabulary/  profile/  leaderboard/  daily/  settings/  how_to_play/
+    routes/               app_routes.dart, app_pages.dart
+mobile/test/
+  game/                   khmer_test, dictionary_test, board_test, generator_test,
+                          scoring_test, engine_test, content_test
+```
+
+**Why keep `game/` free of Flutter?** So we can test the rules with `flutter test` in seconds, without an emulator, and so a bug in a widget can't break the rules. Views only call controller methods and read the controller's state.
+
+### Backend (`backend/src/`) and admin (`admin/src/`)
+
+Suggested modules. The owners (see PLAN.md) can change names.
+
+```
+backend/src/
+  auth/          POST /api/auth/register, POST /api/auth/login (JWT), roles guard
+  users/         User entity; GET /api/users (admin), GET /api/users/:id (admin)
+  words/         Word entity; GET /api/words; POST/PATCH/DELETE (admin)
+  levels/        Level entity; GET /api/levels, GET /api/levels/:id; POST/PATCH (admin)
+  progress/      GET /api/progress/me, POST /api/progress/result, POST /api/progress/import
+  leaderboard/   GET /api/leaderboard (users only, sorted by total stars, then total score)
+
+admin/src/views/ LoginView, DashboardView, WordsView, LevelsView, UsersView
+```
+
+### Routes (`mobile/lib/app/routes/`)
+
+Each route matches a screen in `docs/design/mobile/`.
+
+| Route | Module | Design |
+|---|---|---|
+| `/splash` | splash | M1 |
+| `/onboarding` | onboarding (3 pages in one PageView) | M2 (1/3, 2/3, 3/3) |
+| `/login`, `/register` | login, register | M3 |
+| `/home` | home | M4 (user / guest) |
+| `/levels` | level_select | M5 |
+| `/play` | play (argument: level, daily or quick) | M6 |
+| `/vocabulary` | vocabulary | M11 (user / guest) |
+| `/profile` | profile | M12 (user / guest) |
+| `/leaderboard` | leaderboard | M13 (user / guest) |
+| `/daily` | daily | M14 |
+| `/settings` | settings | M15 |
+| `/how-to-play` | how_to_play | M16 |
+
+Match feedback cards (M7), Pause (M8), Level Complete (M9), No Moves Left and Time's Up (M10) are **overlays inside the play screen**, not routes. That way the board stays underneath and the timer state isn't lost.
+
+Guest versions are **not separate routes**. The same view checks `AuthService.isGuest` and shows the guest layout (for example "Log in to join the leaderboard").
+
+### Where the content lives (two steps)
+
+**Sprint 2.** Words, levels 1–4 and layouts are Dart files in `mobile/lib/app/data/content/`. The game works with the backend switched off, which also covers the "local demo" item in our risk table.
+
+**Sprint 3.** Words and levels move to PostgreSQL and are managed from the admin web:
 - `words` table: `id, word, part1, part2, meaning, roman, tier`
 - `levels` table: the `LevelConfig` fields, with `words`, `layouts`, `specials` and `missions` as JSON columns
 
-The frontend loads them through `api.get('/levels')` and keeps the bundled files as a fallback if the API is down. Layouts can stay in the frontend because they're code, not content. Player progress stays in the browser (guest mode, as the Settings design says), so we don't need accounts.
+`ContentService` loads them with `GET /api/words` and `GET /api/levels` when the app starts and keeps the bundled files as a fallback if the API is down. Layouts stay in the app because they're code, not content.
 
 ---
 
@@ -276,214 +323,277 @@ The frontend loads them through `api.get('/levels')` and keeps the bundled files
 
 ### A word
 
-```ts
-interface WordEntry {
-  id: string            // 'w004'
-  word: string          // 'សាលា'
-  parts: [string, string] // ['សា', 'លា'], must join back into `word` exactly
-  meaning: string       // 'school'
-  roman: string         // 'saa-laa'
-  tier: 1 | 2 | 3
+```dart
+class WordEntry {
+  final String id;      // 'w004'
+  final String word;    // 'សាលា'
+  final String part1;   // 'សា'
+  final String part2;   // 'លា'   part1 + part2 must equal word exactly
+  final String meaning; // 'school'
+  final String roman;   // 'saa-laa'
+  final int tier;       // 1, 2 or 3
+
+  const WordEntry({required this.id, required this.word, required this.part1,
+      required this.part2, required this.meaning, required this.roman,
+      required this.tier});
+
+  factory WordEntry.fromJson(Map<String, dynamic> j) => WordEntry(
+        id: j['id'], word: j['word'], part1: j['part1'], part2: j['part2'],
+        meaning: j['meaning'], roman: j['roman'], tier: j['tier']);
 }
 ```
 
-Target: about **120 words**, matching "of 120" on the Vocabulary screen. Choose word groups that **share pieces** (Part 5, idea 1). That's what makes boards interesting. A unit test must check every entry: `parts[0] + parts[1]` normalized equals `word`. One typo here breaks matching, and it's very hard to spot by eye in Khmer. Someone strong in Khmer should check every split and meaning before release.
+Target: about **120 words**, matching "of 120" on the Vocabulary screen. Choose word groups that **share pieces** (Part 5, idea 1). That's what makes boards interesting. A unit test (`content_test.dart`) must check every entry: `part1 + part2 == word`. One typo here breaks matching, and it's very hard to spot by eye in Khmer. Someone strong in Khmer should check every split and meaning before release. The admin web does the same check live in the Add / Edit word form (design A3).
 
 ### A board shape
 
 Positions use half-tile units: every tile is 2 wide and 2 tall, so a tile can sit halfway across two tiles below it.
 
-```ts
-interface Slot { x: number; y: number; z: number } // z = layer, 0 = bottom
-interface Layout { id: string; slots: Slot[] }      // slot count = pairs × 2
+```dart
+class Slot {
+  final int x, y, z; // z = layer, 0 = bottom
+  const Slot(this.x, this.y, this.z);
+}
+
+class Layout {
+  final String id;
+  final List<Slot> slots; // slot count = pairs × 2
+  const Layout(this.id, this.slots);
+}
 ```
 
 Writing slots by hand is slow, so build them from blocks:
 
-```ts
+```dart
 // 'stack-12': a 4×2 base with a 2×2 block on top → 12 slots, 6 pairs
-buildSlots([
-  { cols: 4, rows: 2, z: 0 },
-  { cols: 2, rows: 2, z: 1, offsetX: 2 },
-])
+final stack12 = Layout('stack-12', buildSlots([
+  const Block(cols: 4, rows: 2, z: 0),
+  const Block(cols: 2, rows: 2, z: 1, offsetX: 2),
+]));
 ```
 
 ### A level
 
-```ts
-interface LevelConfig {
-  level: number
-  title: string
-  group: 'beginner' | 'intermediate' | 'advanced'
-  layouts: string[]          // one is picked at random each play
-  words: string[]            // word ids the board is built from
-  timeLimitSec: number
-  hints: number
-  shuffles: number
-  specials?: { golden?: number; clock?: number; ice?: number }
-  fog?: boolean
-  spread?: 'near' | 'any' | 'far' // how far apart pairs are placed (easier → harder)
-  missions: [Mission, Mission]
-  unlock: { afterLevel: number | null; minStars: number }
+```dart
+enum LevelGroup { beginner, intermediate, advanced }
+enum Spread { near, any, far } // how far apart pairs are placed (easier → harder)
+
+class Specials {
+  final int gold, clock, ice;
+  const Specials({this.gold = 0, this.clock = 0, this.ice = 0});
 }
 
-type Mission =
-  | { kind: 'timeLeft'; percent: number }
-  | { kind: 'noHints' }
-  | { kind: 'combo'; reach: number }
-  | { kind: 'maxMistakes'; max: number }
-  | { kind: 'goldenWords'; count: number }
+class LevelConfig {
+  final int level;
+  final String title;
+  final LevelGroup group;
+  final List<String> layouts;   // one is picked at random each play
+  final List<String> words;     // word ids the board can use
+  final int timeLimitSec;
+  final int hints;
+  final int shuffles;
+  final Specials specials;
+  final bool fog;
+  final Spread spread;
+  final List<Mission> missions; // always 2
+  final int? unlockAfterLevel;  // null = always open (Level 1)
+  final int minStars;           // total stars needed (30 for levels 9–12)
+  // const constructor + fromJson left out here
+}
+
+sealed class Mission {
+  const Mission();
+}
+class TimeLeftMission extends Mission { final int percent; const TimeLeftMission(this.percent); }
+class NoHintsMission extends Mission { const NoHintsMission(); }
+class ComboMission extends Mission { final int reach; const ComboMission(this.reach); }
+class MaxMistakesMission extends Mission { final int max; const MaxMistakesMission(this.max); }
+class GoldMatchesMission extends Mission { final int count; const GoldMatchesMission(this.count); }
 ```
+
+In JSON (API and database) a mission is `{ "kind": "combo", "reach": 3 }`, with `kind` one of `timeLeft`, `noHints`, `combo`, `maxMistakes`, `goldMatches`. Because `Mission` is `sealed`, a `switch` over it must handle every kind, so the compiler tells us if we forget one.
+
+The number of pairs on the board comes from the layout (slots ÷ 2). If `words` has more ids than that, the generator picks some at random, so replays use different words.
 
 Example, Level 7:
 
-```ts
-{
-  level: 7, title: 'Nature & Weather', group: 'intermediate',
+```dart
+const level7 = LevelConfig(
+  level: 7, title: 'Nature & Weather', group: LevelGroup.intermediate,
   layouts: ['stack-20', 'wide-20'],
-  words: ['w028', 'w029', 'w030', 'w031', 'w032', 'w012', 'w011'],
-  timeLimitSec: 180, hints: 3, shuffles: 2, spread: 'far',
-  specials: { ice: 2, clock: 2 },
-  missions: [{ kind: 'combo', reach: 3 }, { kind: 'maxMistakes', max: 1 }],
-  unlock: { afterLevel: 6, minStars: 0 },
-}
+  words: ['w028', 'w029', 'w030', 'w031', 'w032', 'w033',
+          'w034', 'w035', 'w012', 'w011', 'w013', 'w036'],
+  timeLimitSec: 180, hints: 3, shuffles: 2, spread: Spread.far,
+  specials: Specials(ice: 2, clock: 2), fog: false,
+  missions: [ComboMission(3), MaxMistakesMission(1)],
+  unlockAfterLevel: 6, minStars: 0,
+);
 ```
 
 ### Khmer text
 
-1. **Normalize every string** with `text.normalize('NFC')` when loading and before comparing. Two strings can look identical but be stored differently.
-2. **Dependent pieces** start with a vowel sign or mark (U+17B6–U+17D3, which includes COENG `្`, the start of every subscript consonant). They get `◌` in front **only when drawn**, and they can never be the first half of a word.
-3. **Font:** load Kantumruy Pro (it's in the README) and test on a real phone early. Stacked letters like `ស្អ` and `ប្រ` break on mobile first.
+1. **Clean every string** when loading and before comparing: trim it and remove zero-width characters (U+200B, U+200C, U+200D, U+FEFF). Khmer keyboards often insert U+200B between words, and you can't see it.
+2. **Normalization.** Two strings can look identical but be stored in a different order. Dart has no built-in `normalize()`, so we fix this at the source: the backend runs `text.normalize('NFC')` (Node) on every word before saving, and `content_test.dart` checks the bundled words. If we ever need it inside the app, use the `unorm_dart` package.
+3. **Dependent pieces** start with a vowel sign or mark (U+17B6–U+17D3, which includes COENG `្`, the start of every subscript consonant). They get `◌` in front **only when drawn**, and they can never be the first half of a word.
+4. **Font:** bundle **Kantumruy Pro** in `mobile/assets/fonts/` and set it in the app theme (colors and sizes are in `docs/design/mobile/DESIGN_SYSTEM.md`). Test on a real phone early: stacked letters like `ស្អ` and `ប្រ` break on mobile first.
 
-### Saved progress (`localStorage`, key `wtp.save.v1`)
+```dart
+// game/khmer.dart
+final _invisible = RegExp('[\u200B\u200C\u200D\uFEFF]');
+
+String clean(String s) => s.replaceAll(_invisible, '').trim();
+
+bool startsWithDependent(String s) {
+  if (s.isEmpty) return false;
+  final c = s.runes.first;
+  return c >= 0x17B6 && c <= 0x17D3;
+}
+
+String display(String piece) => startsWithDependent(piece) ? '◌$piece' : piece;
+```
+
+### Player progress
+
+The same shape is used for guests (in memory) and users (on the server):
 
 ```json
 {
-  "version": 1,
-  "introSeen": true,
-  "levels": { "1": { "stars": 3, "bestScore": 1240, "cleared": true } },
-  "vocabulary": { "w004": { "firstFound": "2026-12-12T10:05:00Z", "timesMatched": 3, "favourite": true } },
-  "achievements": { "first25Words": "2026-12-12T10:20:00Z" },
-  "daily": { "lastPlayed": "2026-12-12", "streak": 5, "bestScore": 680 },
-  "settings": { "language": "en", "music": true, "sounds": true, "vibration": true,
-                "keyboardShortcuts": true, "largeKhmerText": false, "highContrast": true }
+  "levels": { "1": { "stars": 3, "bestScore": 1240 } },
+  "vocabulary": { "w004": { "firstFound": "2026-12-19T10:05:00Z", "timesMatched": 3, "favourite": true } },
+  "achievements": { "first25Words": "2026-12-19T10:20:00Z" },
+  "daily": { "lastPlayed": "2026-12-19", "streak": 5, "bestScore": 680 }
 }
 ```
 
-Total stars, rank and words learned are calculated from this, not saved separately.
+Total stars, rank, words learned and unlocked levels are **calculated** from this, not saved separately.
+
+| | Guest | User |
+|---|---|---|
+| Where | `ProgressService`, in memory only | Server (`/api/progress`), cached in `ProgressService` |
+| After a level | update memory | update memory, then `POST /api/progress/result` (`level, stars, score, wordIds`). The server keeps the best stars and score. |
+| App closed | lost | loaded again with `GET /api/progress/me` after login |
+| First login | the current guest progress is sent once with `POST /api/progress/import` | n/a |
+
+**Settings are not progress.** Language, music, sounds, vibration, large Khmer text, high contrast and "onboarding seen" are kept on the phone for everyone, guests too (see Part 11).
 
 ---
 
 ## Part 9. The rules in code
 
-TypeScript, matching our frontend. Each piece is short.
+Dart, in `mobile/lib/app/game/`. Each piece is short.
 
-### 9.1 Is a tile open? (`game/board.ts`)
+### 9.1 Is a tile open? (`game/board.dart`)
 
-```ts
-export function overlaps(a: Slot, b: Slot): boolean {
-  return Math.abs(a.x - b.x) < 2 && Math.abs(a.y - b.y) < 2
-}
+```dart
+bool overlaps(Slot a, Slot b) => (a.x - b.x).abs() < 2 && (a.y - b.y).abs() < 2;
 
-export function isOpen(tile: Tile, tiles: readonly Tile[]): boolean {
-  if (tile.removed) return false
-  let leftTaken = false
-  let rightTaken = false
-  for (const t of tiles) {
-    if (t === tile || t.removed) continue
-    if (t.z === tile.z + 1 && overlaps(t, tile)) return false          // something on top
-    if (t.z === tile.z && Math.abs(t.y - tile.y) < 2) {                // same layer, same row
-      if (t.x === tile.x - 2) leftTaken = true
-      if (t.x === tile.x + 2) rightTaken = true
+bool isOpen(Tile tile, List<Tile> tiles) {
+  if (tile.removed) return false;
+  var leftTaken = false;
+  var rightTaken = false;
+  for (final t in tiles) {
+    if (identical(t, tile) || t.removed) continue;
+    final a = t.slot, b = tile.slot;
+    if (a.z == b.z + 1 && overlaps(a, b)) return false;   // something on top
+    if (a.z == b.z && (a.y - b.y).abs() < 2) {            // same layer, same row
+      if (a.x == b.x - 2) leftTaken = true;
+      if (a.x == b.x + 2) rightTaken = true;
     }
   }
-  return !leftTaken || !rightTaken
+  return !leftTaken || !rightTaken;
 }
 ```
 
-A tile can be **picked** when `isOpen(tile) && tile.ice === 0`.
+A tile can be **picked** when `isOpen(tile, tiles) && tile.ice == 0`.
 
-### 9.2 Do two pieces make a word? (`game/dictionary.ts`)
+### 9.2 Do two pieces make a word? (`game/dictionary.dart`)
 
-```ts
-findWord(a: string, b: string): WordEntry | null {
-  return this.lookup(a, b) ?? this.lookup(b, a)       // either tap order
-}
-private lookup(first: string, second: string): WordEntry | null {
-  if (startsWithDependent(first)) return null        // ◌ាប់ can't start a word
-  return this.byWord.get(normalize(first + second)) ?? null
+```dart
+WordEntry? findWord(String a, String b) => _lookup(a, b) ?? _lookup(b, a); // either tap order
+
+WordEntry? _lookup(String first, String second) {
+  if (startsWithDependent(first)) return null;   // ◌ាប់ can't start a word
+  return _byWord[clean(first + second)];
 }
 ```
 
-### 9.3 Can the leftovers still be paired? (`game/dictionary.ts`)
+`_byWord` is a `Map<String, WordEntry>` built once from the word list, keyed by the cleaned word.
 
-This powers the "needed elsewhere" message. It ignores positions and asks whether the remaining pieces can be split into dictionary words. It's a small recursive search with a cache, and instant for boards up to about 40 tiles.
+### 9.3 Can the leftovers still be paired? (`game/dictionary.dart`)
 
-```ts
-pairUp(pieces: string[]): Array<[string, string]> | null {
-  if (pieces.length === 0) return []
-  const sorted = [...pieces].sort()
-  const key = sorted.join('|')
-  if (this.cache.has(key)) return this.cache.get(key)!
+This powers the "needed elsewhere" card (design M7). It ignores positions and asks whether the remaining pieces can be split into dictionary words. It's a small recursive search with a cache, and instant for boards up to about 40 tiles.
 
-  const [first, ...rest] = sorted
-  let result: Array<[string, string]> | null = null
-  for (let i = 0; i < rest.length && !result; i++) {
-    if (!this.findWord(first, rest[i])) continue
-    const sub = this.pairUp(rest.filter((_, k) => k !== i))
-    if (sub) result = [[first, rest[i]], ...sub]
+```dart
+final _cache = <String, List<(String, String)>?>{};
+
+List<(String, String)>? pairUp(List<String> pieces) {
+  if (pieces.isEmpty) return [];
+  final sorted = [...pieces]..sort();
+  final key = sorted.join('|');
+  if (_cache.containsKey(key)) return _cache[key];
+
+  final first = sorted.first;
+  final rest = sorted.sublist(1);
+  List<(String, String)>? result;
+  for (var i = 0; i < rest.length && result == null; i++) {
+    if (findWord(first, rest[i]) == null) continue;
+    final sub = pairUp([...rest.sublist(0, i), ...rest.sublist(i + 1)]);
+    if (sub != null) result = [(first, rest[i]), ...sub];
   }
-  this.cache.set(key, result)
-  return result
+  _cache[key] = result;
+  return result;
 }
 ```
 
 `pairUp` returns the actual pairs as well as yes/no. Shuffle needs those pairs.
 
-### 9.4 Building a board that can always be finished (`game/generator.ts`)
+### 9.4 Building a board that can always be finished (`game/generator.dart`)
 
 We **play the game backwards** on an empty shape. Each step picks two slots that would be open right now, writes one word's pieces on them, and pretends to remove them. Whatever order we removed them in is a real way to finish, so a solution always exists. If we get stuck, we try again with different random choices.
 
-```ts
-export function placePairs(slots: Slot[], pairs: [string, string][], rng: Rng,
-                           spread: 'near' | 'any' | 'far' = 'any'): string[] | null {
-  for (let attempt = 0; attempt < 60; attempt++) {
-    const virtual = slots.map((s, index) => ({ ...s, index, removed: false }))
-    const faces: string[] = new Array(slots.length).fill('')
-    let stuck = false
+```dart
+List<String>? placePairs(List<Slot> slots, List<(String, String)> pairs, Rng rng,
+    {Spread spread = Spread.any}) {
+  for (var attempt = 0; attempt < 60; attempt++) {
+    final virtual = [for (var i = 0; i < slots.length; i++) Tile.empty(i, slots[i])];
+    final faces = List.filled(slots.length, '');
+    var stuck = false;
 
-    for (const [p1, p2] of shuffle([...pairs], rng)) {
-      const open = virtual.filter((s) => isOpen(s, virtual))
-      if (open.length < 2) { stuck = true; break }
-      const [s1, s2] = pickTwo(open, rng, spread)   // 'far' = pick slots far apart = harder
-      faces[s1.index] = p1
-      faces[s2.index] = p2
-      s1.removed = s2.removed = true                // pretend the player took them
+    for (final (p1, p2) in rng.shuffled(pairs)) {
+      final open = virtual.where((t) => isOpen(t, virtual)).toList();
+      if (open.length < 2) { stuck = true; break; }
+      final (s1, s2) = pickTwo(open, rng, spread); // far = pick slots far apart = harder
+      faces[s1.index] = p1;
+      faces[s2.index] = p2;
+      s1.removed = true;                           // pretend the player took them
+      s2.removed = true;
     }
-    if (!stuck) return faces
+    if (!stuck) return faces;
   }
-  return null                                       // the shape itself is broken
+  return null;                                     // the shape itself is broken
 }
 ```
 
-After placing pieces, `assignSpecials()` marks random tiles as gold, clock or ice, at most one special per tile. Use a **seeded random generator** (mulberry32). The same seed always gives the same board, which is how the Daily Challenge works (`seed = 20261212`) and how we reproduce a bug from a screenshot.
+After placing pieces, `assignSpecials()` marks random tiles as gold, clock or ice, at most one special per tile. Use our own **seeded random generator** (mulberry32 in `random.dart`), not `dart:math` `Random(seed)`, whose sequence isn't promised to stay the same between Dart versions. The same seed always gives the same board, which is how the Daily Challenge works (`seed = 20261219`, today's date) and how we reproduce a bug from a screenshot.
 
-### 9.5 One round: the engine (`game/engine.ts`)
+### 9.5 One round: the engine (`game/engine.dart`)
 
-The engine holds one round and has five actions. It knows nothing about Vue.
+The engine holds one round and has five actions. It knows nothing about Flutter.
 
-```ts
+```dart
+enum GameStatus { playing, paused, won, noMoves, timeUp }
+enum TapResult { blocked, frozen, selected, deselected, invalid, neededElsewhere, matched }
+
 class GameEngine {
-  tiles: Tile[]; status: 'playing' | 'paused' | 'won' | 'noMoves' | 'timeUp'
-  score; combo; bestCombo; mistakes; hintsUsed; goldenMatches; timeLeftMs; ...
+  List<Tile> tiles;  GameStatus status;
+  int score, combo, bestCombo, mistakes, hintsUsed, goldMatches, timeLeftMs; // ...
 
-  tap(tileId, now): TapResult   // 'blocked' | 'frozen' | 'selected' | 'deselected'
-                                // | 'invalid' | 'neededElsewhere' | 'matched'
-  hint(): Move | null
-  shuffle(): boolean
-  tick(deltaMs): void           // called by the store every 100 ms
-  pause(); resume()
-  snapshot(): GameSnapshot      // plain data for the screens
+  TapResult tap(int tileId, DateTime now);
+  Move? hint();
+  bool shuffle();
+  void tick(int deltaMs);      // called by PlayController every 100 ms
+  void pause();  void resume();
+  GameSnapshot snapshot();     // plain data for the screen
 }
 ```
 
@@ -491,33 +601,42 @@ What `tap` does with a second tile:
 
 ```
 findWord(first, second)?
-  no  → mistakes++, combo = 0, time −3 s                  → 'invalid'
+  no  → mistakes++, combo = 0, time −3 s                  → invalid
   yes → would the leftovers still pair up?
-          no  →                                           → 'neededElsewhere'
+          no  →                                           → neededElsewhere
           yes → combo = (within 5 s of last match) ? combo + 1 : 1
                 points = 40 × min(combo, 3) × (gold ? 2 : 1)
                 time += 10 s for each clock tile in the pair
                 remove both, save the word
                 every iced tile: ice − 1
-                checkBoard()                              → 'matched'
+                checkBoard()                              → matched
 ```
 
 `checkBoard()` runs after every match and shuffle:
 
 ```
-no tiles left                     → 'won' (add time bonus, daily bonus, pick the review question)
+no tiles left                     → won (add time bonus, daily bonus, pick the review question)
 some valid move exists            → keep playing
 no move, but some tiles are iced  → melt all ice, check again
-still no move                     → 'noMoves'
+still no move                     → noMoves
 ```
 
 **Possible moves** means every pair of pickable tiles where `findWord` succeeds and the leftovers can still pair up. The Hint button picks one of them, and an empty list means No Moves Left.
 
-### 9.6 The Pinia stores
+### 9.6 The GetX layer
 
-**`stores/game.ts`** owns the engine. It starts a `setInterval` timer that calls `engine.tick()`, and after every action it copies `engine.snapshot()` into a `shallowRef` the screens read. It stops the timer on pause and on any end state. When a level is won, it passes the result to the progress store once.
+**`PlayController`** (`modules/play/controllers/`) owns one `GameEngine`.
+- A `Timer.periodic(100 ms)` calls `engine.tick()`. Use a `Stopwatch` to measure the real time passed, because timers can drift.
+- After every action it puts `engine.snapshot()` into an `Rx<GameSnapshot>`, and the view rebuilds with `Obx`.
+- It stops the timer on pause and on any end state, and cancels it in `onClose()`.
+- It **pauses the game when the app goes to the background** (phone call, home button), using `WidgetsBindingObserver`.
+- When a level ends, it passes the result to `ProgressService` **once**.
 
-**`stores/progress.ts`** loads and saves `wtp.save.v1`. It works out total stars, rank and which levels are unlocked, records best stars and score per level, adds words to the vocabulary, updates the daily streak and checks achievements. Words from a lost round are still saved when the player retries or quits.
+**`ProgressService`** (a permanent `GetxService`) holds the player's progress (Part 8). It works out total stars, rank and unlocked levels, records best stars and score per level, adds words to the vocabulary, updates the daily streak and checks achievements. For users it also sends results to the server. Words from a lost round are still saved when the player retries or quits.
+
+**`AuthService`** keeps the current user and role, saves the JWT with `StorageService`, and exposes `isGuest`. On the first login it asks `ProgressService` to import the guest progress.
+
+**`ContentService`** loads words and levels from the API with the bundled files as fallback, and builds the `Dictionary` once.
 
 ---
 
@@ -526,13 +645,19 @@ still no move                     → 'noMoves'
 ```mermaid
 stateDiagram-v2
     [*] --> Splash
-    Splash --> Intro: first time
-    Splash --> Home: played before
-    Intro --> Home: finish or skip
+    Splash --> Onboarding: first time on this phone
+    Splash --> Home: logged in
+    Splash --> Login: not logged in
+    Onboarding --> Login: finish or skip
+    Login --> Home: log in, or play as guest
+    Login --> Register
+    Register --> Home: account created
     Home --> LevelSelect
-    Home --> Playing: Continue / Quick Play / Daily
+    Home --> Daily: Daily Challenge / Quick Play
+    Home --> Playing: Continue
     LevelSelect --> Playing: unlocked level
-    Playing --> Paused: pause or Esc
+    Daily --> Playing
+    Playing --> Paused: pause button or app in background
     Paused --> Playing: resume or restart
     Paused --> Home: exit
     Playing --> LevelComplete: board cleared
@@ -546,6 +671,8 @@ stateDiagram-v2
     LevelComplete --> Home
 ```
 
+From Home, the bottom navigation also opens **Vocabulary, Leaderboard and Profile**. Settings and How to Play open from the top bar. A guest who taps "Log in to join" on the Leaderboard or Profile goes to Login, and their progress is kept (Part 8).
+
 ```mermaid
 flowchart TD
     A[Tap a tile] --> B{Open?}
@@ -558,7 +685,7 @@ flowchart TD
     C -- "Different tile" --> D{Makes a word?}
     D -- No --> D1[Red card · combo 0 · −3 s]
     D -- Yes --> E{Leftovers can still pair?}
-    E -- No --> E1[Needed elsewhere message]
+    E -- No --> E1[Needed elsewhere card]
     E -- Yes --> F[Green card · points · remove · save word · crack ice]
     F --> G{Tiles left?}
     G -- No --> WIN[Level Complete + review question]
@@ -569,21 +696,34 @@ flowchart TD
 
 ---
 
-## Part 11. Decisions the team still needs to make
+## Part 11. Decisions
 
-1. **"Needed elsewhere" message:** it has no design yet. Until it does, we show it on the red card with different text.
-2. **Time's Up screen:** reuse the No Moves card with the title changed and without the Shuffle button.
-3. **The "Finish" button** on the mobile gameplay screen has no defined behaviour. Remove it, or make it "give up and see results"?
-4. **New UI pieces for Part 5 features:** a mission list on the level cards and the Level Complete screen, the look of gold, clock and ice tiles and the "?" fog face, the review question on Level Complete, and the first-time tips for each special tile.
-5. **Wording:** use "Pairs Cleared" on both mobile and desktop, and "Time Used" on Level Complete.
-6. **Shuffle count:** show it on the button, like Hint: "Shuffle (2)".
-7. **Demo buttons** ("Complete Demo", "No Moves Demo") on the desktop mockup: leave them out, or hide them behind a debug flag.
+### Already decided
+
+| Question | Decision |
+|---|---|
+| Player app | Flutter mobile app. Admin page is Vue web. Backend NestJS. (2026-12-10) |
+| Accounts | 3 roles: guest, user, admin. Email or phone + password, no OTP / email check for now (future plan). |
+| Name for players | **Khmer Word Mahjong** (ល្បែងផ្គុំពាក្យខ្មែរ) |
+| UI design | Done in Stitch (2026-12-15/16): `docs/design/mobile/` (M1–M16) and `docs/design/admin/` (A1–A5) |
+| "Needed elsewhere" message | Has its own card in M7 |
+| Time's Up | Has its own screen in M10, without the Shuffle button |
+| "Finish" button | Removed in the new design |
+| Missions, special tiles, fog "?", review question, tips | All designed (M5, M6, M9, M16) |
+| Shuffle count | Shown on the button: "Shuffle (2)" |
+| Tests for game rules | `flutter test` (no extra tool needed) |
+
+### Still open
+
+1. **Settings for guests.** Should settings and "onboarding seen" stay on the phone for guests? Suggestion: yes, they're not game progress. Needs a small package (`shared_preferences` or `get_storage`).
+2. **Offline users.** If a user finishes a level with no internet, do we keep the result and send it later, or just lose it? Suggestion: keep a small "pending results" list and send it on the next start.
+3. **Import when the account already has progress.** The import only runs on the **first** login. If a user logs in on a new phone after playing as a guest there, the guest progress is dropped. Is that OK?
+4. **Leaderboard ties.** Stars, then score. If both are equal: who reached it first?
+5. **Daily Challenge for guests.** They can play it, but the streak can't last because nothing is saved. Show "Log in to keep your streak"?
 
 Repo setup gaps that affect this work:
-- `frontend/` has no test runner yet. Add Vitest so `game/` can be unit-tested.
-- The backend has no migration setup (`data-source.ts`, `migration:run`), but `synchronize` is off. This is needed before the Sprint 3 `words` and `levels` tables.
-- No Khmer font is loaded yet.
-- The project name differs between files: "World", "Word" and "Khmer Word Mahjong". Pick one for players.
+- The backend has no migration setup yet (`data-source.ts`, `migration:run`), and `synchronize` is off. Needed before the `users`, `words`, `levels` and progress tables (SOKET, Sprint 2).
+- Kantumruy Pro is not bundled in the mobile app yet (SREYNO, theme task).
 
 ---
 
@@ -591,18 +731,22 @@ Repo setup gaps that affect this work:
 
 ### Build order
 
-| Step | Piece | Sprint |
-|---|---|---|
-| 1 | `data/words.ts` (start with ~50), `layouts.ts`, `levels.ts` 1–4 | Midterm |
-| 2 | `game/khmer.ts`, `dictionary.ts`, `board.ts` + tests | Midterm |
-| 3 | `game/generator.ts`, `scoring.ts`, `engine.ts` + tests | Midterm |
-| 4 | `stores/game.ts`, PlayView with Board/Tile/MatchFeedback, pause and end overlays | Midterm |
-| 5 | `stores/progress.ts`, Level Select, unlocking, stars | Midterm |
-| 6 | Special tiles, missions, review question, fog, levels 5–12 | Sprint 3 |
-| 7 | Daily Challenge, Quick Play, achievements, ranks, Vocabulary, Profile | Sprint 3 |
-| 8 | Backend `words` and `levels` modules, migrations, frontend loads from API | Sprint 3 |
+Dates and owners match PLAN.md.
 
-**For the 18 Dec demo**, steps 1–5 are enough: a real, playable game with layers, traps, combos, hints, shuffle, stars and saved progress. Part 5's special tiles come on top of that without changing the core. Following `CONTRIBUTING.md`, each step is its own `feature/` branch, for example `feature/game-engine` or `feature/play-view`.
+| Step | Piece | When | Who |
+|---|---|---|---|
+| 1 | `data/content/words.dart` (start with ~50), `layouts.dart`, `levels.dart` 1–4 | Sprint 2 | THEARO (words), SEREYVATH |
+| 2 | `game/khmer.dart`, `dictionary.dart`, `board.dart` + tests | 12-21 – 12-26 | SEREYVATH |
+| 3 | `game/random.dart`, `generator.dart`, `scoring.dart` + tests | 12-27 – 01-01 | SEREYVATH |
+| 4 | `game/engine.dart` + tests | 01-02 – 01-05 | SEREYVATH |
+| 5 | Theme + tile widget, play screen, overlays, Home | 12-21 – 01-08 | SREYNO |
+| 6 | `ProgressService` (in memory) + Level Select, unlocking, stars | 01-06 – 01-08 | SEREYVATH |
+| 7 | Backend: migrations, auth with roles, words + levels modules, progress + leaderboard API | Sprint 2 | SOKET, THEARO |
+| 8 | Special tiles, fog, missions, review question, levels 5–12 | Sprint 3 | SEREYVATH, SREYNO, THEARO |
+| 9 | Login / Register, load content from the API, save progress for users, guest import | Sprint 3 | SOKET |
+| 10 | Vocabulary, Profile, Daily Challenge, Quick Play, Leaderboard, Settings, How to Play | Sprint 3 | SEREYVATH, SREYNO, THEARO |
+
+**For the Sprint 2 review (01-08)**, steps 1–6 give a real, playable game for levels 1–4 with layers, traps, combos, hints, shuffle and stars. Part 5's special tiles come on top of that without changing the core. Following `CONTRIBUTING.md`, each step is its own `feature/` branch, for example `feature/game-board` or `feature/play-screen`, with a PR into `dev`.
 
 Tip for day one: hard-code the six-tile board from Part 3 and get tapping working on screen. Once Path 1 gets stuck and Path 2 clears, the core rules are right.
 
@@ -619,6 +763,9 @@ Tip for day one: hard-code the six-tile board from Part 3 and get tapping workin
 - [ ] Shuffle never creates an unfinishable board.
 - [ ] Gold doubles points, clock adds 10 s, a wrong pair costs 3 s, combo caps at x3.
 - [ ] Stars = 1 + missions done. Best result is kept.
-- [ ] Pausing stops the clock. Resuming continues from the same second.
-- [ ] Progress, vocabulary and settings survive a page reload.
+- [ ] Pausing stops the clock. Resuming continues from the same second. Leaving the app pauses the game.
+- [ ] Khmer text shows correctly on a real Android phone (stacked letters, `◌`).
+- [ ] Guest: progress is gone after closing the app. User: progress is back after logging in again, even on another phone.
+- [ ] On the first login, the guest's stars and words appear in the new account.
+- [ ] Guests can see the leaderboard but are never on it. A user account can't log in to the admin web (admins only).
 - [ ] Level 9 stays locked until Level 8 is cleared and the player has 30 stars.
