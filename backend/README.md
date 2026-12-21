@@ -57,6 +57,41 @@ $ npm run test:e2e
 $ npm run test:cov
 ```
 
+## Database migrations
+
+The backend uses TypeORM migrations. Schema synchronization is disabled, so use a migration when database tables are added or changed.
+
+Run these commands from the `backend/` directory:
+
+```bash
+# Create an empty migration file
+npm run migration:create -- src/database/migrations/MigrationName
+
+# Generate a migration from entity changes
+npm run migration:generate -- src/database/migrations/MigrationName
+
+# Apply pending migrations
+npm run migration:run
+
+# Show migration status
+npm run migration:show
+
+# Revert the most recent migration
+npm run migration:revert
+```
+
+The migration commands use `src/database/data-source.ts` through the compiled file in `dist/`. They load the database settings from `backend/.env` and never enable schema synchronization.
+
+## Database seed
+
+Run the safe seed entry point with:
+
+```bash
+npm run seed
+```
+
+There is no seed data yet. The command only connects to the database and reports that no seed data is configured. Auth, words, and levels tasks can add their seed data later.
+
 ## Deployment
 
 When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
