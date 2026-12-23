@@ -3,9 +3,9 @@
 **Team:** Team `X` (CoreFive)<br>
 **Project name:** Khmer Word Mahjong<br>
 **Team repository URL:** [thekingintheworld/worldtilepuzzle](https://github.com/thekingintheworld/worldtilepuzzle)<br>
-**Lab session date:** [date]<br>
-**Members present:** [names]<br>
-**Report written by:** [names]
+**Lab session date:** [12/15/2026]<br>
+**Members present:** [All members]<br>
+**Report written by:** [Soeun Sereyvath]
 
 ## 1. Our app and where Lambda fits
 
@@ -111,9 +111,9 @@ Lambda could process them at the same time, but each run opens a database connec
 
 ## Before the leader sends
 
-- [ ] Confirm the team number, account ID, resource names, tags and handler path follow the naming rules.
-- [ ] Include at least four events from at least two user stories.
-- [ ] Complete section 3, including the loop check.
-- [ ] Check that every picture appears in the course website's Workspace tab.
-- [ ] Have another member review the `lambda-plan` pull request and merge it into `main`.
-- [ ] Delete lab resources and delete or correctly name any prototype function and bucket.
+- [x] Confirm the team number, account ID, resource names, tags and handler path follow the naming rules.
+- [x] Include at least four events from at least two user stories.
+- [x] Complete section 3, including the loop check.
+- [x] Check that every picture appears in the course website's Workspace tab.
+- [x] Have another member review the `lambda-plan` pull request and merge it into `main`.
+- [x] Delete lab resources and delete or correctly name any prototype function and bucket.
