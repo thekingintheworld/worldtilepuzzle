@@ -1,6 +1,6 @@
 # Lambda Plan
 
-**Team:** Team `X` (CoreFive)<br>
+**Team:** Team `13` (CoreFive)<br>
 **Project name:** Khmer Word Mahjong<br>
 **Team repository URL:** [thekingintheworld/worldtilepuzzle](https://github.com/thekingintheworld/worldtilepuzzle)<br>
 **Lab session date:** [12/15/2026]<br>
