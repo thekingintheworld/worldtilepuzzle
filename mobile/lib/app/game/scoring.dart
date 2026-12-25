@@ -87,6 +87,18 @@ String missionText(Mission mission) => switch (mission) {
         'Make $count gold match${count == 1 ? '' : 'es'}',
     };
 
+/// The short text on a mission chip (Level Select cards).
+String missionShortText(Mission mission) => switch (mission) {
+      TimeLeftMission(:final percent) => '$percent% time left',
+      NoHintsMission() => 'No hints',
+      ComboMission(:final reach) => 'x$reach combo',
+      MaxMistakesMission(:final max) => max == 0
+          ? 'No wrong pairs'
+          : '≤$max wrong pair${max == 1 ? '' : 's'}',
+      GoldMatchesMission(:final count) =>
+        '$count gold match${count == 1 ? '' : 'es'}',
+    };
+
 /// Rank names, one every 12 words.
 ///
 /// The first 4 come from GAME_LOGIC.md and the designs. The rest are

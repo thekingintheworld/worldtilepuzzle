@@ -121,6 +121,19 @@ void main() {
     });
   });
 
+  group('mission chip text (M5 cards)', () {
+    test('matches the design', () {
+      expect(missionShortText(const TimeLeftMission(50)), '50% time left');
+      expect(missionShortText(const NoHintsMission()), 'No hints');
+      expect(missionShortText(const ComboMission(2)), 'x2 combo');
+      expect(missionShortText(const MaxMistakesMission(1)), '≤1 wrong pair');
+      expect(missionShortText(const MaxMistakesMission(2)), '≤2 wrong pairs');
+      expect(missionShortText(const MaxMistakesMission(0)), 'No wrong pairs');
+      expect(missionShortText(const GoldMatchesMission(1)), '1 gold match');
+      expect(missionShortText(const GoldMatchesMission(2)), '2 gold matches');
+    });
+  });
+
   group('ranks', () {
     test('one rank every 12 words', () {
       expect(rankFor(0).name, 'Beginner');

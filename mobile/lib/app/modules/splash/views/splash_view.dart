@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 
 import '../../../theme/app_colors.dart';
 import '../controllers/splash_controller.dart';
-import '../widgets/ornaments.dart';
+import '../../../widgets/ornaments.dart';
 
 /// M1 Splash (docs/design/mobile/m1_splash).
 class SplashView extends GetView<SplashController> {
