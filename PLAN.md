@@ -72,6 +72,7 @@ Goal: a real, playable game for levels 1–4 (layers, traps, combos, hints, shuf
 **Mobile – game engine (SOEUN SEREYVATH)**
 - [ ] Khmer text, dictionary and open-tile rules (`khmer.dart`, `dictionary.dart`, `board.dart`) + unit tests · 2026-12-21 to 2026-12-26 · SOEUN SEREYVATH
 - [ ] Board generator (always solvable, seeded random) and scoring (points, combo, stars, missions) + unit tests · 2026-12-27 to 2027-01-01 · SOEUN SEREYVATH
+- [x] M1 Splash screen (Kbach frame, Khmer tiles, gold loading bar, opens Home) + widget tests · 2026-12-26 to 2026-12-27 · SOEUN SEREYVATH
 - [ ] Game engine: tap, hint, shuffle, timer, pause, win / no moves / time's up · 2027-01-02 to 2027-01-05 · SOEUN SEREYVATH
 - [ ] Session progress (stars, best score, unlocking, words learned; kept in memory for guests) + Level Select screen · 2027-01-06 to 2027-01-08 · SOEUN SEREYVATH
 
@@ -165,3 +166,4 @@ Goal: every feature in GAME_LOGIC.md, all 12 levels, user accounts working on mo
 | 2026-12-12 | Split the team by area (mobile / backend / admin) and replaced the general Sprint 2–3 tasks with concrete tasks per area, based on GAME_LOGIC.md. Words & game data moved to the backend team. Week 7 kept light. | Tasks were too general and did not match the new stack; team also has another school project |
 | 2026-12-12 | Added 3 roles: guest (plays, nothing saved), user (email or phone login, progress saved on the server, guest progress kept on first login), admin (admin web). New tasks: auth, progress API, mobile login/register, admin users page. Backend login moved earlier so the admin login page does not wait. | Team decided players can have accounts |
 | 2026-12-12 | Added a leaderboard for users (backend endpoint: THOUNG SOKET, mobile screen: THOU THEARO). | Makes the game more interesting and gives players a reason to create an account |
+| 2026-12-26 | Added the M1 Splash screen task (SOEUN SEREYVATH). Mobile screens are built first with bundled data, so they do not wait for the backend. | Splash had no owner in the plan; teacher asked the team to finish the mobile screens and gameplay faster |
