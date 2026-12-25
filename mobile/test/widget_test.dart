@@ -18,8 +18,9 @@ class FakeApiProvider implements ApiProvider {
   }
 }
 
+// Starts on Home (the app itself starts on Splash, see splash_test.dart).
 GetMaterialApp buildApp() => GetMaterialApp(
-      initialRoute: AppPages.initial,
+      initialRoute: Routes.home,
       getPages: AppPages.routes,
     );
 
