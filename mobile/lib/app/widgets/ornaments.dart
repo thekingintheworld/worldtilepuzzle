@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 
-// Gold ornaments of the splash screen, drawn from the SVGs in
+// Gold ornaments, drawn from the SVGs in
 // docs/design/mobile/m1_splash/code.html (same paths, same viewBox).
+// Used by the splash screen and the gold cards (guest cards, profile, daily).
 
 /// Kbach corner (viewBox 48 × 48). Draws the top-left corner; flip it with
 /// [flipX] / [flipY] for the other three.
+///
+/// [simple]: only the outer curve and the dot, as on the cards
+/// (guest cards, profile, daily). The full one is used on the splash frame.
 class KbachCorner extends StatelessWidget {
   const KbachCorner({
     super.key,
@@ -12,12 +16,14 @@ class KbachCorner extends StatelessWidget {
     this.size = 40,
     this.flipX = false,
     this.flipY = false,
+    this.simple = false,
   });
 
   final Color color;
   final double size;
   final bool flipX;
   final bool flipY;
+  final bool simple;
 
   @override
   Widget build(BuildContext context) {
@@ -26,16 +32,17 @@ class KbachCorner extends StatelessWidget {
       scaleY: flipY ? -1 : 1,
       child: CustomPaint(
         size: Size.square(size),
-        painter: _KbachCornerPainter(color),
+        painter: _KbachCornerPainter(color, simple: simple),
       ),
     );
   }
 }
 
 class _KbachCornerPainter extends CustomPainter {
-  _KbachCornerPainter(this.color);
+  _KbachCornerPainter(this.color, {required this.simple});
 
   final Color color;
+  final bool simple;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -44,6 +51,13 @@ class _KbachCornerPainter extends CustomPainter {
     final outer = Path()
       ..moveTo(4, 22)
       ..cubicTo(4, 11, 11, 4, 22, 4);
+    if (simple) {
+      canvas
+        ..drawPath(outer, _stroke(color, 2))
+        ..drawCircle(const Offset(9, 9), 2, _fill(color));
+      return;
+    }
+
     final inner = Path()
       ..moveTo(8, 26)
       ..cubicTo(8, 15, 15, 8, 26, 8);
@@ -61,7 +75,8 @@ class _KbachCornerPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_KbachCornerPainter old) => old.color != color;
+  bool shouldRepaint(_KbachCornerPainter old) =>
+      old.color != color || old.simple != simple;
 }
 
 /// Small lotus at the top of the frame (viewBox 64 × 28).
