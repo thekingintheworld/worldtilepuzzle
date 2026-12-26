@@ -104,7 +104,7 @@ class _TopBar extends StatelessWidget {
         const SizedBox(width: 4),
         IconButton(
           tooltip: 'Settings',
-          onPressed: () => showInfo(context, 'Settings: coming soon'),
+          onPressed: c.openSettings,
           icon: const Icon(
             Icons.settings_outlined,
             color: AppColors.onSurfaceVariant,
@@ -230,7 +230,7 @@ class _MenuGrid extends StatelessWidget {
         iconColor: AppColors.accent,
         title: 'Leaderboard',
         subtitle: 'Top players',
-        onTap: () => showInfo(context, 'Leaderboard: coming soon'),
+        onTap: c.openLeaderboard,
       ),
       _MenuCard(
         icon: Icons.menu_book,

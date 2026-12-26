@@ -10,6 +10,7 @@ import '../../../utils/format.dart';
 import '../../../widgets/buttons.dart';
 import '../../../widgets/cards.dart';
 import '../../../widgets/ornaments.dart';
+import '../../../widgets/tile_tips.dart';
 import '../controllers/play_controller.dart';
 
 // ---------------------------------------------------------------------------
@@ -365,7 +366,7 @@ class PauseDialog extends StatelessWidget {
           SecondaryButton(
             label: 'Settings',
             icon: Icons.settings,
-            onPressed: () => showInfo(context, 'Settings: coming soon'),
+            onPressed: c.openSettings,
           ),
           _gap,
           SizedBox(
@@ -388,6 +389,38 @@ class PauseDialog extends StatelessWidget {
       ),
     );
   }
+}
+
+// ---------------------------------------------------------------------------
+// M16 first-time tip (the clock waits while it is open)
+// ---------------------------------------------------------------------------
+
+class TipDialog extends StatelessWidget {
+  const TipDialog({super.key, required this.c, required this.tip});
+
+  final PlayController c;
+  final TileTip tip;
+
+  @override
+  Widget build(BuildContext context) => DialogFrame(
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          'New tile!',
+          style: AppText.headlineLg.copyWith(color: AppColors.onSurface),
+        ),
+        const SizedBox(height: 16),
+        TileTipCard(tip: tip),
+        const SizedBox(height: 16),
+        PrimaryButton(
+          label: 'Got it',
+          icon: Icons.check,
+          onPressed: c.dismissTip,
+        ),
+      ],
+    ),
+  );
 }
 
 // ---------------------------------------------------------------------------

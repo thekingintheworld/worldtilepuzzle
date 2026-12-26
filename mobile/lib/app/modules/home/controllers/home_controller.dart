@@ -77,4 +77,8 @@ class HomeController extends GetxController {
   void openProfile() => Get.offNamed(Routes.profile);
 
   void logIn() => Get.toNamed(Routes.login);
+
+  void openLeaderboard() => Get.toNamed(Routes.leaderboard);
+
+  void openSettings() => Get.toNamed(Routes.settings);
 }

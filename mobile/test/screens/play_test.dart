@@ -10,6 +10,7 @@ import 'package:khmer_word_mahjong/app/routes/app_pages.dart';
 import 'package:khmer_word_mahjong/app/service/auth_service.dart';
 import 'package:khmer_word_mahjong/app/service/content_service.dart';
 import 'package:khmer_word_mahjong/app/service/progress_service.dart';
+import 'package:khmer_word_mahjong/app/service/settings_service.dart';
 
 import 'helpers.dart';
 
@@ -246,6 +247,69 @@ void main() {
     await tester.tap(find.text('Exit to Home'));
     await tester.pumpAndSettle();
     expect(find.text('CONTINUE'), findsOneWidget);
+  });
+
+  group('first-time special tile tips', () {
+    Future<PlayController> openWithTips(WidgetTester tester, int level) async {
+      putServices();
+      final c = Get.put(
+        PlayController(
+          Get.find<ContentService>(),
+          Get.find<ProgressService>(),
+          Get.find<AuthService>(),
+          args: PlayArgs.level(level),
+          runTimer: false,
+          rng: Rng(42),
+          settings: Get.find<SettingsService>(),
+        ),
+      );
+      await openScreen(tester, Routes.play);
+      return c;
+    }
+
+    testWidgets('level 1 has no special tiles: no tip', (tester) async {
+      final c = await openWithTips(tester, 1);
+      expect(c.tip.value, isNull);
+      expect(find.text('New tile!'), findsNothing);
+    });
+
+    testWidgets('level 6: gold, then clock; the clock waits', (tester) async {
+      final c = await openWithTips(tester, 6);
+      expect(find.text('New tile!'), findsOneWidget);
+      expect(find.text('Gold tile – double points!'), findsOneWidget);
+      c.tick(5000);
+      expect(c.engine.timeLeftMs, 150000, reason: 'paused while the tip shows');
+
+      await tester.tap(find.text('Got it'));
+      await tester.pumpAndSettle();
+      expect(find.text('Clock tile – +10 seconds!'), findsOneWidget);
+
+      await tester.tap(find.text('Got it'));
+      await tester.pumpAndSettle();
+      expect(find.text('New tile!'), findsNothing);
+      expect(c.engine.status, GameStatus.playing);
+      expect(Get.find<SettingsService>().seenTips, {'gold', 'clock'});
+
+      // Replay: tips are only shown the first time.
+      c.restart();
+      await tester.pumpAndSettle();
+      expect(find.text('New tile!'), findsNothing);
+    });
+
+    testWidgets('Settings from the pause menu, back keeps it paused', (
+      tester,
+    ) async {
+      final c = await openWithTips(tester, 1);
+      await tester.tap(find.byTooltip('Pause'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Settings'));
+      await tester.pumpAndSettle();
+      expect(find.text('App language'), findsOneWidget);
+      Get.back();
+      await tester.pumpAndSettle();
+      expect(find.text('Paused'), findsOneWidget);
+      expect(c.engine.status, GameStatus.paused);
+    });
   });
 
   testWidgets('Daily Challenge and Quick Play open their boards', (

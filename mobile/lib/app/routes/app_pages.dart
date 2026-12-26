@@ -7,6 +7,9 @@ import '../modules/daily/bindings/daily_binding.dart';
 import '../modules/daily/views/daily_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
+import '../modules/how_to_play/views/how_to_play_view.dart';
+import '../modules/leaderboard/bindings/leaderboard_binding.dart';
+import '../modules/leaderboard/views/leaderboard_view.dart';
 import '../modules/level_select/bindings/level_select_binding.dart';
 import '../modules/level_select/views/level_select_view.dart';
 import '../modules/onboarding/bindings/onboarding_binding.dart';
@@ -15,6 +18,8 @@ import '../modules/play/bindings/play_binding.dart';
 import '../modules/play/views/play_view.dart';
 import '../modules/profile/bindings/profile_binding.dart';
 import '../modules/profile/views/profile_view.dart';
+import '../modules/settings/bindings/settings_binding.dart';
+import '../modules/settings/views/settings_view.dart';
 import '../modules/splash/bindings/splash_binding.dart';
 import '../modules/splash/views/splash_view.dart';
 import '../modules/vocabulary/bindings/vocabulary_binding.dart';
@@ -91,5 +96,16 @@ class AppPages {
       page: () => const PlayView(),
       binding: PlayBinding(),
     ),
+    GetPage(
+      name: _Paths.leaderboard,
+      page: () => const LeaderboardView(),
+      binding: LeaderboardBinding(),
+    ),
+    GetPage(
+      name: _Paths.settings,
+      page: () => const SettingsView(),
+      binding: SettingsBinding(),
+    ),
+    GetPage(name: _Paths.howToPlay, page: () => const HowToPlayView()),
   ];
 }
