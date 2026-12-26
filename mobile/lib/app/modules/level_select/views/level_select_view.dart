@@ -45,7 +45,10 @@ class LevelSelectView extends GetView<LevelSelectController> {
                       null => null,
                       final lock => LevelSelectController.lockText(lock),
                     },
-                    onTap: () => showInfo(context, controller.open(level)),
+                    onTap: () {
+                      final locked = controller.open(level);
+                      if (locked != null) showInfo(context, locked);
+                    },
                   ),
                   if (level != group.levels.last) const SizedBox(height: 8),
                 ],

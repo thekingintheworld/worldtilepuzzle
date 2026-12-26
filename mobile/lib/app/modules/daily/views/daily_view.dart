@@ -151,7 +151,7 @@ class _DailyCard extends StatelessWidget {
           PrimaryButton(
             label: 'Play',
             icon: Icons.play_arrow_rounded,
-            onPressed: () => showInfo(context, controller.playDaily()),
+            onPressed: controller.playDaily,
           ),
         ],
       ),
@@ -275,9 +275,7 @@ class _QuickPlayCard extends StatelessWidget {
           SecondaryButton(
             label: 'Play',
             icon: Icons.play_arrow_rounded,
-            onPressed: canPlay
-                ? () => showInfo(context, controller.playQuick())
-                : null,
+            onPressed: canPlay ? controller.playQuick : null,
           ),
         ],
       ),

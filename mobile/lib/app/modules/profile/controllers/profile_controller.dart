@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../../data/models/player.dart';
 import '../../../game/progress.dart';
 import '../../../game/scoring.dart';
+import '../../../routes/app_pages.dart';
 import '../../../service/auth_service.dart';
 import '../../../service/content_service.dart';
 import '../../../service/progress_service.dart';
@@ -63,8 +64,12 @@ class ProfileController extends GetxController {
 
   int get earnedCount => achievements.where(isEarned).length;
 
-  void logOut() => _auth.logOut();
+  void logOut() {
+    _auth.logOut();
+    Get.offAllNamed(Routes.login);
+  }
 
-  /// TODO(SOKET): open Register / Login (M3) once they exist.
-  void logIn() => _auth.logInDemo();
+  void logIn() => Get.toNamed(Routes.login);
+
+  void register() => Get.toNamed(Routes.register);
 }

@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../game/khmer.dart';
 import '../../../game/models.dart';
 import '../../../game/progress.dart';
+import '../../../routes/app_pages.dart';
 import '../../../service/auth_service.dart';
 import '../../../service/content_service.dart';
 import '../../../service/progress_service.dart';
@@ -96,5 +97,5 @@ class VocabularyController extends GetxController {
 
   void toggleFavourite(String wordId) => _progress.toggleFavourite(wordId);
 
-  void logIn() => _auth.logInDemo();
+  void logIn() => Get.toNamed(Routes.login);
 }

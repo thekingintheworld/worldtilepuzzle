@@ -1,7 +1,9 @@
 import 'package:get/get.dart';
 
+import '../../../game/game_factory.dart';
 import '../../../game/models.dart';
 import '../../../game/progress.dart';
+import '../../../routes/app_pages.dart';
 import '../../../service/content_service.dart';
 import '../../../service/progress_service.dart';
 
@@ -67,10 +69,9 @@ class LevelSelectController extends GetxController {
     NeedsLevel(:final level) => 'Clear level $level',
   };
 
-  /// What happens when a level card is tapped. Returns a message to show.
-  ///
-  /// TODO(SEREYVATH): open the Play screen (M6) once the engine is ready.
-  String open(LevelConfig level) {
+  /// What happens when a level card is tapped: opens the Play screen, or
+  /// returns why the level is locked (shown in a snack bar).
+  String? open(LevelConfig level) {
     final lock = lockFor(level);
     if (lock != null) {
       return switch (lock) {
@@ -79,6 +80,7 @@ class LevelSelectController extends GetxController {
         NeedsLevel(:final level) => 'Clear level $level to unlock this one',
       };
     }
-    return 'Level ${level.level} · ${level.title}: the Play screen is coming soon';
+    Get.toNamed(Routes.play, arguments: PlayArgs.level(level.level));
+    return null;
   }
 }

@@ -73,14 +73,14 @@ Goal: a real, playable game for levels 1–4 (layers, traps, combos, hints, shuf
 - [x] Khmer text, dictionary and open-tile rules (`khmer.dart`, `dictionary.dart`, `board.dart`) + unit tests · 2026-12-21 to 2026-12-26 · SOEUN SEREYVATH
 - [x] Board generator (always solvable, seeded random) and scoring (points, combo, stars, missions) + unit tests · 2026-12-27 to 2027-01-01 · SOEUN SEREYVATH
 - [x] M1 Splash screen (Kbach frame, Khmer tiles, gold loading bar, opens Home) + widget tests · 2026-12-26 to 2026-12-27 · SOEUN SEREYVATH
-- [ ] Game engine: tap, hint, shuffle, timer, pause, win / no moves / time's up · 2027-01-02 to 2027-01-05 · SOEUN SEREYVATH
+- [x] Game engine: tap, hint, shuffle, timer, pause, win / no moves / time's up · 2027-01-02 to 2027-01-05 · SOEUN SEREYVATH
 - [ ] Session progress (stars, best score, unlocking, words learned; kept in memory for guests) + Level Select screen · 2027-01-06 to 2027-01-08 · SOEUN SEREYVATH
 
 **Mobile – screens & UI (SOEURY SREYNO)**
 - [ ] Khmer font (Kantumruy Pro), app theme, Tile and Board widgets (layers, open/locked, selected), tested with the 6-tile board from GAME_LOGIC Part 3 · 2026-12-21 to 2026-12-28 · SOEURY SREYNO
-- [ ] Play screen: header (score, timer, pairs), hint/shuffle/pause buttons, match feedback card · 2026-12-29 to 2027-01-03 · SOEURY SREYNO
-- [ ] Overlays: Pause, Level Complete, No Moves Left, Time's Up · 2027-01-04 to 2027-01-06 · SOEURY SREYNO
-- [ ] Home screen + navigation (Home → Level Select → Play) · 2027-01-06 to 2027-01-08 · SOEURY SREYNO
+- [x] Play screen: header (score, timer, pairs), hint/shuffle/pause buttons, match feedback card · 2026-12-29 to 2027-01-03 · SOEUN SEREYVATH
+- [x] Overlays: Pause, Level Complete, No Moves Left, Time's Up · 2027-01-04 to 2027-01-06 · SOEUN SEREYVATH
+- [x] Home screen + navigation (Home → Level Select → Play) · 2027-01-06 to 2027-01-08 · SOEUN SEREYVATH
 
 **Backend (THOUNG SOKET, THOU THEARO)**
 - [ ] Migration setup (`data-source.ts`, `migration:run`, seed script) · 2026-12-21 to 2026-12-22 · THOUNG SOKET
@@ -102,7 +102,7 @@ Goal: a real, playable game for levels 1–4 (layers, traps, combos, hints, shuf
 Goal: every feature in GAME_LOGIC.md, all 12 levels, user accounts working on mobile, and mobile + admin + backend connected.
 
 **Mobile**
-- [ ] Special tiles (gold, clock, ice) and fog · 2027-01-08 to 2027-01-11 · SOEUN SEREYVATH
+- [x] Special tiles (gold, clock, ice) and fog · 2027-01-08 to 2027-01-11 · SOEUN SEREYVATH
 - [ ] Vocabulary screen (learned words, meanings, favourites) + Profile screen (ranks, achievements) · 2027-01-11 to 2027-01-13 · SOEUN SEREYVATH
 - [ ] Daily Challenge + Quick Play · 2027-01-13 to 2027-01-14 · SOEUN SEREYVATH
 - [ ] Missions on level cards + review question on Level Complete · 2027-01-08 to 2027-01-10 · SOEURY SREYNO
@@ -168,3 +168,4 @@ Goal: every feature in GAME_LOGIC.md, all 12 levels, user accounts working on mo
 | 2026-12-12 | Added a leaderboard for users (backend endpoint: THOUNG SOKET, mobile screen: THOU THEARO). | Makes the game more interesting and gives players a reason to create an account |
 | 2026-12-26 | Added the M1 Splash screen task (SOEUN SEREYVATH). Mobile screens are built first with bundled data, so they do not wait for the backend. | Splash had no owner in the plan; teacher asked the team to finish the mobile screens and gameplay faster |
 | 2026-12-26 | Ticked the two engine tasks (done in PR #6 and PR #7). Built the M5 Level Select, M11 Vocabulary, M12 Profile and M14 Daily / Quick Play screens with bundled levels 1–12 and sample words + a demo player, plus the shared bottom navigation. Their tasks stay open until the Play buttons and saved progress work. | Teacher asked for the mobile screens first, without waiting for the backend |
+| 2026-12-26 | Game engine done early (`engine.dart`, `game_factory.dart`) with special tiles and fog, so every level 1–12 is playable with the sample words. Play screen, overlays (Pause, Level Complete with review question, No Moves Left, Time's Up) and Home moved from SOEURY SREYNO to SOEUN SEREYVATH and are done; SOEURY SREYNO keeps the font + theme task. Also built the M2 How to Play and M3 Login / Register screens (UI only, no backend yet): the token, secure storage and API parts of THOUNG SOKET's task and the first-time tips of SOEURY SREYNO's task are still open. Finished rounds are recorded in memory (saving on the phone is still the Session progress task). | Teacher asked for all mobile screens and gameplay to work for the demo; teammates had not started yet |

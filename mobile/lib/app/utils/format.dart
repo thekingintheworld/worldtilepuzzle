@@ -21,3 +21,10 @@ String formatLongDate(DateTime d) =>
 /// "1 time", "3 times"
 String plural(int n, String one, [String? many]) =>
     '$n ${n == 1 ? one : (many ?? '${one}s')}';
+
+/// Clock text: 135000 ms → "02:15". Rounds up, so "00:00" means time's up.
+String formatClock(int ms) {
+  final total = ms <= 0 ? 0 : (ms + 999) ~/ 1000;
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${two(total ~/ 60)}:${two(total % 60)}';
+}

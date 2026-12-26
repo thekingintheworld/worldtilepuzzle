@@ -1,7 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 
+import 'package:khmer_word_mahjong/app/data/sample/sample_data.dart';
 import 'package:khmer_word_mahjong/app/routes/app_pages.dart';
+import 'package:khmer_word_mahjong/app/service/auth_service.dart';
 
 import 'helpers.dart';
 
@@ -53,19 +56,27 @@ void main() {
       }
     });
 
-    testWidgets('log out shows the guest card, log in brings it back', (
+    testWidgets('log out opens Login, logging in again keeps the progress', (
       tester,
     ) async {
       await openScreen(tester, Routes.profile);
 
       await tester.tap(find.text('Log out'));
       await tester.pumpAndSettle();
-      expect(find.text('Create an account to get a profile'), findsOneWidget);
-      expect(find.text('Demo Player'), findsNothing);
+      expect(find.text('Welcome back'), findsOneWidget);
+      expect(Get.find<AuthService>().isGuest, isTrue);
 
+      await tester.enterText(
+        find.byKey(const ValueKey('field-Email or phone number')),
+        demoPlayer.contact,
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('field-Password')),
+        'secret1',
+      );
       await tester.tap(find.text('Log in'));
       await tester.pumpAndSettle();
-      expect(find.text('Demo Player'), findsOneWidget);
+      expect(find.text('Demo Player'), findsOneWidget); // Home
       expect(
         find.text('18'),
         findsOneWidget,

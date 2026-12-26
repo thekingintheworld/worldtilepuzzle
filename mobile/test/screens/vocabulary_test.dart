@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 
+import 'package:khmer_word_mahjong/app/data/sample/sample_data.dart';
 import 'package:khmer_word_mahjong/app/routes/app_pages.dart';
 
 import 'helpers.dart';
@@ -104,7 +105,23 @@ void main() {
 
       await tester.tap(find.text('Log in'));
       await tester.pumpAndSettle();
-      expect(find.text('My Words – 9 of 12'), findsOneWidget);
+      expect(find.text('Welcome back'), findsOneWidget);
+
+      await tester.enterText(
+        find.byKey(const ValueKey('field-Email or phone number')),
+        demoPlayer.contact,
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('field-Password')),
+        'secret1',
+      );
+      await tester.tap(find.text('Log in'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('My Words – 9 of 12'),
+        findsOneWidget,
+        reason: 'back on Vocabulary',
+      );
     });
   });
 }

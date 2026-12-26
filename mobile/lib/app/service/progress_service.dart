@@ -43,6 +43,37 @@ class ProgressService extends GetxService {
     progress.value = next;
   }
 
+  /// Adds a finished (or abandoned) round. Called once per round by
+  /// PlayController. TODO(Progress task): also save it on the phone and
+  /// check achievements.
+  void recordRound({
+    required List<String> wordIds,
+    int bestCombo = 0,
+    bool won = false,
+    int? level,
+    int stars = 0,
+    int score = 0,
+    bool isDaily = false,
+  }) => _save(
+    progress.value.withRound(
+      now: now(),
+      wordIds: wordIds,
+      bestCombo: bestCombo,
+      won: won,
+      level: level,
+      stars: stars,
+      score: score,
+      isDaily: isDaily,
+    ),
+  );
+
+  /// Register: the guest's progress becomes the new account's progress
+  /// (call it before signing in), and the guest starts fresh.
+  void moveGuestTo(String contact) {
+    _byProfile[contact] = _byProfile['guest'] ?? PlayerProgress.empty;
+    _byProfile['guest'] = PlayerProgress.empty;
+  }
+
   void toggleFavourite(String wordId) =>
       _save(progress.value.toggleFavourite(wordId));
 }

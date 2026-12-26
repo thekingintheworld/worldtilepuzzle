@@ -113,6 +113,75 @@ class PlayerProgress {
     );
   }
 
+  /// Returns a copy with one finished round added (GAME_LOGIC.md Part 9.6).
+  ///
+  /// - Every word matched goes into the vocabulary, even in a lost round.
+  /// - A won [level] keeps the best stars and the best score.
+  /// - A won [isDaily] round updates the streak and today's best score.
+  PlayerProgress withRound({
+    required DateTime now,
+    required List<String> wordIds,
+    int bestCombo = 0,
+    bool won = false,
+    int? level,
+    int stars = 0,
+    int score = 0,
+    bool isDaily = false,
+  }) {
+    final words = {...vocabulary};
+    for (final id in wordIds) {
+      final old = words[id];
+      words[id] = old == null
+          ? WordProgress(firstFound: now)
+          : WordProgress(
+              firstFound: old.firstFound,
+              timesMatched: old.timesMatched + 1,
+              favourite: old.favourite,
+            );
+    }
+
+    var levels = this.levels;
+    if (won && level != null) {
+      final old = levels[level];
+      levels = {
+        ...levels,
+        level: LevelProgress(
+          stars: old == null || stars > old.stars ? stars : old.stars,
+          bestScore: old == null || score > old.bestScore
+              ? score
+              : old.bestScore,
+        ),
+      };
+    }
+
+    var daily = this.daily;
+    if (won && isDaily) {
+      final last = daily.lastPlayed;
+      final daysAgo = last == null
+          ? null
+          : _day(now).difference(_day(last)).inDays;
+      daily = switch (daysAgo) {
+        0 => DailyProgress(
+          lastPlayed: now,
+          streak: daily.streak,
+          bestScore: score > daily.bestScore ? score : daily.bestScore,
+        ),
+        1 => DailyProgress(
+          lastPlayed: now,
+          streak: daily.streak + 1,
+          bestScore: score,
+        ),
+        _ => DailyProgress(lastPlayed: now, streak: 1, bestScore: score),
+      };
+    }
+    return copyWith(
+      vocabulary: words,
+      levels: levels,
+      daily: daily,
+      bestCombo: bestCombo > this.bestCombo ? bestCombo : this.bestCombo,
+    );
+  }
+
   PlayerProgress copyWith({
     Map<int, LevelProgress>? levels,
     Map<String, WordProgress>? vocabulary,

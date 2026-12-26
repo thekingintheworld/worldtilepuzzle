@@ -52,14 +52,14 @@ void main() {
       expect(snackText(tester), 'Level 9 is locked: you need 30 ★ in total');
     });
 
-    testWidgets('tapping an open level (Play screen not ready yet)', (
-      tester,
-    ) async {
+    testWidgets('tapping an open level opens the Play screen', (tester) async {
       await openScreen(tester, Routes.levels);
 
       await tester.tap(find.text('Culture & Arts'));
-      await tester.pump();
-      expect(snackText(tester), contains('Level 8'));
+      await tester.pumpAndSettle();
+      expect(find.text('Level 8: Culture & Arts'), findsOneWidget);
+      expect(find.text('0 / 12'), findsOneWidget);
+      await leavePlay(tester);
     });
 
     testWidgets('bottom nav opens Vocabulary', (tester) async {

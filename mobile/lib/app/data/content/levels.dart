@@ -162,3 +162,21 @@ const bundledLevels = <LevelConfig>[
     minStars: 30,
   ),
 ];
+
+/// Khmer titles shown under the English one (Home, Play screen).
+///
+/// Levels 1, 5 and 8 come from the designs. TODO(THEARO): check the others.
+const levelTitlesKm = <int, String>{
+  1: 'ការសួរសុខទុក្ខប្រចាំថ្ងៃ',
+  2: 'សាលារៀន និងការសិក្សា',
+  3: 'អាហារ និងភេសជ្ជៈ',
+  4: 'ផ្ទះ និងមិត្តភក្តិ',
+  5: 'ទីក្រុង និងការធ្វើដំណើរ',
+  6: 'បច្ចេកវិទ្យា',
+  7: 'ធម្មជាតិ និងអាកាសធាតុ',
+  8: 'វប្បធម៌ និងសិល្បៈ',
+  9: 'អក្សរសាស្ត្រ ១',
+  10: 'អក្សរសាស្ត្រ ២',
+  11: 'អក្សរសាស្ត្រ ៣',
+  12: 'អ្នកជំនាញពាក្យ',
+};
