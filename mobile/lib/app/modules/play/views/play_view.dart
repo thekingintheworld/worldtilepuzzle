@@ -68,7 +68,11 @@ class PlayView extends GetView<PlayController> {
                 ),
               ),
               if (s.status == GameStatus.paused)
-                Scrim(child: PauseDialog(c: c)),
+                c.tip.value != null
+                    ? Scrim(
+                        child: TipDialog(c: c, tip: c.tip.value!),
+                      )
+                    : Scrim(child: PauseDialog(c: c)),
               if (s.status == GameStatus.noMoves)
                 Scrim(child: NoMovesDialog(c: c)),
               if (s.status == GameStatus.timeUp)

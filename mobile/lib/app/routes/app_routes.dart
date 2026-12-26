@@ -14,6 +14,9 @@ abstract class Routes {
   static const login = _Paths.login;
   static const register = _Paths.register;
   static const play = _Paths.play;
+  static const leaderboard = _Paths.leaderboard;
+  static const settings = _Paths.settings;
+  static const howToPlay = _Paths.howToPlay;
 }
 
 abstract class _Paths {
@@ -28,4 +31,7 @@ abstract class _Paths {
   static const login = '/login';
   static const register = '/register';
   static const play = '/play';
+  static const leaderboard = '/leaderboard';
+  static const settings = '/settings';
+  static const howToPlay = '/how-to-play';
 }

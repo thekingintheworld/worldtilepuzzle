@@ -38,6 +38,11 @@ Future<void> openScreen(WidgetTester tester, String route) async {
 /// The Play screen runs a real 100 ms timer: leave through the pause menu
 /// so it is stopped before the test ends.
 Future<void> leavePlay(WidgetTester tester) async {
+  // Close any first-time special tile tips.
+  while (find.text('Got it').evaluate().isNotEmpty) {
+    await tester.tap(find.text('Got it'));
+    await tester.pumpAndSettle();
+  }
   await tester.tap(find.byTooltip('Pause'));
   await tester.pumpAndSettle();
   await tester.tap(find.text('Exit to Home'));

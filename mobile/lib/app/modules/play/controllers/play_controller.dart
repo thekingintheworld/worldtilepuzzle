@@ -13,6 +13,8 @@ import '../../../routes/app_pages.dart';
 import '../../../service/auth_service.dart';
 import '../../../service/content_service.dart';
 import '../../../service/progress_service.dart';
+import '../../../service/settings_service.dart';
+import '../../../widgets/tile_tips.dart';
 
 /// The card that slides up after two tiles are picked (M7).
 enum FeedbackKind { matched, invalid, neededElsewhere }
@@ -38,13 +40,18 @@ class PlayController extends GetxController with WidgetsBindingObserver {
     PlayArgs? args,
     this.runTimer = true,
     Rng? rng,
-  }) : args = args ?? const PlayArgs.level(1),
+    SettingsService? settings,
+  }) : _settings = settings,
+       args = args ?? const PlayArgs.level(1),
        _rng = rng ?? Rng(DateTime.now().microsecondsSinceEpoch);
 
   final ContentService _content;
   final ProgressService _progress;
   final AuthService _auth;
   final Rng _rng;
+
+  /// For the first-time tips. Null = no tips (most tests).
+  final SettingsService? _settings;
 
   /// Tests turn the timer off and call [tick] themselves.
   final bool runTimer;
@@ -56,6 +63,10 @@ class PlayController extends GetxController with WidgetsBindingObserver {
 
   /// Stars earned (only when won).
   final stars = 0.obs;
+
+  /// A first-time special tile tip on screen (the game is paused).
+  final tip = Rxn<TileTip>();
+  final _tips = <TileTip>[];
 
   Timer? _timer;
   final _watch = Stopwatch();
@@ -103,6 +114,7 @@ class PlayController extends GetxController with WidgetsBindingObserver {
     snap = Rx<GameSnapshot>(engine.snapshot());
     WidgetsBinding.instance.addObserver(this);
     _startTimer();
+    _queueTips();
   }
 
   @override
@@ -231,7 +243,7 @@ class PlayController extends GetxController with WidgetsBindingObserver {
   }
 
   void resume() {
-    if (engine.status != GameStatus.paused) return;
+    if (engine.status != GameStatus.paused || tip.value != null) return;
     engine.resume();
     _startTimer();
     _update();
@@ -275,9 +287,54 @@ class PlayController extends GetxController with WidgetsBindingObserver {
     stars.value = 0;
     _hideFeedback();
     engine = _newEngine();
+    _tips.clear();
+    tip.value = null;
     _startTimer();
     _update();
+    _queueTips();
   }
+
+  // ---------- First-time tips (GAME_LOGIC Part 5) ----------
+
+  /// Special tiles on this board the player has not seen a tip for yet.
+  void _queueTips() {
+    final settings = _settings;
+    if (settings == null) return;
+    final tiles = engine.tiles;
+    _tips
+      ..clear()
+      ..addAll(
+        [
+          if (tiles.any((t) => t.special == TileSpecial.gold)) TileTip.gold,
+          if (tiles.any((t) => t.special == TileSpecial.clock)) TileTip.clock,
+          if (tiles.any((t) => t.ice > 0)) TileTip.ice,
+          if (engine.fog) TileTip.fog,
+        ].where((t) => !settings.seenTips.contains(t.name)),
+      );
+    _nextTip();
+  }
+
+  void _nextTip() {
+    if (_tips.isEmpty) {
+      tip.value = null;
+      return;
+    }
+    tip.value = _tips.removeAt(0);
+    engine.pause();
+    _stopTimer();
+    _update();
+  }
+
+  /// "Got it": the next tip, or back to the game.
+  void dismissTip() {
+    final shown = tip.value;
+    if (shown == null) return;
+    _settings?.seenTips.add(shown.name);
+    _nextTip();
+    if (tip.value == null) resume();
+  }
+
+  void openSettings() => Get.toNamed(Routes.settings);
 
   void _update() {
     snap.value = engine.snapshot();

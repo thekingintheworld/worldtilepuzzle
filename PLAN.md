@@ -106,11 +106,11 @@ Goal: every feature in GAME_LOGIC.md, all 12 levels, user accounts working on mo
 - [ ] Vocabulary screen (learned words, meanings, favourites) + Profile screen (ranks, achievements) · 2027-01-11 to 2027-01-13 · SOEUN SEREYVATH
 - [ ] Daily Challenge + Quick Play · 2027-01-13 to 2027-01-14 · SOEUN SEREYVATH
 - [ ] Missions on level cards + review question on Level Complete · 2027-01-08 to 2027-01-10 · SOEURY SREYNO
-- [ ] Settings + How to Play screens · 2027-01-10 to 2027-01-12 · SOEURY SREYNO
-- [ ] Improve Game UI & User Experience (onboarding, first-time tips for special tiles) · 2027-01-12 to 2027-01-14 · SOEURY SREYNO
+- [x] Settings + How to Play screens · 2027-01-10 to 2027-01-12 · SOEUN SEREYVATH
+- [x] Improve Game UI & User Experience (onboarding, first-time tips for special tiles) · 2027-01-12 to 2027-01-14 · SOEUN SEREYVATH
 - [ ] Login / Register screens (email or phone), "Play as guest" button, keep the token in secure storage, log out · 2027-01-08 to 2027-01-10 · THOUNG SOKET
 - [ ] Load words and levels from the API (bundled data as fallback); save progress to the server for users; send guest progress on first login · 2027-01-10 to 2027-01-12 · THOUNG SOKET
-- [ ] Leaderboard screen (top players, your own rank highlighted, "log in to join" for guests) · 2027-01-10 to 2027-01-12 · THOU THEARO
+- [x] Leaderboard screen (top players, your own rank highlighted, "log in to join" for guests) · 2027-01-10 to 2027-01-12 · SOEUN SEREYVATH
 - [ ] Add Sound Effects & Animations · 2027-01-12 to 2027-01-14 · THOU THEARO
 
 **Backend**
@@ -169,3 +169,4 @@ Goal: every feature in GAME_LOGIC.md, all 12 levels, user accounts working on mo
 | 2026-12-26 | Added the M1 Splash screen task (SOEUN SEREYVATH). Mobile screens are built first with bundled data, so they do not wait for the backend. | Splash had no owner in the plan; teacher asked the team to finish the mobile screens and gameplay faster |
 | 2026-12-26 | Ticked the two engine tasks (done in PR #6 and PR #7). Built the M5 Level Select, M11 Vocabulary, M12 Profile and M14 Daily / Quick Play screens with bundled levels 1–12 and sample words + a demo player, plus the shared bottom navigation. Their tasks stay open until the Play buttons and saved progress work. | Teacher asked for the mobile screens first, without waiting for the backend |
 | 2026-12-26 | Game engine done early (`engine.dart`, `game_factory.dart`) with special tiles and fog, so every level 1–12 is playable with the sample words. Play screen, overlays (Pause, Level Complete with review question, No Moves Left, Time's Up) and Home moved from SOEURY SREYNO to SOEUN SEREYVATH and are done; SOEURY SREYNO keeps the font + theme task. Also built the M2 How to Play and M3 Login / Register screens (UI only, no backend yet): the token, secure storage and API parts of THOUNG SOKET's task and the first-time tips of SOEURY SREYNO's task are still open. Finished rounds are recorded in memory (saving on the phone is still the Session progress task). | Teacher asked for all mobile screens and gameplay to work for the demo; teammates had not started yet |
+| 2026-12-26 | Built the last 3 mobile screens: M13 Leaderboard (sample players until THOUNG SOKET's leaderboard endpoint), M15 Settings (kept in memory) and M16 How to Play + first-time special tile tips in the game. Moved those tasks from SOEURY SREYNO and THOU THEARO to SOEUN SEREYVATH. All 16 mobile screens are now built. | Teacher asked for every screen to work for the client demo |

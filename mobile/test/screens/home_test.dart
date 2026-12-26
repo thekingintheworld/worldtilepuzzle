@@ -46,9 +46,16 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Leaderboard'));
-      await tester.pump();
-      expect(snackText(tester), 'Leaderboard: coming soon');
-      await tester.pumpAndSettle(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      expect(find.text('Top 50'), findsOneWidget);
+      Get.back();
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Settings'));
+      await tester.pumpAndSettle();
+      expect(find.text('App language'), findsOneWidget);
+      Get.back();
+      await tester.pumpAndSettle();
 
       await tester.tap(find.text('Levels').first);
       await tester.pumpAndSettle();
