@@ -1,7 +1,9 @@
 import 'package:get/get.dart';
 
+import '../../../game/game_factory.dart';
 import '../../../game/progress.dart';
 import '../../../game/scoring.dart';
+import '../../../routes/app_pages.dart';
 import '../../../service/progress_service.dart';
 import '../../../utils/format.dart';
 
@@ -35,9 +37,11 @@ class DailyController extends GetxController {
 
   bool get canQuickPlay => poolSize > 0;
 
-  /// TODO(SEREYVATH): start the daily board (engine + Play screen M6).
-  String playDaily() => 'Daily Challenge: the Play screen is coming soon';
+  /// Today's board, the same for everyone (dailySeed).
+  void playDaily() =>
+      Get.toNamed(Routes.play, arguments: const PlayArgs.daily());
 
-  /// TODO(SEREYVATH): start a Quick Play board from the learned words.
-  String playQuick() => 'Quick Play: the Play screen is coming soon';
+  /// A board from the learned words.
+  void playQuick() =>
+      Get.toNamed(Routes.play, arguments: const PlayArgs.quick());
 }

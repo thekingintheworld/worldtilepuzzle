@@ -7,14 +7,16 @@ import 'package:khmer_word_mahjong/app/routes/app_pages.dart';
 import 'package:khmer_word_mahjong/app/service/auth_service.dart';
 import 'package:khmer_word_mahjong/app/service/content_service.dart';
 import 'package:khmer_word_mahjong/app/service/progress_service.dart';
+import 'package:khmer_word_mahjong/app/service/settings_service.dart';
 
 /// "Today" in the screen tests.
 final testNow = DateTime(2026, 12, 26, 10);
 
 /// The same services as the app, with a fixed clock.
 /// [guest]: start as a guest instead of the demo player.
-void putServices({bool guest = false}) {
+void putServices({bool guest = false, bool onboardingSeen = true}) {
   Get.testMode = true;
+  Get.put(SettingsService(onboardingSeen: onboardingSeen));
   Get.put(ContentService());
   final auth = Get.put(AuthService(startWith: guest ? null : demoPlayer));
   Get.put(ProgressService(auth, clock: () => testNow));
@@ -30,6 +32,15 @@ Future<void> openScreen(WidgetTester tester, String route) async {
   await tester.pumpWidget(
     GetMaterialApp(initialRoute: route, getPages: AppPages.routes),
   );
+  await tester.pumpAndSettle();
+}
+
+/// The Play screen runs a real 100 ms timer: leave through the pause menu
+/// so it is stopped before the test ends.
+Future<void> leavePlay(WidgetTester tester) async {
+  await tester.tap(find.byTooltip('Pause'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Exit to Home'));
   await tester.pumpAndSettle();
 }
 

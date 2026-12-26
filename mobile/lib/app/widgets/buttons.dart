@@ -92,14 +92,19 @@ class _ButtonContent extends StatelessWidget {
   Widget build(BuildContext context) {
     // The style goes on the Text (not the ButtonStyle) so the label keeps
     // the app theme's font and the button's color.
-    final text = Text(label, style: AppText.labelLg);
+    final text = Text(
+      label,
+      style: AppText.labelLg,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
     if (icon == null) return text;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(icon, size: 22, color: iconColor),
         const SizedBox(width: 8),
-        text,
+        Flexible(child: text),
       ],
     );
   }

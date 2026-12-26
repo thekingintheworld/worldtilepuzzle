@@ -4,6 +4,8 @@ import 'package:flutter/animation.dart';
 import 'package:get/get.dart';
 
 import '../../../routes/app_pages.dart';
+import '../../../service/auth_service.dart';
+import '../../../service/settings_service.dart';
 
 /// M1 Splash: fills the gold loading bar, then opens the next screen.
 ///
@@ -14,11 +16,22 @@ class SplashController extends GetxController
     with GetSingleTickerProviderStateMixin {
   SplashController({
     this.duration = const Duration(milliseconds: 2400),
-    this.nextRoute = Routes.home,
+    this.nextRoute,
   });
 
   final Duration duration;
-  final String nextRoute;
+
+  /// Tests set this. Otherwise see [route].
+  final String? nextRoute;
+
+  /// GAME_LOGIC.md Part 10: How to Play the first time, then Login for
+  /// guests, Home if logged in.
+  static String route() {
+    if (!Get.find<SettingsService>().onboardingSeen.value) {
+      return Routes.onboarding;
+    }
+    return Get.find<AuthService>().isGuest ? Routes.login : Routes.home;
+  }
 
   /// Text under the bar, one after another as the bar fills.
   static const messages = [
@@ -45,7 +58,7 @@ class SplashController extends GetxController
       ..forward();
   }
 
-  void _goNext() => Get.offAllNamed(nextRoute);
+  void _goNext() => Get.offAllNamed(nextRoute ?? route());
 
   @override
   void onClose() {

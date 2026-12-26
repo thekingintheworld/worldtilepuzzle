@@ -48,7 +48,10 @@ class _GuestBody extends StatelessWidget {
               'Track your stars, rank, achievements, and daily streak '
               'across devices.',
           buttons: [
-            PrimaryButton(label: 'Create account', onPressed: controller.logIn),
+            PrimaryButton(
+              label: 'Create account',
+              onPressed: controller.register,
+            ),
             SecondaryButton(label: 'Log in', onPressed: controller.logIn),
           ],
         ),

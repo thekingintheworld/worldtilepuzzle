@@ -33,16 +33,20 @@ void main() {
       expect(quickPlayButton(tester).onPressed, isNotNull);
 
       await tester.tap(find.byType(OutlinedButton));
-      await tester.pump();
-      expect(snackText(tester), startsWith('Quick Play'));
+      await tester.pumpAndSettle();
+      expect(find.text('Hint (3)'), findsOneWidget, reason: 'Play screen');
+      expect(find.text('0 / 6'), findsOneWidget);
+      await leavePlay(tester);
     });
 
-    testWidgets('play daily (Play screen not ready yet)', (tester) async {
+    testWidgets('Play opens the daily board', (tester) async {
       await openScreen(tester, Routes.daily);
 
       await tester.tap(find.byType(FilledButton));
-      await tester.pump();
-      expect(snackText(tester), startsWith('Daily Challenge'));
+      await tester.pumpAndSettle();
+      expect(find.text('Daily Challenge'), findsWidgets);
+      expect(find.text('0 / 10'), findsOneWidget);
+      await leavePlay(tester);
     });
   });
 

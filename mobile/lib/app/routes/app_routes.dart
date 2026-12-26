@@ -10,6 +10,10 @@ abstract class Routes {
   static const vocabulary = _Paths.vocabulary;
   static const profile = _Paths.profile;
   static const daily = _Paths.daily;
+  static const onboarding = _Paths.onboarding;
+  static const login = _Paths.login;
+  static const register = _Paths.register;
+  static const play = _Paths.play;
 }
 
 abstract class _Paths {
@@ -20,4 +24,8 @@ abstract class _Paths {
   static const vocabulary = '/vocabulary';
   static const profile = '/profile';
   static const daily = '/daily';
+  static const onboarding = '/onboarding';
+  static const login = '/login';
+  static const register = '/register';
+  static const play = '/play';
 }
