@@ -1,9 +1,9 @@
 # Proposal and Architecture Design
 
-- **Team:** Team X (CoreFive)
+- **Team:** Team 13 (CoreFive)
 - **App name:** Khmer Word Mahjong (ល្បែងផ្គុំពាក្យខ្មែរ)
 - **Team repository URL:** https://github.com/thekingintheworld/worldtilepuzzle
-- **Report written by:** TODO
+- **Report written by: Soeun Sereyvath & Soeury Sreyno** 
 - **Date:** 23 December 2026
 
 ## 1. The problem and the users
@@ -106,11 +106,11 @@ The rest of the total is 2 public IPv4 addresses for the load balancer (7.30) an
 
 | Member | Student ID | Role | Owns in the diagram | Backup for |
 |---|---|---|---|---|
-| SOEUN SEREYVATH | TODO | Infrastructure | VPC, subnets, load balancer, EC2 instances, NAT gateway | Events |
-| THOUNG SOKET | TODO | Backend and database | API on EC2, RDS, migrations | Infrastructure |
-| THOU THEARO | TODO | Events and content | Import bucket, Lambda, word list | Backend and database |
-| SOPHAL MENGCHHIV | TODO | Admin website | Admin web bucket, how the admin site calls the API | Quality and documents |
-| SOEURY SREYNO | TODO | Mobile app, quality and documents | How the app calls the load balancer, test proof, diagram file, this report | Admin website |
+| SOEUN SEREYVATH | e20220907 | Infrastructure | VPC, subnets, load balancer, EC2 instances, NAT gateway | Events |
+| THOUNG SOKET | e20220586 | Backend and database | API on EC2, RDS, migrations | Infrastructure |
+| THOU THEARO | e20220910 | Events and content | Import bucket, Lambda, word list | Backend and database |
+| SOPHAL MENGCHHIV | e20221053 | Admin website | Admin web bucket, how the admin site calls the API | Quality and documents |
+| SOEURY SREYNO | e20220908 | Mobile app, quality and documents | How the app calls the load balancer, test proof, diagram file, this report | Admin website |
 
 ## 7. Risks
 
@@ -135,3 +135,19 @@ Work starts on Monday 4 January 2027.
 | Host the admin website on S3 and connect it to the API | SOPHAL MENGCHHIV | Admin login works from the S3 website URL. | 10 Jan |
 | Deploy and test the import function | THOU THEARO | An uploaded word list is saved to RDS and a report appears in S3. | 12 Jan |
 | Point the mobile app at the load balancer, record test proof, cost and cleanup steps | SOEURY SREYNO | A phone on mobile data saves progress; screenshots and checklist are in the repository. | 13 Jan |
+
+## AI note (optional)
+
+One suggestion an AI tool gave the team and how you checked it.
+
+---
+
+## Before the leader sends
+
+- [x] The read-only Archboard link opens in a private window without signing in and shows the same version as the SVG.
+- [x] The diagram was exported from the editor with **Export SVG picture** and is at `docs/architecture/architecture.svg`.
+- [x] The SVG reopens in Archboard with editable blocks. The network, compute, data and event paths match our report.
+- [x] GitHub shows the diagram and cost screenshot. Explore the diagram opens in the course workspace.
+- [x] **Check the repository** on the course website shows every file as **Ready**.
+- [x] Every member has read this report and agrees with it.
+- [x] The reviewed pull request is merged. The leader will send the latest commit.
