@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M15 – Settings · Khmer Word Mahjong</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B1E1E',
+        'on-primary': '#F8F1E3',
+        'primary-container': '#FFDAD6',
+        'on-primary-container': '#410003',
+        'accent': '#C9A227',
+        'on-accent': '#241A00',
+        'gold-surface': '#FFEFCE',
+        'on-gold-surface': '#3D2E00',
+        'surface': '#F8F1E3',
+        'on-surface': '#3B2A1A',
+        'surface-container-lowest': '#FFFDF8',
+        'surface-container-low': '#F3E9D6',
+        'surface-container': '#EDE0C8',
+        'surface-container-high': '#E4D3B5',
+        'on-surface-variant': '#705A47',
+        'outline': '#9E9488',
+        'outline-variant': '#D4C5AE',
+        'success': '#2E7D5B',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDB',
+        'on-success-container': '#002113',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410000',
+        'ice-surface': '#E3F3FF',
+        'on-ice-surface': '#003549',
+        'ice-border': '#7AB2D2',
+        'locked-surface': '#DDD5C7',
+        'on-locked-surface': '#5C5349',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kantumruy Pro"', 'sans-serif'],
+        'headline': ['"Kantumruy Pro"', 'sans-serif'],
+        'title': ['"Kantumruy Pro"', 'sans-serif'],
+        'tile': ['"Kantumruy Pro"', 'sans-serif'],
+        'body': ['"Kantumruy Pro"', 'sans-serif'],
+        'label': ['"Kantumruy Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'tile-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tile-select': '120ms',
+        'card-enter': '220ms',
+      },
+      transitionDelay: {
+        'tile-select': '0ms',
+        'card-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tile-select': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Contextual Header -->
+    <header class="sticky top-0 z-20 bg-surface/95 border-b border-outline-variant px-lg py-md flex items-center gap-sm">
+      <!-- COMPONENT: button-icon -->
+      <a href="../home/Home.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low active:scale-95 transition-transform duration-tile-select ease-tile-select">
+        <span class="material-symbols-outlined text-title-md">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Settings</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-lg p-lg pb-xl">
+
+      <!-- Language -->
+      <section aria-label="Language" class="flex flex-col gap-xs">
+        <h2 class="font-label text-label-sm text-on-surface-variant uppercase tracking-wide px-xs" data-design-text-token="label-sm">Language</h2>
+        <div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-md flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">translate</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">App language</span>
+          </div>
+          <div class="inline-flex rounded-full bg-surface-container p-xs border border-outline-variant" role="group" aria-label="Choose language">
+            <button type="button" data-lang="en" class="rounded-full bg-primary text-on-primary px-md py-xs font-label text-label-sm transition-colors duration-tile-select">
+              <span data-design-text-token="label-sm">English</span>
+            </button>
+            <button type="button" data-lang="km" class="rounded-full text-on-surface-variant px-md py-xs font-label text-label-sm transition-colors duration-tile-select">
+              <span data-design-text-token="label-sm">ខ្មែរ</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sound & Haptics -->
+      <section aria-label="Audio and vibration" class="flex flex-col gap-xs">
+        <h2 class="font-label text-label-sm text-on-surface-variant uppercase tracking-wide px-xs" data-design-text-token="label-sm">Sound &amp; Vibration</h2>
+        <div class="rounded-lg bg-surface-container-lowest border border-outline-variant divide-y divide-outline-variant/60 overflow-hidden">
+
+          <div class="p-md flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">music_note</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Music</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle music" data-toggle class="relative inline-flex items-center w-12 h-7 rounded-full bg-primary p-1 transition-colors duration-tile-select">
+              <span class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm translate-x-5 transition-transform duration-tile-select"></span>
+            </button>
+          </div>
+
+          <div class="p-md flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">volume_up</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sound effects</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle sound effects" data-toggle class="relative inline-flex items-center w-12 h-7 rounded-full bg-primary p-1 transition-colors duration-tile-select">
+              <span class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm translate-x-5 transition-transform duration-tile-select"></span>
+            </button>
+          </div>
+
+          <div class="p-md flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">vibration</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Vibration</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle vibration" data-toggle class="relative inline-flex items-center w-12 h-7 rounded-full bg-primary p-1 transition-colors duration-tile-select">
+              <span class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm translate-x-5 transition-transform duration-tile-select"></span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Accessibility -->
+      <section aria-label="Display and readability" class="flex flex-col gap-xs">
+        <h2 class="font-label text-label-sm text-on-surface-variant uppercase tracking-wide px-xs" data-design-text-token="label-sm">Readability</h2>
+        <div class="rounded-lg bg-surface-container-lowest border border-outline-variant divide-y divide-outline-variant/60 overflow-hidden">
+
+          <div class="p-md flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">format_size</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Large Khmer text</span>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Toggle large Khmer text" data-toggle class="relative inline-flex items-center w-12 h-7 rounded-full bg-outline/40 p-1 transition-colors duration-tile-select">
+              <span class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm translate-x-0 transition-transform duration-tile-select"></span>
+            </button>
+          </div>
+
+          <div class="p-md flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">contrast</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">High contrast</span>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Toggle high contrast" data-toggle class="relative inline-flex items-center w-12 h-7 rounded-full bg-outline/40 p-1 transition-colors duration-tile-select">
+              <span class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm translate-x-0 transition-transform duration-tile-select"></span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Account -->
+      <section aria-label="Account" class="flex flex-col gap-xs">
+        <h2 class="font-label text-label-sm text-on-surface-variant uppercase tracking-wide px-xs" data-design-text-token="label-sm">Account</h2>
+        <div class="rounded-lg bg-surface-container-lowest border border-outline-variant divide-y divide-outline-variant/60 overflow-hidden">
+          <div class="p-md flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sereyvath</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">+855 12 345 678</span>
+            </div>
+            <span class="inline-flex items-center rounded-full bg-gold-surface text-on-gold-surface border border-accent px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">
+              Signed in
+            </span>
+          </div>
+          <a href="../login/Login.html" class="p-md flex items-center justify-between gap-sm text-error hover:bg-error-container/40 transition-colors duration-tile-select">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Log out</span>
+            </div>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Help & About -->
+      <section aria-label="Help and about" class="flex flex-col gap-xs">
+        <h2 class="font-label text-label-sm text-on-surface-variant uppercase tracking-wide px-xs" data-design-text-token="label-sm">Help &amp; Info</h2>
+        <div class="rounded-lg bg-surface-container-lowest border border-outline-variant divide-y divide-outline-variant/60 overflow-hidden">
+          <a href="../how-to-play/HowToPlay.html" class="p-md flex items-center justify-between gap-sm hover:bg-surface-container-low transition-colors duration-tile-select">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">help</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">How to Play</span>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+          <div class="p-md flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">info</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">About</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Version 1.0</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('[data-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isOn = btn.getAttribute('aria-checked') === 'true';
+          var next = !isOn;
+          btn.setAttribute('aria-checked', next ? 'true' : 'false');
+          var knob = btn.querySelector('span');
+          if (next) {
+            btn.classList.remove('bg-outline/40');
+            btn.classList.add('bg-primary');
+            knob.classList.remove('translate-x-0');
+            knob.classList.add('translate-x-5');
+          } else {
+            btn.classList.remove('bg-primary');
+            btn.classList.add('bg-outline/40');
+            knob.classList.remove('translate-x-5');
+            knob.classList.add('translate-x-0');
+          }
+        });
+      });
+
+      var langBtns = document.querySelectorAll('[data-lang]');
+      langBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          langBtns.forEach(function (b) {
+            b.className = 'rounded-full text-on-surface-variant px-md py-xs font-label text-label-sm transition-colors duration-tile-select';
+          });
+          btn.className = 'rounded-full bg-primary text-on-primary px-md py-xs font-label text-label-sm transition-colors duration-tile-select';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

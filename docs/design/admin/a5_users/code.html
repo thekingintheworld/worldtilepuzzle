@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users — Khmer Word Mahjong Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-angkor-red': '#8B1E1E',
+        'temple-gold': '#C9A227',
+        'parchment-cream': '#F8F1E3',
+        'dark-brown': '#3B2A1A',
+        'jade-green': '#2E7D5B',
+        'soft-red': '#C0392B',
+        'muted-grey': '#9E9488',
+        'primary': '#8B1E1E',
+        'on-primary': '#F8F1E3',
+        'primary-hover': '#680109',
+        'primary-container': '#FFEDEB',
+        'on-primary-container': '#410003',
+        'accent': '#C9A227',
+        'accent-tint': '#FFEFCE',
+        'accent-text': '#755B00',
+        'surface': '#F8F1E3',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#FBEFE1',
+        'on-surface': '#3B2A1A',
+        'on-surface-muted': '#655D53',
+        'outline': '#D0C5B8',
+        'outline-variant': '#EDE1D3',
+        'success': '#2E7D5B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4ED',
+        'on-success-container': '#003824',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#8E130C',
+        'muted': '#9E9488',
+        'on-muted': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kantumruy Pro"', 'sans-serif'],
+        'headline': ['"Kantumruy Pro"', 'sans-serif'],
+        'title': ['"Kantumruy Pro"', 'sans-serif'],
+        'body': ['"Kantumruy Pro"', 'sans-serif'],
+        'label': ['"Kantumruy Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-surface-card border-r border-outline-variant flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-xs shrink-0" aria-hidden="true">
+            <div class="w-8 h-9 rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] flex items-center justify-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">សា</span>
+            </div>
+            <div class="w-8 h-9 rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] flex items-center justify-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">លា</span>
+            </div>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">Khmer Mahjong</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent-text">Admin Portal</span>
+          </div>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded text-on-surface hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#words" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded text-on-surface hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Words</span>
+          </a>
+          <a href="#levels" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded text-on-surface hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">layers</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Levels</span>
+          </a>
+          <a href="#users" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Users</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant">
+        <a href="#logout" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded text-primary hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="h-16 bg-surface-card border-b border-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-md shrink-0">
+        <div class="flex items-center gap-gutter-sm">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Users</h1>
+          <span aria-hidden="true" class="text-outline">·</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">86 registered players &amp; admins</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex flex-col items-end">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Sereyvath</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Administrator</span>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-accent-tint border border-accent flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent-text">SV</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Search & Sort Bar -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="relative flex items-center w-96">
+            <span aria-hidden="true" class="absolute left-3 text-on-surface-muted pointer-events-none flex items-center">
+              <span class="material-symbols-outlined text-[20px]">search</span>
+            </span>
+            <input type="search" placeholder="Search player by name, email, or phone..." class="w-full pl-10 pr-gutter-md py-gutter-sm min-h-[44px] rounded bg-surface-card border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-muted">
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Sort by:</span>
+            <select aria-label="Sort players" class="px-gutter-md py-gutter-sm min-h-[44px] rounded bg-surface-card border border-outline text-on-surface font-body text-body-md">
+              <option selected>Total stars (High to low)</option>
+              <option>Words learned</option>
+              <option>Last active</option>
+              <option>Name (A–Z)</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Users Table Card -->
+        <article class="bg-surface-card text-on-surface rounded-lg border border-outline-variant shadow-[0_8px_28px_-6px_rgba(59,42,26,0.08)] overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-subtle">
+                  <th class="py-gutter-md px-gutter-lg"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Player</span></th>
+                  <th class="py-gutter-md px-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Email or phone</span></th>
+                  <th class="py-gutter-md px-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total stars</span></th>
+                  <th class="py-gutter-md px-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Words learned</span></th>
+                  <th class="py-gutter-md px-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Levels cleared</span></th>
+                  <th class="py-gutter-md px-gutter-md"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Last active</span></th>
+                  <th class="py-gutter-md px-gutter-lg text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Role</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-subtle/60">
+                  <td class="py-gutter-sm px-gutter-lg">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-9 h-9 rounded-full bg-accent-tint border border-accent flex items-center justify-center font-label text-label-md text-accent-text">BN</span>
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Bopha Nhem</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">bopha.nhem@gmail.com</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="label-lg" class="font-label text-label-lg text-accent-text tabular-nums">32 ★</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">94 / 120</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">11 / 12</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">12m ago</span></td>
+                  <td class="py-gutter-sm px-gutter-lg text-right"><span data-design-text-token="label-sm" class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">User</span></td>
+                </tr>
+                <tr class="hover:bg-surface-subtle/60">
+                  <td class="py-gutter-sm px-gutter-lg">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-9 h-9 rounded-full bg-primary-container border border-primary flex items-center justify-center font-label text-label-md text-primary">SV</span>
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Sereyvath</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">sereyvath@khmerwordmahjong.com</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="label-lg" class="font-label text-label-lg text-accent-text tabular-nums">30 ★</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">120 / 120</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">12 / 12</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Online now</span></td>
+                  <td class="py-gutter-sm px-gutter-lg text-right"><span data-design-text-token="label-sm" class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Admin</span></td>
+                </tr>
+                <tr class="hover:bg-surface-subtle/60">
+                  <td class="py-gutter-sm px-gutter-lg">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-9 h-9 rounded-full bg-accent-tint border border-accent flex items-center justify-center font-label text-label-md text-accent-text">VK</span>
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Vanna Keo</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">+855 12 842 190</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="label-lg" class="font-label text-label-lg text-accent-text tabular-nums">24 ★</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">68 / 120</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">8 / 12</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">2h ago</span></td>
+                  <td class="py-gutter-sm px-gutter-lg text-right"><span data-design-text-token="label-sm" class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">User</span></td>
+                </tr>
+                <tr class="hover:bg-surface-subtle/60">
+                  <td class="py-gutter-sm px-gutter-lg">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-9 h-9 rounded-full bg-accent-tint border border-accent flex items-center justify-center font-label text-label-md text-accent-text">DC</span>
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Dara Chhim</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">dara.chhim@school.edu.kh</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="label-lg" class="font-label text-label-lg text-accent-text tabular-nums">18 ★</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">42 / 120</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">6 / 12</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Today</span></td>
+                  <td class="py-gutter-sm px-gutter-lg text-right"><span data-design-text-token="label-sm" class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">User</span></td>
+                </tr>
+                <tr class="hover:bg-surface-subtle/60">
+                  <td class="py-gutter-sm px-gutter-lg">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-9 h-9 rounded-full bg-accent-tint border border-accent flex items-center justify-center font-label text-label-md text-accent-text">ML</span>
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Malis Ly</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">+855 96 410 773</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="label-lg" class="font-label text-label-lg text-accent-text tabular-nums">15 ★</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">36 / 120</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">5 / 12</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Yesterday</span></td>
+                  <td class="py-gutter-sm px-gutter-lg text-right"><span data-design-text-token="label-sm" class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">User</span></td>
+                </tr>
+                <tr class="hover:bg-surface-subtle/60">
+                  <td class="py-gutter-sm px-gutter-lg">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-9 h-9 rounded-full bg-accent-tint border border-accent flex items-center justify-center font-label text-label-md text-accent-text">RT</span>
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Rathana Tep</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">rathana.tep@gmail.com</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="label-lg" class="font-label text-label-lg text-accent-text tabular-nums">12 ★</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">28 / 120</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">4 / 12</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">3d ago</span></td>
+                  <td class="py-gutter-sm px-gutter-lg text-right"><span data-design-text-token="label-sm" class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">User</span></td>
+                </tr>
+                <tr class="hover:bg-surface-subtle/60">
+                  <td class="py-gutter-sm px-gutter-lg">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="w-9 h-9 rounded-full bg-accent-tint border border-accent flex items-center justify-center font-label text-label-md text-accent-text">KP</span>
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Kosal Prak</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">+855 77 305 219</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="label-lg" class="font-label text-label-lg text-accent-text tabular-nums">9 ★</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">19 / 120</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">3 / 12</span></td>
+                  <td class="py-gutter-sm px-gutter-md"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">5d ago</span></td>
+                  <td class="py-gutter-sm px-gutter-lg text-right"><span data-design-text-token="label-sm" class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">User</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

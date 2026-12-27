@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Event flow for teamX-import-words</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="270" fill="#fff"/>
+  <g fill="#fff" stroke="#333" stroke-width="1.5">
+    <rect x="20" y="40" width="170" height="64" rx="10"/>
+    <rect x="240" y="40" width="200" height="64" rx="10"/>
+    <rect x="540" y="40" width="200" height="64" rx="10"/>
+    <rect x="800" y="40" width="180" height="64" rx="10"/>
+    <rect x="540" y="180" width="200" height="64" rx="10"/>
+    <rect x="770" y="180" width="210" height="64" rx="10"/>
+  </g>
+  <g font-size="15" text-anchor="middle" fill="#111">
+    <text x="105" y="67" font-weight="600">Admin</text>
+    <text x="105" y="89" font-size="12">AWS console or admin web</text>
+    <text x="340" y="67" font-weight="600">S3 teamX-imports</text>
+    <text x="340" y="89" font-size="12">imports/words/*.json</text>
+    <text x="640" y="67" font-weight="600">Lambda</text>
+    <text x="640" y="89" font-size="12">teamX-import-words</text>
+    <text x="890" y="67" font-weight="600">RDS PostgreSQL</text>
+    <text x="890" y="89" font-size="12">words table</text>
+    <text x="640" y="207" font-weight="600">S3 teamX-imports</text>
+    <text x="640" y="229" font-size="12">imports/reports/*.report.json</text>
+    <text x="875" y="207" font-weight="600">CloudWatch Logs</text>
+    <text x="875" y="229" font-size="12">/aws/lambda/teamX-import-words</text>
+  </g>
+  <g stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M190,72 H238"/>
+    <path d="M440,72 H538"/>
+    <path d="M740,72 H798"/>
+    <path d="M640,104 V178"/>
+    <path d="M720,104 L820,178"/>
+  </g>
+  <g font-size="12" fill="#444" text-anchor="middle">
+    <text x="214" y="64">upload</text>
+    <text x="489" y="64">ObjectCreated</text>
+    <text x="769" y="64">save</text>
+    <text x="605" y="146">report</text>
+    <text x="800" y="140">logs</text>
+  </g>
+</svg>

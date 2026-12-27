@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M9 – Level Complete · Khmer Word Mahjong</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B1E1E',
+        'on-primary': '#F8F1E3',
+        'primary-container': '#FFDAD6',
+        'on-primary-container': '#410003',
+        'accent': '#C9A227',
+        'on-accent': '#241A00',
+        'gold-surface': '#FFEFCE',
+        'on-gold-surface': '#3D2E00',
+        'surface': '#F8F1E3',
+        'on-surface': '#3B2A1A',
+        'surface-container-lowest': '#FFFDF8',
+        'surface-container-low': '#F3E9D6',
+        'surface-container': '#EDE0C8',
+        'surface-container-high': '#E4D3B5',
+        'on-surface-variant': '#705A47',
+        'outline': '#9E9488',
+        'outline-variant': '#D4C5AE',
+        'success': '#2E7D5B',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDB',
+        'on-success-container': '#002113',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410000',
+        'ice-surface': '#E3F3FF',
+        'on-ice-surface': '#003549',
+        'ice-border': '#7AB2D2',
+        'locked-surface': '#DDD5C7',
+        'on-locked-surface': '#5C5349',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kantumruy Pro"', 'sans-serif'],
+        'headline': ['"Kantumruy Pro"', 'sans-serif'],
+        'title': ['"Kantumruy Pro"', 'sans-serif'],
+        'tile': ['"Kantumruy Pro"', 'sans-serif'],
+        'body': ['"Kantumruy Pro"', 'sans-serif'],
+        'label': ['"Kantumruy Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'tile-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tile-select': '120ms',
+        'card-enter': '220ms',
+      },
+      transitionDelay: {
+        'tile-select': '0ms',
+        'card-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tile-select': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-md mx-auto bg-surface p-lg flex flex-col justify-between gap-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Kbach-Decorated Level Complete Card -->
+    <article class="relative flex-1 rounded-xl bg-surface-container-lowest border-2 border-accent p-lg shadow-md flex flex-col justify-between gap-md overflow-hidden">
+      <!-- 4 Kbach Corner Ornaments -->
+      <svg class="pointer-events-none absolute top-2 left-2 w-8 h-8 text-accent/70" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 22C4 11 11 4 22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        <circle cx="9" cy="9" r="2" fill="currentColor"></circle>
+      </svg>
+      <svg class="pointer-events-none absolute top-2 right-2 w-8 h-8 text-accent/70 -scale-x-100" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 22C4 11 11 4 22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        <circle cx="9" cy="9" r="2" fill="currentColor"></circle>
+      </svg>
+      <svg class="pointer-events-none absolute bottom-2 left-2 w-8 h-8 text-accent/70 -scale-y-100" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 22C4 11 11 4 22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        <circle cx="9" cy="9" r="2" fill="currentColor"></circle>
+      </svg>
+      <svg class="pointer-events-none absolute bottom-2 right-2 w-8 h-8 text-accent/70 -scale-x-100 -scale-y-100" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M4 22C4 11 11 4 22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        <circle cx="9" cy="9" r="2" fill="currentColor"></circle>
+      </svg>
+
+      <!-- Header: Stars + Title -->
+      <header class="flex flex-col items-center text-center gap-sm pt-sm">
+        <!-- 2 Gold Stars + 1 Empty Star -->
+        <div class="flex items-end justify-center gap-sm py-xs" aria-label="2 of 3 stars earned">
+          <span class="material-symbols-outlined text-display-lg text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined text-display-lg text-accent -translate-y-2 scale-125" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined text-display-lg text-outline" aria-hidden="true">star</span>
+        </div>
+
+        <h1 class="font-display text-display-lg-mobile text-primary" data-design-text-token="display-lg-mobile">
+          Level Complete!
+        </h1>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+          Level 5: City &amp; Travel
+        </span>
+      </header>
+
+      <!-- 3-Column Stats Row -->
+      <section aria-label="Round summary" class="grid grid-cols-3 gap-sm">
+        <div class="rounded-md bg-surface-container-low border border-outline-variant p-sm flex flex-col items-center text-center">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Score</span>
+          <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">1,240</span>
+        </div>
+        <div class="rounded-md bg-surface-container-low border border-outline-variant p-sm flex flex-col items-center text-center">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Time used</span>
+          <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">01:42</span>
+        </div>
+        <div class="rounded-md bg-surface-container-low border border-outline-variant p-sm flex flex-col items-center text-center">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Words</span>
+          <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">10</span>
+        </div>
+      </section>
+
+      <!-- Mission Checklist -->
+      <section aria-label="Level missions" class="rounded-md bg-surface-container-low border border-outline-variant p-md flex flex-col gap-xs">
+        <div class="flex items-center gap-sm">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-success text-on-success shrink-0">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check</span>
+          </span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">1 gold match</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-error text-on-error shrink-0">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">close</span>
+          </span>
+          <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">x2 combo</span>
+        </div>
+      </section>
+
+      <!-- Review Question -->
+      <section aria-label="Word review bonus" class="rounded-lg bg-gold-surface/60 border border-accent p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+            What does សៀវភៅ mean?
+          </h2>
+          <span id="bonusBadge" class="shrink-0 rounded-full bg-accent text-on-accent px-sm py-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+            +100
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <button type="button" data-answer="correct" class="rounded-md bg-surface-container-lowest border border-outline-variant px-md py-sm font-label text-label-lg text-on-surface hover:border-accent transition-colors duration-tile-select">
+            <span data-design-text-token="label-lg">book</span>
+          </button>
+          <button type="button" data-answer="wrong" class="rounded-md bg-surface-container-lowest border border-outline-variant px-md py-sm font-label text-label-lg text-on-surface hover:border-accent transition-colors duration-tile-select">
+            <span data-design-text-token="label-lg">school</span>
+          </button>
+          <button type="button" data-answer="wrong" class="rounded-md bg-surface-container-lowest border border-outline-variant px-md py-sm font-label text-label-lg text-on-surface hover:border-accent transition-colors duration-tile-select">
+            <span data-design-text-token="label-lg">water</span>
+          </button>
+          <button type="button" data-answer="wrong" class="rounded-md bg-surface-container-lowest border border-outline-variant px-md py-sm font-label text-label-lg text-on-surface hover:border-accent transition-colors duration-tile-select">
+            <span data-design-text-token="label-lg">tree</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Action Buttons -->
+      <footer class="flex flex-col gap-sm pt-xs">
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm rounded-full bg-primary text-on-primary px-xl py-md shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-tile-select ease-tile-select focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Next Level</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs rounded-full bg-surface-container-lowest text-on-surface border-2 border-accent px-lg py-sm hover:bg-gold-surface active:scale-95 transition-transform duration-tile-select ease-tile-select focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">replay</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Replay</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="../home/Home.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-xs rounded-full bg-surface-container-lowest text-on-surface border-2 border-accent px-lg py-sm hover:bg-gold-surface active:scale-95 transition-transform duration-tile-select ease-tile-select focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">home</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Home</span>
+          </a>
+        </div>
+      </footer>
+    </article>
+
+    <!-- Guest Banner -->
+    <aside aria-label="Guest notice" class="rounded-lg bg-gold-surface/70 border border-accent px-md py-sm flex items-center justify-between gap-md">
+      <p class="font-label text-label-sm text-on-gold-surface" data-design-text-token="label-sm">
+        Log in to keep your stars
+      </p>
+      <a href="../login/Login.html" class="shrink-0 rounded-full bg-primary text-on-primary px-md py-xs font-label text-label-sm" data-design-text-token="label-sm">
+        Log in
+      </a>
+    </aside>
+
+  </main>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-answer]');
+      var badge = document.getElementById('bonusBadge');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) {
+            b.className = 'rounded-md bg-surface-container-lowest border border-outline-variant px-md py-sm font-label text-label-lg text-on-surface';
+          });
+          if (btn.getAttribute('data-answer') === 'correct') {
+            btn.className = 'rounded-md bg-success border-2 border-success px-md py-sm font-label text-label-lg text-on-success';
+            badge.textContent = '+100 Earned!';
+          } else {
+            btn.className = 'rounded-md bg-error border-2 border-error px-md py-sm font-label text-label-lg text-on-error';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

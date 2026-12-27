@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M5 – Level Select · Khmer Word Mahjong</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B1E1E',
+        'on-primary': '#F8F1E3',
+        'primary-container': '#FFDAD6',
+        'on-primary-container': '#410003',
+        'accent': '#C9A227',
+        'on-accent': '#241A00',
+        'gold-surface': '#FFEFCE',
+        'on-gold-surface': '#3D2E00',
+        'surface': '#F8F1E3',
+        'on-surface': '#3B2A1A',
+        'surface-container-lowest': '#FFFDF8',
+        'surface-container-low': '#F3E9D6',
+        'surface-container': '#EDE0C8',
+        'surface-container-high': '#E4D3B5',
+        'on-surface-variant': '#705A47',
+        'outline': '#9E9488',
+        'outline-variant': '#D4C5AE',
+        'success': '#2E7D5B',
+        'on-success': '#FFFFFF',
+        'success-container': '#BEFFDB',
+        'on-success-container': '#002113',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410000',
+        'ice-surface': '#E3F3FF',
+        'on-ice-surface': '#003549',
+        'ice-border': '#7AB2D2',
+        'locked-surface': '#DDD5C7',
+        'on-locked-surface': '#5C5349',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kantumruy Pro"', 'sans-serif'],
+        'headline': ['"Kantumruy Pro"', 'sans-serif'],
+        'title': ['"Kantumruy Pro"', 'sans-serif'],
+        'tile': ['"Kantumruy Pro"', 'sans-serif'],
+        'body': ['"Kantumruy Pro"', 'sans-serif'],
+        'label': ['"Kantumruy Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'tile-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tile-select': '120ms',
+        'card-enter': '220ms',
+      },
+      transitionDelay: {
+        'tile-select': '0ms',
+        'card-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tile-select': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 flex flex-col gap-xl p-lg pb-xl">
+
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-sm">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Levels</h1>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">12 Khmer word stages</span>
+        </div>
+
+        <div class="inline-flex items-center gap-xs rounded-full bg-gold-surface text-on-gold-surface border-2 border-accent px-md py-xs tabular-nums shadow-sm">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">18 / 36</span>
+          <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+        </div>
+      </header>
+
+      <!-- Group 1: Beginner (1–4) -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Beginner (1–4)</h2>
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">12 / 12 ★</span>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <!-- Level 1 -->
+          <a href="#level-1" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-md shadow-sm hover:border-accent flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">1</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Daily Greetings</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">50% time left</span>
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">No hints</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-xs shrink-0" aria-label="3 of 3 stars">
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </div>
+          </a>
+
+          <!-- Level 2 -->
+          <a href="#level-2" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-md shadow-sm hover:border-accent flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">2</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">School &amp; Study</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">50% time left</span>
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">≤2 wrong pairs</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-xs shrink-0" aria-label="3 of 3 stars">
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </div>
+          </a>
+
+          <!-- Level 3 -->
+          <a href="#level-3" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-md shadow-sm hover:border-accent flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">3</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Food &amp; Drink</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">x2 combo</span>
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">No hints</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-xs shrink-0" aria-label="3 of 3 stars">
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </div>
+          </a>
+
+          <!-- Level 4 -->
+          <a href="#level-4" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-md shadow-sm hover:border-accent flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">4</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Home &amp; Friends</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">≤1 wrong pair</span>
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">40% time left</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-xs shrink-0" aria-label="3 of 3 stars">
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group 2: Intermediate (5–8) -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Intermediate (5–8)</h2>
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">6 / 12 ★</span>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <!-- Level 5 -->
+          <a href="#level-5" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-md shadow-sm hover:border-accent flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">5</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">City &amp; Travel</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">1 gold match</span>
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">x2 combo</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-xs shrink-0" aria-label="2 of 3 stars">
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">star</span>
+            </div>
+          </a>
+
+          <!-- Level 6 -->
+          <a href="#level-6" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-md shadow-sm hover:border-accent flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">6</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Technology</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">40% time left</span>
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">2 gold matches</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-xs shrink-0" aria-label="2 of 3 stars">
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">star</span>
+            </div>
+          </a>
+
+          <!-- Level 7 -->
+          <a href="#level-7" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-md shadow-sm hover:border-accent flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">7</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Nature &amp; Weather</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">x3 combo</span>
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">≤1 wrong pair</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-xs shrink-0" aria-label="2 of 3 stars">
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">star</span>
+            </div>
+          </a>
+
+          <!-- Level 8 (Current level - first not yet cleared) -->
+          <a href="#level-8" class="rounded-lg bg-surface-container-lowest border-2 border-accent p-md shadow-sm flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-md bg-gold-surface text-on-gold-surface border border-accent flex items-center justify-center shrink-0">
+                <span class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">8</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-sm">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Culture &amp; Arts</h3>
+                  <span class="rounded-full bg-gold-surface text-on-gold-surface border border-accent px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">Current</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">2 gold matches</span>
+                  <span class="rounded-full bg-surface-container text-on-surface-variant px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">No hints</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-xs shrink-0" aria-label="0 of 3 stars">
+              <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">star</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Group 3: Advanced (9–12) Locked -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface-variant" data-design-text-token="headline-md">Advanced (9–12)</h2>
+          <span class="rounded-full bg-locked-surface text-on-locked-surface px-sm py-xs font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Needs 30 ★</span>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <!-- Level 9 -->
+          <div aria-disabled="true" class="rounded-lg bg-locked-surface border border-outline p-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-md bg-surface-container text-on-locked-surface flex items-center justify-center shrink-0">
+                <span class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">9</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-locked-surface" data-design-text-token="title-md">Literature I</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="rounded-full bg-surface-container text-on-locked-surface px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">40% time left</span>
+                  <span class="rounded-full bg-surface-container text-on-locked-surface px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">x3 combo</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-xs shrink-0">
+              <span class="material-symbols-outlined text-headline-md text-on-locked-surface" aria-hidden="true">lock</span>
+              <span class="font-label text-label-sm text-on-locked-surface tabular-nums" data-design-text-token="label-sm">Needs 30 ★</span>
+            </div>
+          </div>
+
+          <!-- Level 10 -->
+          <div aria-disabled="true" class="rounded-lg bg-locked-surface border border-outline p-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-md bg-surface-container text-on-locked-surface flex items-center justify-center shrink-0">
+                <span class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">10</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-locked-surface" data-design-text-token="title-md">Literature II</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="rounded-full bg-surface-container text-on-locked-surface px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">≤2 wrong pairs</span>
+                  <span class="rounded-full bg-surface-container text-on-locked-surface px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">2 gold matches</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-xs shrink-0">
+              <span class="material-symbols-outlined text-headline-md text-on-locked-surface" aria-hidden="true">lock</span>
+              <span class="font-label text-label-sm text-on-locked-surface tabular-nums" data-design-text-token="label-sm">Needs 30 ★</span>
+            </div>
+          </div>
+
+          <!-- Level 11 -->
+          <div aria-disabled="true" class="rounded-lg bg-locked-surface border border-outline p-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-md bg-surface-container text-on-locked-surface flex items-center justify-center shrink-0">
+                <span class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">11</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-locked-surface" data-design-text-token="title-md">Literature III</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="rounded-full bg-surface-container text-on-locked-surface px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">x3 combo</span>
+                  <span class="rounded-full bg-surface-container text-on-locked-surface px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">No hints</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-xs shrink-0">
+              <span class="material-symbols-outlined text-headline-md text-on-locked-surface" aria-hidden="true">lock</span>
+              <span class="font-label text-label-sm text-on-locked-surface tabular-nums" data-design-text-token="label-sm">Needs 30 ★</span>
+            </div>
+          </div>
+
+          <!-- Level 12 -->
+          <div aria-disabled="true" class="rounded-lg bg-locked-surface border border-outline p-md flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-11 h-11 rounded-md bg-surface-container text-on-locked-surface flex items-center justify-center shrink-0">
+                <span class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">12</span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-title text-title-md text-on-locked-surface" data-design-text-token="title-md">Master of Words</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="rounded-full bg-surface-container text-on-locked-surface px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">30% time left</span>
+                  <span class="rounded-full bg-surface-container text-on-locked-surface px-sm py-xs font-label text-label-sm" data-design-text-token="label-sm">≤1 wrong pair</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-xs shrink-0">
+              <span class="material-symbols-outlined text-headline-md text-on-locked-surface" aria-hidden="true">lock</span>
+              <span class="font-label text-label-sm text-on-locked-surface tabular-nums" data-design-text-token="label-sm">Needs 30 ★</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="Main navigation" class="sticky bottom-0 z-20 w-full bg-surface-container-lowest border-t border-outline-variant px-md py-sm">
+      <ul class="grid grid-cols-4 items-center gap-xs">
+        <li>
+          <a href="../home/Home.html" class="flex flex-col items-center gap-xs py-xs rounded-md text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="LevelSelect.html" aria-current="page" class="flex flex-col items-center gap-xs py-xs rounded-md text-primary">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">grid_view</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Levels</span>
+          </a>
+        </li>
+        <li>
+          <a href="#vocabulary" class="flex flex-col items-center gap-xs py-xs rounded-md text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Vocabulary</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profile" class="flex flex-col items-center gap-xs py-xs rounded-md text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+</body></html>

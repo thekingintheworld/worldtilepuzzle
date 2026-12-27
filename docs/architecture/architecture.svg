@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="830" viewBox="0 0 1240 830" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Khmer Word Mahjong: proposed AWS architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1240" height="830" fill="#fff"/>
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#232F3E">Khmer Word Mahjong: proposed AWS architecture</text>
+
+  <!-- Users -->
+  <g fill="#fff" stroke="#232F3E" stroke-width="1.5">
+    <rect x="20" y="250" width="170" height="64" rx="10"/>
+    <rect x="20" y="380" width="170" height="64" rx="10"/>
+  </g>
+  <g text-anchor="middle" fill="#111">
+    <text x="105" y="277" font-size="15" font-weight="600">Players</text>
+    <text x="105" y="298" font-size="12">Flutter app on a phone</text>
+    <text x="105" y="407" font-size="15" font-weight="600">Admins</text>
+    <text x="105" y="428" font-size="12">web browser</text>
+  </g>
+
+  <!-- AWS Cloud, VPC, zones, subnets -->
+  <rect x="220" y="70" width="1000" height="730" fill="none" stroke="#232F3E" stroke-width="2"/>
+  <text x="235" y="93" font-size="14" font-weight="700" fill="#232F3E">AWS Cloud (us-east-1)</text>
+  <rect x="245" y="105" width="640" height="560" fill="none" stroke="#8C4FFF" stroke-width="2"/>
+  <text x="258" y="126" font-size="13" font-weight="700" fill="#8C4FFF">teamX-vpc</text>
+  <g fill="none" stroke="#888" stroke-dasharray="6 4">
+    <rect x="265" y="140" width="295" height="510"/>
+    <rect x="575" y="140" width="295" height="510"/>
+  </g>
+  <g font-size="12" fill="#555">
+    <text x="278" y="158">Availability Zone a</text>
+    <text x="588" y="158">Availability Zone b</text>
+  </g>
+  <g stroke-width="1.2">
+    <rect x="280" y="170" width="265" height="112" fill="#EEF6E8" stroke="#7AA116"/>
+    <rect x="590" y="170" width="265" height="112" fill="#EEF6E8" stroke="#7AA116"/>
+    <rect x="280" y="298" width="265" height="112" fill="#E7F4F8" stroke="#00A4A6"/>
+    <rect x="590" y="298" width="265" height="112" fill="#E7F4F8" stroke="#00A4A6"/>
+    <rect x="280" y="426" width="265" height="210" fill="#E7F4F8" stroke="#00A4A6"/>
+    <rect x="590" y="426" width="265" height="210" fill="#E7F4F8" stroke="#00A4A6"/>
+  </g>
+  <g font-size="11" fill="#333">
+    <text x="288" y="186">teamX-public-a (public)</text>
+    <text x="598" y="186">teamX-public-b (public)</text>
+    <text x="288" y="314">teamX-app-a (private)</text>
+    <text x="598" y="314">teamX-app-b (private)</text>
+    <text x="288" y="442">teamX-data-a (private)</text>
+    <text x="598" y="442">teamX-data-b (private)</text>
+  </g>
+
+  <!-- Services -->
+  <rect x="300" y="196" width="540" height="40" rx="8" fill="#fff" stroke="#8C4FFF" stroke-width="2"/>
+  <text x="570" y="221" font-size="14" font-weight="600" text-anchor="middle">teamX-alb · Application Load Balancer · health check /api/health</text>
+
+  <rect x="300" y="244" width="170" height="30" rx="6" fill="#fff" stroke="#8C4FFF" stroke-dasharray="5 3"/>
+  <text x="385" y="264" font-size="12" text-anchor="middle">teamX-nat (setup only)</text>
+
+  <g fill="#fff" stroke="#ED7100" stroke-width="2">
+    <rect x="310" y="330" width="205" height="62" rx="8"/>
+    <rect x="620" y="330" width="205" height="62" rx="8"/>
+    <rect x="620" y="468" width="205" height="66" rx="8"/>
+  </g>
+  <rect x="310" y="468" width="205" height="66" rx="8" fill="#fff" stroke="#3334B9" stroke-width="2"/>
+  <rect x="620" y="562" width="205" height="52" rx="8" fill="#fff" stroke="#3334B9" stroke-dasharray="5 3"/>
+  <g text-anchor="middle" fill="#111">
+    <text x="412" y="356" font-size="14" font-weight="600">teamX-api-a</text>
+    <text x="412" y="377" font-size="12">EC2 · NestJS API</text>
+    <text x="722" y="356" font-size="14" font-weight="600">teamX-api-b</text>
+    <text x="722" y="377" font-size="12">EC2 · NestJS API</text>
+    <text x="412" y="495" font-size="14" font-weight="600">teamX-db</text>
+    <text x="412" y="516" font-size="12">RDS PostgreSQL (Single-AZ)</text>
+    <text x="722" y="495" font-size="14" font-weight="600">teamX-import-words</text>
+    <text x="722" y="516" font-size="12">Lambda (runs in the VPC)</text>
+    <text x="722" y="584" font-size="12">RDS standby</text>
+    <text x="722" y="602" font-size="12">(stretch: Multi-AZ)</text>
+  </g>
+
+  <!-- Outside the VPC -->
+  <g fill="#fff" stroke-width="2">
+    <rect x="990" y="150" width="210" height="64" rx="8" stroke="#7AA116"/>
+    <rect x="990" y="462" width="210" height="84" rx="8" stroke="#7AA116"/>
+    <rect x="990" y="600" width="210" height="58" rx="8" stroke="#E7157B"/>
+    <rect x="300" y="700" width="200" height="56" rx="8" stroke="#E7157B" stroke-dasharray="5 3"/>
+    <rect x="560" y="700" width="260" height="56" rx="8" stroke="#ED7100" stroke-dasharray="5 3"/>
+  </g>
+  <g text-anchor="middle" fill="#111">
+    <text x="1095" y="177" font-size="14" font-weight="600">teamX-admin-web-&lt;id&gt;</text>
+    <text x="1095" y="198" font-size="12">S3 · static website (Vue)</text>
+    <text x="1095" y="489" font-size="14" font-weight="600">teamX-imports-&lt;id&gt;</text>
+    <text x="1095" y="510" font-size="12">S3 · imports/words/</text>
+    <text x="1095" y="528" font-size="12">imports/reports/</text>
+    <text x="1095" y="625" font-size="14" font-weight="600">CloudWatch Logs</text>
+    <text x="1095" y="645" font-size="12">API and Lambda logs</text>
+    <text x="400" y="724" font-size="13" font-weight="600">EventBridge schedule</text>
+    <text x="400" y="743" font-size="12">midnight UTC+7 (stretch)</text>
+    <text x="690" y="724" font-size="13" font-weight="600">teamX-reset-daily-challenge</text>
+    <text x="690" y="743" font-size="12">Lambda (stretch)</text>
+  </g>
+
+  <!-- Arrows -->
+  <g stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M190,282 H258 V210 H298"/>
+    <path d="M190,412 H246 V226 H298"/>
+    <path d="M20,395 H10 V58 H1095 V148"/>
+    <path d="M105,444 V812 H1230 V504 H1202"/>
+    <path d="M412,236 V328"/>
+    <path d="M722,236 V328"/>
+    <path d="M412,392 V466"/>
+    <path d="M700,392 L517,472"/>
+    <path d="M988,490 H827"/>
+    <path d="M827,522 H988"/>
+    <path d="M620,501 H517"/>
+    <path d="M500,728 H558"/>
+  </g>
+  <g stroke="#333" stroke-width="1.5" fill="none" stroke-dasharray="5 3" marker-end="url(#arrow)">
+    <path d="M335,330 V276"/>
+    <path d="M640,700 V655 H430 V536"/>
+  </g>
+  <g font-size="11" fill="#444">
+    <text x="196" y="276">API calls</text>
+    <text x="196" y="406">API calls</text>
+    <text x="560" y="52">1 · open the admin website</text>
+    <text x="560" y="826">2 · upload words.json</text>
+    <text x="842" y="483">ObjectCreated</text>
+    <text x="836" y="540">read file, write report</text>
+    <text x="836" y="555">(S3 gateway endpoint)</text>
+    <text x="524" y="494">save words</text>
+    <text x="424" y="458">SQL :5432</text>
+  </g>
+</svg>

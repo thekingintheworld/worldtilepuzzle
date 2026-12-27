@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Khmer Word Mahjong Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-angkor-red': '#8B1E1E',
+        'temple-gold': '#C9A227',
+        'parchment-cream': '#F8F1E3',
+        'dark-brown': '#3B2A1A',
+        'jade-green': '#2E7D5B',
+        'soft-red': '#C0392B',
+        'muted-grey': '#9E9488',
+        'primary': '#8B1E1E',
+        'on-primary': '#F8F1E3',
+        'primary-hover': '#680109',
+        'primary-container': '#FFEDEB',
+        'on-primary-container': '#410003',
+        'accent': '#C9A227',
+        'accent-tint': '#FFEFCE',
+        'accent-text': '#755B00',
+        'surface': '#F8F1E3',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#FBEFE1',
+        'on-surface': '#3B2A1A',
+        'on-surface-muted': '#655D53',
+        'outline': '#D0C5B8',
+        'outline-variant': '#EDE1D3',
+        'success': '#2E7D5B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4ED',
+        'on-success-container': '#003824',
+        'error': '#C0392B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#8E130C',
+        'muted': '#9E9488',
+        'on-muted': '#2E2E2E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Kantumruy Pro"', 'sans-serif'],
+        'headline': ['"Kantumruy Pro"', 'sans-serif'],
+        'title': ['"Kantumruy Pro"', 'sans-serif'],
+        'body': ['"Kantumruy Pro"', 'sans-serif'],
+        'label': ['"Kantumruy Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-surface-card border-r border-outline-variant flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Lockup -->
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-xs shrink-0" aria-hidden="true">
+            <div class="w-8 h-9 rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] flex items-center justify-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">សា</span>
+            </div>
+            <div class="w-8 h-9 rounded-sm bg-surface-card border border-accent shadow-[0_2px_0_0_#D0C5B8] flex items-center justify-center">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">លា</span>
+            </div>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">Khmer Mahjong</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent-text">Admin Portal</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#words" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Words</span>
+          </a>
+          <a href="#levels" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">layers</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Levels</span>
+          </a>
+          <a href="#users" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded text-on-surface hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Users</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Log Out Action -->
+      <div class="pt-gutter-md border-t border-outline-variant">
+        <a href="#logout" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded text-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="h-16 bg-surface-card border-b border-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-md shrink-0">
+        <div class="flex items-center gap-gutter-sm">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Dashboard</h1>
+          <span aria-hidden="true" class="text-outline">·</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">ល្បែងផ្គុំពាក្យខ្មែរ</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex flex-col items-end">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Sereyvath</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Administrator</span>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-accent-tint border border-accent flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-accent-text">SV</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Overview Header & Quick Actions -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Overview</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              Track Khmer vocabulary growth, active levels, and player activity.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-surface-card border border-accent text-on-surface font-label hover:bg-accent-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px] text-accent-text" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Add level</span>
+            </button>
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary font-label hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Add word</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4 Stat Cards -->
+        <section aria-label="Key metrics" class="grid grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card text-on-surface rounded-lg border border-outline-variant p-gutter-lg shadow-[0_8px_28px_-6px_rgba(59,42,26,0.08)] flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total words</span>
+              <span class="w-9 h-9 rounded bg-accent-tint flex items-center justify-center text-accent-text">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">120</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">3 tiers</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card text-on-surface rounded-lg border border-outline-variant p-gutter-lg shadow-[0_8px_28px_-6px_rgba(59,42,26,0.08)] flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Levels</span>
+              <span class="w-9 h-9 rounded bg-primary-container flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">layers</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">12</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">3 groups</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card text-on-surface rounded-lg border border-outline-variant p-gutter-lg shadow-[0_8px_28px_-6px_rgba(59,42,26,0.08)] flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Players</span>
+              <span class="w-9 h-9 rounded bg-accent-tint flex items-center justify-center text-accent-text">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">86</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">+25 this week</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card text-on-surface rounded-lg border border-outline-variant p-gutter-lg shadow-[0_8px_28px_-6px_rgba(59,42,26,0.08)] flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Active today</span>
+              <span class="w-9 h-9 rounded bg-success-container flex items-center justify-center text-on-success-container">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">14</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">16% of players</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Lower Grid: Recently Added Words + New Players Chart -->
+        <section class="grid grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Recently Added Words Table -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-7 h-full bg-surface-card text-on-surface rounded-lg border border-outline-variant p-gutter-lg shadow-[0_8px_28px_-6px_rgba(59,42,26,0.08)] flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Recently added words</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Latest vocabulary pairs published to levels</p>
+              </div>
+              <a href="#words" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">View all</a>
+            </header>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant">
+                    <th class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Khmer word</span>
+                    </th>
+                    <th class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Pieces</span>
+                    </th>
+                    <th class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Meaning</span>
+                    </th>
+                    <th class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Tier</span>
+                    </th>
+                    <th class="py-gutter-sm text-right">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Added</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">សាលា</span>
+                    </td>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">សា + លា</span>
+                    </td>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">School</span>
+                    </td>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Tier 1</span>
+                    </td>
+                    <td class="py-gutter-sm text-right">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Today</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">ប្រមូល</span>
+                    </td>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">ប្រ + មូល</span>
+                    </td>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Collect</span>
+                    </td>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-accent-tint text-accent-text font-label text-label-sm">Tier 2</span>
+                    </td>
+                    <td class="py-gutter-sm text-right">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Yesterday</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">ផ្លែឈើ</span>
+                    </td>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">ផ្លែ + ឈើ</span>
+                    </td>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Fruit</span>
+                    </td>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Tier 1</span>
+                    </td>
+                    <td class="py-gutter-sm text-right">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">2d ago</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">ភាសា</span>
+                    </td>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">ភា + សា</span>
+                    </td>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Language</span>
+                    </td>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-accent-tint text-accent-text font-label text-label-sm">Tier 2</span>
+                    </td>
+                    <td class="py-gutter-sm text-right">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">3d ago</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">សៀវភៅ</span>
+                    </td>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">សៀវ + ភៅ</span>
+                    </td>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Book</span>
+                    </td>
+                    <td class="py-gutter-sm pr-gutter-md">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Tier 3</span>
+                    </td>
+                    <td class="py-gutter-sm text-right">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">5d ago</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- New Players This Week Chart -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="col-span-5 h-full bg-surface-card text-on-surface rounded-lg border border-outline-variant p-gutter-lg shadow-[0_8px_28px_-6px_rgba(59,42,26,0.08)] flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">New players this week</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Daily account registrations (Mon–Sun)</p>
+              </div>
+              <span data-design-text-token="label-md" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-accent-tint text-accent-text font-label text-label-md tabular-nums">
+                +25 total
+              </span>
+            </header>
+
+            <!-- Bar Chart -->
+            <div class="flex-1 flex items-end justify-between gap-gutter-sm pt-gutter-lg pb-gutter-sm border-b border-outline-variant min-h-[220px]" role="img" aria-label="Bar chart of new players this week: Mon 3, Tue 4, Wed 3, Thu 5, Fri 3, Sat 4, Sun 3">
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">3</span>
+                <div class="w-full max-w-[32px] h-20 rounded-t bg-accent-tint border border-accent"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Mon</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">4</span>
+                <div class="w-full max-w-[32px] h-28 rounded-t bg-primary"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Tue</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">3</span>
+                <div class="w-full max-w-[32px] h-20 rounded-t bg-accent-tint border border-accent"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Wed</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">5</span>
+                <div class="w-full max-w-[32px] h-36 rounded-t bg-primary"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Thu</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">3</span>
+                <div class="w-full max-w-[32px] h-20 rounded-t bg-accent-tint border border-accent"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Fri</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">4</span>
+                <div class="w-full max-w-[32px] h-28 rounded-t bg-primary"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Sat</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs h-full justify-end">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">3</span>
+                <div class="w-full max-w-[32px] h-20 rounded-t bg-accent-tint border border-accent"></div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Sun</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Peak day: Thursday (5 players)</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-accent-text">Avg 3.6 / day</span>
+            </footer>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
