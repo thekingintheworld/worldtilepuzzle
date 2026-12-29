@@ -10,8 +10,8 @@ import '../../../service/settings_service.dart';
 /// M1 Splash: fills the gold loading bar, then opens the next screen.
 ///
 /// Data is bundled in the app for now (no backend), so there is nothing slow
-/// to wait for: the bar just runs for [duration]. Later, loading the saved
-/// progress from the phone can happen here before going on.
+/// to wait for: the bar just runs for [duration]. The saved progress and
+/// settings are already loaded in main() before the app starts.
 class SplashController extends GetxController
     with GetSingleTickerProviderStateMixin {
   SplashController({

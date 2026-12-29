@@ -4,7 +4,7 @@
 //   list (~120 words) goes in data/content/words.dart (THEARO's task); then
 //   ContentService uses it instead of this one.
 // - demoPlayer / demoProgress: a logged-in player who has played a while,
-//   used until the Login screen (M3) and saving progress are ready.
+//   seeded the first time the demo number logs in (see ProgressService).
 
 import '../../game/models.dart';
 import '../../game/progress.dart';
