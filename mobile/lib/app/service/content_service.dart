@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
 import '../data/content/levels.dart';
-import '../data/sample/sample_data.dart';
+import '../data/content/words.dart';
 import '../game/dictionary.dart';
 import '../game/models.dart';
 
@@ -12,7 +12,7 @@ import '../game/models.dart';
 class ContentService extends GetxService {
   ContentService({List<LevelConfig>? levels, List<WordEntry>? words})
     : levels = levels ?? bundledLevels,
-      words = words ?? sampleWords;
+      words = words ?? bundledWords;
 
   final List<LevelConfig> levels;
   final List<WordEntry> words;

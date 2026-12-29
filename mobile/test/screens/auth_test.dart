@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:khmer_word_mahjong/app/data/content/words.dart';
 import 'package:khmer_word_mahjong/app/data/sample/sample_data.dart';
 import 'package:khmer_word_mahjong/app/game/progress.dart';
 import 'package:khmer_word_mahjong/app/modules/auth/controllers/auth_form_controller.dart';
@@ -116,7 +117,7 @@ void main() {
     ) async {
       final progress = Get.find<ProgressService>();
       progress.recordRound(
-        wordIds: [sampleWords.first.id],
+        wordIds: [bundledWords.first.id],
         won: true,
         level: 1,
         stars: 2,

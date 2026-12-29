@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:khmer_word_mahjong/app/data/content/words.dart';
 import 'package:khmer_word_mahjong/app/data/sample/sample_data.dart';
 import 'package:khmer_word_mahjong/app/game/progress.dart';
 import 'package:khmer_word_mahjong/app/service/auth_service.dart';
@@ -86,7 +87,7 @@ void main() {
       final store = MemoryStore();
       var app = await openApp(store);
       app.progress.recordRound(
-        wordIds: [sampleWords[0].id, sampleWords[1].id],
+        wordIds: [bundledWords[0].id, bundledWords[1].id],
         won: true,
         level: 1,
         stars: 2,
@@ -109,7 +110,7 @@ void main() {
       app.auth.logIn('dara@email.com');
       expect(app.progress.progress.value.totalStars, 0, reason: 'new user');
       app.progress.recordRound(
-        wordIds: [sampleWords[0].id],
+        wordIds: [bundledWords[0].id],
         won: true,
         level: 1,
         stars: 3,
@@ -155,7 +156,7 @@ void main() {
       final store = MemoryStore();
       var app = await openApp(store);
       app.progress.recordRound(
-        wordIds: [sampleWords[0].id],
+        wordIds: [bundledWords[0].id],
         won: true,
         level: 1,
         stars: 1,

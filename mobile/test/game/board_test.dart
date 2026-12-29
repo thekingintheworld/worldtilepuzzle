@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:khmer_word_mahjong/app/data/content/layouts.dart';
 import 'package:khmer_word_mahjong/app/game/board.dart';
 import 'package:khmer_word_mahjong/app/game/dictionary.dart';
 import 'package:khmer_word_mahjong/app/game/models.dart';
@@ -17,8 +18,11 @@ void main() {
     final t1 = tiles[id1], t2 = tiles[id2];
     expect(isPickable(t1, tiles), isTrue, reason: '$t1 should be pickable');
     expect(isPickable(t2, tiles), isTrue, reason: '$t2 should be pickable');
-    expect(dict.findWord(t1.face, t2.face), isNotNull,
-        reason: '${t1.face} + ${t2.face} should be a word');
+    expect(
+      dict.findWord(t1.face, t2.face),
+      isNotNull,
+      reason: '${t1.face} + ${t2.face} should be a word',
+    );
     t1.removed = true;
     t2.removed = true;
   }
@@ -114,8 +118,15 @@ void main() {
       );
       expect(layout.slots, hasLength(12));
       expect(layout.pairs, 6);
-      expect(layout.slots.where((s) => s.z == 1),
-          containsAll(const [Slot(2, 0, 1), Slot(4, 0, 1), Slot(2, 2, 1), Slot(4, 2, 1)]));
+      expect(
+        layout.slots.where((s) => s.z == 1),
+        containsAll(const [
+          Slot(2, 0, 1),
+          Slot(4, 0, 1),
+          Slot(2, 2, 1),
+          Slot(4, 2, 1),
+        ]),
+      );
     });
 
     test('no two slots in the same place', () {
@@ -124,6 +135,38 @@ void main() {
         Block(cols: 4, rows: 2, z: 1, offsetX: 1, offsetY: 1),
       ]);
       expect(slots.toSet(), hasLength(slots.length));
+    });
+  });
+
+  group('canClearShape', () {
+    test('2 tiles side by side can be cleared', () {
+      expect(canClearShape(const [Slot(0, 0, 0), Slot(4, 0, 0)]), isTrue);
+    });
+
+    test('2 tiles stacked on each other can never be cleared', () {
+      expect(canClearShape(const [Slot(0, 0, 0), Slot(0, 0, 1)]), isFalse);
+    });
+
+    test('a stack of 2 is fine while other tiles are left to pair with', () {
+      expect(
+        canClearShape(const [
+          Slot(0, 0, 0),
+          Slot(0, 0, 1),
+          Slot(4, 0, 0),
+          Slot(8, 0, 0),
+        ]),
+        isTrue,
+      );
+    });
+
+    test('an odd number of tiles can never be cleared', () {
+      expect(canClearShape(const [Slot(0, 0, 0)]), isFalse);
+    });
+
+    test('every layout can be cleared', () {
+      for (final layout in allLayouts) {
+        expect(canClearShape(layout.slots), isTrue, reason: layout.id);
+      }
     });
   });
 }
