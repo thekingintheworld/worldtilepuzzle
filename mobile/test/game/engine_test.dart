@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:khmer_word_mahjong/app/data/content/words.dart';
 import 'package:khmer_word_mahjong/app/data/content/layouts.dart';
 import 'package:khmer_word_mahjong/app/data/content/levels.dart';
-import 'package:khmer_word_mahjong/app/data/sample/sample_data.dart';
 import 'package:khmer_word_mahjong/app/game/dictionary.dart';
 import 'package:khmer_word_mahjong/app/game/engine.dart';
 import 'package:khmer_word_mahjong/app/game/game_factory.dart';
@@ -328,13 +328,13 @@ void main() {
   });
 
   group('game factory', () {
-    final all = Dictionary(sampleWords);
+    final all = Dictionary(bundledWords);
 
     test('every level can start with the sample words', () {
       for (final level in bundledLevels) {
         final g = startLevel(
           level,
-          allWords: sampleWords,
+          allWords: bundledWords,
           dictionary: all,
           rng: Rng(level.level),
         );
@@ -350,10 +350,10 @@ void main() {
 
     test('the daily board is the same all day', () {
       final day = DateTime(2026, 12, 26);
-      final g1 = startDaily(day, allWords: sampleWords, dictionary: all);
+      final g1 = startDaily(day, allWords: bundledWords, dictionary: all);
       final g2 = startDaily(
         day.add(const Duration(hours: 5)),
-        allWords: sampleWords,
+        allWords: bundledWords,
         dictionary: all,
       );
       expect(g1.tiles.map((t) => t.face), g2.tiles.map((t) => t.face));
@@ -362,10 +362,10 @@ void main() {
     });
 
     test('quick play uses the learned words', () {
-      final learned = sampleWords.take(3).toList();
+      final learned = bundledWords.take(3).toList();
       final g = startQuickPlay(
         learned: learned,
-        allWords: sampleWords,
+        allWords: bundledWords,
         dictionary: all,
         rng: Rng(1),
       );
@@ -379,7 +379,7 @@ void main() {
       for (final level in bundledLevels) {
         final g = startLevel(
           level,
-          allWords: sampleWords,
+          allWords: bundledWords,
           dictionary: all,
           rng: Rng(100 + level.level),
         )..shufflesLeft = 1000;
@@ -393,6 +393,36 @@ void main() {
         }
         expect(g.status, GameStatus.won, reason: 'level ${level.level}');
       }
+    });
+  });
+
+  group('board shape', () {
+    // T1 sits on top of T0. Taking T2 + T3 (ភា + សា) first would leave
+    // T0 + T1 stacked: the pieces make សាលា, but T0 could never open.
+    List<Tile> stackedBoard() => [
+      Tile(id: 0, slot: const Slot(0, 0, 0), face: 'សា'),
+      Tile(id: 1, slot: const Slot(0, 0, 1), face: 'លា'),
+      Tile(id: 2, slot: const Slot(4, 0, 0), face: 'ភា'),
+      Tile(id: 3, slot: const Slot(8, 0, 0), face: 'សា'),
+    ];
+
+    test('a match that would leave 2 stacked tiles is refused', () {
+      final g = engineFor(stackedBoard());
+      g.tap(2, t0);
+      expect(g.tap(3, t0), TapResult.neededElsewhere);
+      expect(g.tiles.where((t) => t.removed), isEmpty);
+    });
+
+    test('hints only offer moves that keep the board finishable', () {
+      final g = engineFor(stackedBoard());
+      expect(g.possibleMoves().map((m) => {m.a, m.b}), [
+        {1, 3},
+      ]);
+      g.tap(1, t0);
+      expect(g.tap(3, t0), TapResult.matched);
+      g.tap(0, t0);
+      expect(g.tap(2, t0), TapResult.matched);
+      expect(g.status, GameStatus.won);
     });
   });
 }

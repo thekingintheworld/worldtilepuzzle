@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:khmer_word_mahjong/app/data/content/words.dart';
 import 'package:khmer_word_mahjong/app/routes/app_pages.dart';
 
 import 'helpers.dart';
@@ -20,7 +21,7 @@ void main() {
       expect(find.text('18 / 36 stars'), findsOneWidget);
       expect(find.text('5-day streak'), findsOneWidget);
       expect(find.text('+50 bonus today'), findsOneWidget);
-      expect(find.text('9 of 12 words'), findsOneWidget);
+      expect(find.text('9 of ${bundledWords.length} words'), findsOneWidget);
       expect(find.text('Stats & badges'), findsOneWidget);
       expect(
         find.text('Playing as guest – log in to save your progress'),

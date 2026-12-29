@@ -523,6 +523,8 @@ WordEntry? _lookup(String first, String second) {
 
 This powers the "needed elsewhere" card (design M7). It ignores positions and asks whether the remaining pieces can be split into dictionary words. It's a small recursive search with a cache, and instant for boards up to about 40 tiles.
 
+**The shape matters too** (`canClearShape` in `game/board.dart`). Pieces that pair up are not enough: if the last 2 tiles are stacked on top of each other, the bottom one never opens and no shuffle can help. So a match is also refused ("needed elsewhere") when the tiles left could not all be removed two open tiles at a time, in any order. Hints use the same check, so a hint never leads into a dead board.
+
 ```dart
 final _cache = <String, List<(String, String)>?>{};
 
@@ -602,7 +604,7 @@ What `tap` does with a second tile:
 ```
 findWord(first, second)?
   no  → mistakes++, combo = 0, time −3 s                  → invalid
-  yes → would the leftovers still pair up?
+  yes → would the leftovers still pair up, and can their shape still be cleared?
           no  →                                           → neededElsewhere
           yes → combo = (within 5 s of last match) ? combo + 1 : 1
                 points = 40 × min(combo, 3) × (gold ? 2 : 1)

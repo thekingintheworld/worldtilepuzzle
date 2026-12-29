@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 
+import 'package:khmer_word_mahjong/app/data/content/words.dart';
 import 'package:khmer_word_mahjong/app/data/sample/sample_data.dart';
 import 'package:khmer_word_mahjong/app/routes/app_pages.dart';
 
@@ -19,8 +20,12 @@ void main() {
     testWidgets('header shows words learned out of all words', (tester) async {
       await openScreen(tester, Routes.vocabulary);
 
-      expect(find.text('My Words – 9 of 12'), findsOneWidget);
-      expect(find.text('75%'), findsOneWidget);
+      expect(
+        find.text('My Words – 9 of ${bundledWords.length}'),
+        findsOneWidget,
+      );
+      final percent = (9 * 100 / bundledWords.length).round();
+      expect(find.text('$percent%'), findsOneWidget);
       expect(wordCards(), findsNWidgets(9));
     });
 
@@ -68,10 +73,11 @@ void main() {
       await tester.pump();
       expect(wordCards(), findsNWidgets(3));
 
-      await tester.tap(find.text('Tier 3'));
+      await tester.tap(find.text('Tier 2'));
       await tester.pump();
-      expect(wordCards(), findsOneWidget);
+      expect(wordCards(), findsNWidgets(2)); // levels 5–8 words
       expect(find.text('វប្បធម៌'), findsOneWidget);
+      expect(find.text('ដើមឈើ'), findsOneWidget);
 
       await tester.tap(find.text('All'));
       await tester.pump();
@@ -98,7 +104,10 @@ void main() {
     ) async {
       await openScreen(tester, Routes.vocabulary);
 
-      expect(find.text('My Words – 0 of 12'), findsOneWidget);
+      expect(
+        find.text('My Words – 0 of ${bundledWords.length}'),
+        findsOneWidget,
+      );
       expect(find.text('0%'), findsOneWidget);
       expect(find.text('Log in to build your word collection'), findsOneWidget);
       expect(find.byType(TextField), findsNothing);
@@ -118,7 +127,7 @@ void main() {
       await tester.tap(find.text('Log in'));
       await tester.pumpAndSettle();
       expect(
-        find.text('My Words – 9 of 12'),
+        find.text('My Words – 9 of ${bundledWords.length}'),
         findsOneWidget,
         reason: 'back on Vocabulary',
       );

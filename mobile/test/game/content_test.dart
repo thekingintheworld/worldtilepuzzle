@@ -1,8 +1,9 @@
-// Checks the bundled content: levels 1–12 and the sample words.
+// Checks the bundled content: levels 1–12 and the word list.
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:khmer_word_mahjong/app/data/content/layouts.dart';
 import 'package:khmer_word_mahjong/app/data/content/levels.dart';
+import 'package:khmer_word_mahjong/app/data/content/words.dart';
 import 'package:khmer_word_mahjong/app/data/sample/sample_data.dart';
 import 'package:khmer_word_mahjong/app/game/dictionary.dart';
 import 'package:khmer_word_mahjong/app/game/models.dart';
@@ -87,13 +88,51 @@ void main() {
     });
   });
 
-  group('sample words', () {
+  group('words', () {
+    final ids = bundledWords.map((w) => w.id).toSet();
+
     test('pass the word checks (pieces join into the word, ids unique)', () {
-      expect(validateWords(sampleWords), isEmpty);
+      expect(validateWords(bundledWords), isEmpty);
+    });
+
+    test('about 200 words, ids w001, w002... in order', () {
+      expect(bundledWords.length, greaterThanOrEqualTo(200));
+      for (var i = 0; i < bundledWords.length; i++) {
+        expect(bundledWords[i].id, 'w${'${i + 1}'.padLeft(3, '0')}');
+      }
+    });
+
+    test('meanings and romanization are filled in', () {
+      for (final w in bundledWords) {
+        expect(w.meaning.trim(), isNotEmpty, reason: w.id);
+        expect(w.roman.trim(), isNotEmpty, reason: w.id);
+      }
+    });
+
+    test('every level has its own words, more than its board needs', () {
+      final used = <String>{};
+      for (final l in bundledLevels) {
+        final pairs = layoutsById[l.layouts.first]!.pairs;
+        expect(l.words.length, greaterThan(pairs), reason: 'level ${l.level}');
+        for (final id in l.words) {
+          expect(ids, contains(id), reason: 'level ${l.level}');
+          expect(used.add(id), isTrue, reason: '$id is in two levels');
+        }
+      }
+      expect(used, ids, reason: 'every word is in a level');
+    });
+
+    test('the tier follows the level group', () {
+      final byId = {for (final w in bundledWords) w.id: w};
+      for (final l in bundledLevels) {
+        final tier = l.group.index + 1;
+        for (final id in l.words) {
+          expect(byId[id]!.tier, tier, reason: '$id in level ${l.level}');
+        }
+      }
     });
 
     test('the demo progress only uses words that exist', () {
-      final ids = sampleWords.map((w) => w.id).toSet();
       final progress = demoProgress(DateTime(2026, 12, 26));
       expect(ids, containsAll(progress.vocabulary.keys));
     });

@@ -28,7 +28,8 @@ enum TapResult {
   /// The two pieces don't make a word (−3 s, combo reset).
   invalid,
 
-  /// A real word, but using it would leave tiles that can't be paired.
+  /// A real word, but using it would leave tiles that can't be paired, or
+  /// a shape that can't be cleared (see canClearShape).
   neededElsewhere,
 
   /// A word! Both tiles are removed.
@@ -281,7 +282,7 @@ class GameEngine {
       _loseTime(wrongPairPenalty.inMilliseconds);
       return TapResult.invalid;
     }
-    if (!_leftoversPairUp(first, tile)) return TapResult.neededElsewhere;
+    if (!_canFinishWithout(first, tile)) return TapResult.neededElsewhere;
 
     combo = nextCombo(
       combo,
@@ -385,7 +386,7 @@ class GameEngine {
     for (var i = 0; i < open.length; i++) {
       for (var j = i + 1; j < open.length; j++) {
         final word = dictionary.findWord(open[i].face, open[j].face);
-        if (word != null && _leftoversPairUp(open[i], open[j])) {
+        if (word != null && _canFinishWithout(open[i], open[j])) {
           moves.add(Move(open[i].id, open[j].id, word));
         }
       }
@@ -393,10 +394,17 @@ class GameEngine {
     return moves;
   }
 
-  bool _leftoversPairUp(Tile a, Tile b) => dictionary.canAllBePaired([
-    for (final t in tiles)
-      if (!t.removed && !identical(t, a) && !identical(t, b)) t.face,
-  ]);
+  /// After removing [a] and [b], can the board still be finished? The
+  /// pieces left must pair into words, and the shape must still be
+  /// clearable, so a shuffle can always rescue a stuck board.
+  bool _canFinishWithout(Tile a, Tile b) {
+    final left = [
+      for (final t in tiles)
+        if (!t.removed && !identical(t, a) && !identical(t, b)) t,
+    ];
+    return dictionary.canAllBePaired([for (final t in left) t.face]) &&
+        canClearShape([for (final t in left) t.slot]);
+  }
 
   void _loseTime(int ms) {
     timeLeftMs -= ms;
