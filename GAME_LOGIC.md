@@ -3,7 +3,7 @@
 Team CoreFive, Institute of Technology of Cambodia
 IT Project Management, I5, Semester 1 (2026–2027)
 Written for task T40, "Identify Game Rules & Features"
-Last updated: 19 December 2026 (Parts 7–12 rewritten for the Flutter app and the 3 roles)
+Last updated: 29 December 2026 (guest progress is now saved on the phone)
 
 ---
 
@@ -25,7 +25,7 @@ Khmer Word Mahjong works the same way with one twist. In normal Mahjong you matc
 - `ប្រ` + `មូល` makes **ប្រមូល** (to collect)
 - `ក` + `◌ាត់` makes **កាត់** (to cut)
 
-We made it for pupils, students and anyone learning Khmer. It's a mobile app. You can play right away as a **guest**, but nothing is kept after you close the app. If you **create an account** (email or phone number), every word you match is saved in your own collection so you can review it later, your stars are kept, and you appear on the leaderboard.
+We made it for pupils, students and anyone learning Khmer. It's a mobile app. You can play right away as a **guest**, and your progress is kept on your phone. If you **create an account** (email or phone number), every word you match is saved in your own collection so you can review it later, your stars are kept, and you appear on the leaderboard.
 
 ---
 
@@ -222,7 +222,7 @@ The project has three apps that talk through one API (`/api`):
 
 | Role | Where | What they can do | What is saved |
 |---|---|---|---|
-| **Guest** | Mobile | Play every unlocked level, Daily Challenge, Quick Play. Can view the leaderboard but is not on it. | Nothing. Progress lives in memory while the app is open, and is gone when the app closes. |
+| **Guest** | Mobile | Play every unlocked level, Daily Challenge, Quick Play. Can view the leaderboard but is not on it. | Everything, on **this phone only** (`shared_preferences`). Kept when the app closes, lost if the app is deleted or the phone changes. |
 | **User** | Mobile | Same as guest, plus appears on the leaderboard. Registers / logs in with **email or phone number** + password (no OTP for now). | Everything (stars, best scores, words, achievements, streak) on the **server**. On the **first** login, the guest progress from that moment is copied into the account. |
 | **Admin** | Admin web | Add / edit / delete words and levels, see players and their progress. | n/a |
 
@@ -254,7 +254,7 @@ mobile/lib/
     service/
       storage_service.dart  already exists (token in secure storage)
       auth_service.dart     current user, role, isGuest, login / register / logout
-      progress_service.dart progress in memory (guest) or synced to the server (user)
+      progress_service.dart progress saved on the phone (everyone), synced to the server (user)
       content_service.dart  loads words + levels from the API, falls back to data/content/
     modules/              one folder per screen: bindings / controllers / views
       splash/  onboarding/  login/  register/  home/  level_select/
@@ -454,7 +454,7 @@ String display(String piece) => startsWithDependent(piece) ? '◌$piece' : piece
 
 ### Player progress
 
-The same shape is used for guests (in memory) and users (on the server):
+The same shape is used for guests (on the phone) and users (on the phone and the server). `PlayerProgress.toJson()` writes it:
 
 ```json
 {
@@ -469,9 +469,9 @@ Total stars, rank, words learned and unlocked levels are **calculated** from thi
 
 | | Guest | User |
 |---|---|---|
-| Where | `ProgressService`, in memory only | Server (`/api/progress`), cached in `ProgressService` |
-| After a level | update memory | update memory, then `POST /api/progress/result` (`level, stars, score, wordIds`). The server keeps the best stars and score. |
-| App closed | lost | loaded again with `GET /api/progress/me` after login |
+| Where | on the phone (`progress:guest`) | Server (`/api/progress`), also saved on the phone (`progress:<contact>`) |
+| After a level | save on the phone | save on the phone, then `POST /api/progress/result` (`level, stars, score, wordIds`). The server keeps the best stars and score. |
+| App closed | loaded again from the phone | loaded from the phone, then `GET /api/progress/me`; keep the best of both |
 | First login | the current guest progress is sent once with `POST /api/progress/import` | n/a |
 
 **Settings are not progress.** Language, music, sounds, vibration, large Khmer text, high contrast and "onboarding seen" are kept on the phone for everyone, guests too (see Part 11).
@@ -715,11 +715,11 @@ flowchart TD
 
 ### Still open
 
-1. **Settings for guests.** Should settings and "onboarding seen" stay on the phone for guests? Suggestion: yes, they're not game progress. Needs a small package (`shared_preferences` or `get_storage`).
+1. ~~**Settings for guests.**~~ Decided (2026-12-29): settings, "onboarding seen" and guest progress are saved on the phone with `shared_preferences`.
 2. **Offline users.** If a user finishes a level with no internet, do we keep the result and send it later, or just lose it? Suggestion: keep a small "pending results" list and send it on the next start.
 3. **Import when the account already has progress.** The import only runs on the **first** login. If a user logs in on a new phone after playing as a guest there, the guest progress is dropped. Is that OK?
 4. **Leaderboard ties.** Stars, then score. If both are equal: who reached it first?
-5. **Daily Challenge for guests.** They can play it, but the streak can't last because nothing is saved. Show "Log in to keep your streak"?
+5. ~~**Daily Challenge for guests.**~~ Solved: guest progress is saved on the phone, so the streak lasts.
 
 Repo setup gaps that affect this work:
 - The backend has no migration setup yet (`data-source.ts`, `migration:run`), and `synchronize` is off. Needed before the `users`, `words`, `levels` and progress tables (SOKET, Sprint 2).

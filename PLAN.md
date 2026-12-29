@@ -55,7 +55,7 @@ Game rules and features are described in [GAME_LOGIC.md](GAME_LOGIC.md). Each ta
 Light week (other school project). Only small setup so everyone can start on 12-21.
 
 - [ ] Clone the repo and run all three apps locally (see README) · 2026-12-14 to 2026-12-20 · SOEURY SREYNO, SOPHAL MENGCHHIV, THOU THEARO, THOUNG SOKET
-- [ ] Update GAME_LOGIC.md Parts 7–12 for Flutter/Dart and the 3 roles (where code lives, guest vs user progress) · 2026-12-14 to 2026-12-20 · SOEUN SEREYVATH
+- [x] Update GAME_LOGIC.md Parts 7–12 for Flutter/Dart and the 3 roles (where code lives, guest vs user progress) · 2026-12-14 to 2026-12-20 · SOEUN SEREYVATH
 
 ## 4. Sprint 2: Core Game (weeks 8–10, 2026-12-21 to 2027-01-08)
 
@@ -65,7 +65,7 @@ Goal: a real, playable game for levels 1–4 (layers, traps, combos, hints, shuf
 
 | Role | Where | Can do |
 |---|---|---|
-| Guest | Mobile | Play without an account. Nothing is saved: progress lives only while the app is open. Can view the leaderboard but is not on it. |
+| Guest | Mobile | Play without an account. Progress is saved on this phone only (lost if the app is deleted). Can view the leaderboard but is not on it. |
 | User | Mobile | Register / log in with **email or phone number** + password. Progress (stars, best scores, words learned) is saved on the server. On the **first** login, the guest progress from that moment is copied into the account. Appears on the leaderboard. |
 | Admin | Admin web | Log in, manage words, levels and users. |
 
@@ -74,7 +74,7 @@ Goal: a real, playable game for levels 1–4 (layers, traps, combos, hints, shuf
 - [x] Board generator (always solvable, seeded random) and scoring (points, combo, stars, missions) + unit tests · 2026-12-27 to 2027-01-01 · SOEUN SEREYVATH
 - [x] M1 Splash screen (Kbach frame, Khmer tiles, gold loading bar, opens Home) + widget tests · 2026-12-26 to 2026-12-27 · SOEUN SEREYVATH
 - [x] Game engine: tap, hint, shuffle, timer, pause, win / no moves / time's up · 2027-01-02 to 2027-01-05 · SOEUN SEREYVATH
-- [ ] Session progress (stars, best score, unlocking, words learned; kept in memory for guests) + Level Select screen · 2027-01-06 to 2027-01-08 · SOEUN SEREYVATH
+- [x] Session progress (stars, best score, unlocking, words learned; saved on the phone, guests too) + Level Select screen · 2027-01-06 to 2027-01-08 · SOEUN SEREYVATH
 
 **Mobile – screens & UI (SOEURY SREYNO)**
 - [ ] Khmer font (Kantumruy Pro), app theme, Tile and Board widgets (layers, open/locked, selected), tested with the 6-tile board from GAME_LOGIC Part 3 · 2026-12-21 to 2026-12-28 · SOEURY SREYNO
@@ -103,8 +103,8 @@ Goal: every feature in GAME_LOGIC.md, all 12 levels, user accounts working on mo
 
 **Mobile**
 - [x] Special tiles (gold, clock, ice) and fog · 2027-01-08 to 2027-01-11 · SOEUN SEREYVATH
-- [ ] Vocabulary screen (learned words, meanings, favourites) + Profile screen (ranks, achievements) · 2027-01-11 to 2027-01-13 · SOEUN SEREYVATH
-- [ ] Daily Challenge + Quick Play · 2027-01-13 to 2027-01-14 · SOEUN SEREYVATH
+- [x] Vocabulary screen (learned words, meanings, favourites) + Profile screen (ranks, achievements) · 2027-01-11 to 2027-01-13 · SOEUN SEREYVATH
+- [x] Daily Challenge + Quick Play · 2027-01-13 to 2027-01-14 · SOEUN SEREYVATH
 - [ ] Missions on level cards + review question on Level Complete · 2027-01-08 to 2027-01-10 · SOEURY SREYNO
 - [x] Settings + How to Play screens · 2027-01-10 to 2027-01-12 · SOEUN SEREYVATH
 - [x] Improve Game UI & User Experience (onboarding, first-time tips for special tiles) · 2027-01-12 to 2027-01-14 · SOEUN SEREYVATH
@@ -170,3 +170,4 @@ Goal: every feature in GAME_LOGIC.md, all 12 levels, user accounts working on mo
 | 2026-12-26 | Ticked the two engine tasks (done in PR #6 and PR #7). Built the M5 Level Select, M11 Vocabulary, M12 Profile and M14 Daily / Quick Play screens with bundled levels 1–12 and sample words + a demo player, plus the shared bottom navigation. Their tasks stay open until the Play buttons and saved progress work. | Teacher asked for the mobile screens first, without waiting for the backend |
 | 2026-12-26 | Game engine done early (`engine.dart`, `game_factory.dart`) with special tiles and fog, so every level 1–12 is playable with the sample words. Play screen, overlays (Pause, Level Complete with review question, No Moves Left, Time's Up) and Home moved from SOEURY SREYNO to SOEUN SEREYVATH and are done; SOEURY SREYNO keeps the font + theme task. Also built the M2 How to Play and M3 Login / Register screens (UI only, no backend yet): the token, secure storage and API parts of THOUNG SOKET's task and the first-time tips of SOEURY SREYNO's task are still open. Finished rounds are recorded in memory (saving on the phone is still the Session progress task). | Teacher asked for all mobile screens and gameplay to work for the demo; teammates had not started yet |
 | 2026-12-26 | Built the last 3 mobile screens: M13 Leaderboard (sample players until THOUNG SOKET's leaderboard endpoint), M15 Settings (kept in memory) and M16 How to Play + first-time special tile tips in the game. Moved those tasks from SOEURY SREYNO and THOU THEARO to SOEUN SEREYVATH. All 16 mobile screens are now built. | Teacher asked for every screen to work for the client demo |
+| 2026-12-29 | Session progress done: stars, best scores, words, favourites, daily streak, settings, seen tips and who is logged in are saved on the phone (`shared_preferences`), for guests too. Also ticked GAME_LOGIC.md Parts 7–12 (done 12-19), Vocabulary + Profile and Daily + Quick Play (built 12-26, now playable and saved). Users still get server saving later (THOUNG SOKET). | Team decided players must not lose their progress when the app closes |

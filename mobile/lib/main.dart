@@ -4,9 +4,10 @@ import 'package:get/get.dart';
 import 'app/dependency_injection.dart';
 import 'app/routes/app_pages.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  DependencyInjection.init();
+  // Loads the saved progress and settings from the phone first.
+  await DependencyInjection.init();
   runApp(const KhmerWordMahjongApp());
 }
 

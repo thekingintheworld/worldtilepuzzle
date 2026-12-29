@@ -82,7 +82,7 @@ class LoginView extends GetView<LoginController> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Guest progress is not saved',
+                        'Guest progress is saved on this phone only',
                         style: AppText.labelSm.copyWith(
                           color: AppColors.onSurfaceVariant,
                         ),

@@ -60,7 +60,9 @@ class SettingsView extends GetView<SettingsController> {
                     _Section('Account', [
                       _Item(
                         title: c.player?.name ?? 'Guest',
-                        subtitle: c.player?.contact ?? 'Progress is not saved',
+                        subtitle:
+                            c.player?.contact ??
+                            'Progress saved on this phone only',
                         trailing: c.isGuest
                             ? const Pill(text: 'Not signed in')
                             : const Pill.gold(text: 'Signed in'),

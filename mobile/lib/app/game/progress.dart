@@ -2,7 +2,8 @@
 // unlocking, the current level, words learned, daily streak.
 // See GAME_LOGIC.md Part 6 (unlocking) and Part 8 (player progress).
 //
-// Plain Dart, no Flutter. Saving it (phone / server) is ProgressService's job.
+// Plain Dart, no Flutter. toJson / fromJson give the saved form; writing it
+// to the phone (and later the server) is ProgressService's job.
 
 import 'models.dart';
 
@@ -12,6 +13,13 @@ class LevelProgress {
   final int bestScore;
 
   const LevelProgress({required this.stars, required this.bestScore});
+
+  Map<String, Object?> toJson() => {'stars': stars, 'bestScore': bestScore};
+
+  factory LevelProgress.fromJson(Map<String, dynamic> json) => LevelProgress(
+    stars: json['stars'] as int? ?? 0,
+    bestScore: json['bestScore'] as int? ?? 0,
+  );
 }
 
 /// One word in the player's vocabulary.
@@ -31,6 +39,18 @@ class WordProgress {
     timesMatched: timesMatched,
     favourite: favourite ?? this.favourite,
   );
+
+  Map<String, Object?> toJson() => {
+    'firstFound': firstFound.toIso8601String(),
+    'timesMatched': timesMatched,
+    'favourite': favourite,
+  };
+
+  factory WordProgress.fromJson(Map<String, dynamic> json) => WordProgress(
+    firstFound: DateTime.parse(json['firstFound'] as String),
+    timesMatched: json['timesMatched'] as int? ?? 1,
+    favourite: json['favourite'] as bool? ?? false,
+  );
 }
 
 class DailyProgress {
@@ -42,6 +62,21 @@ class DailyProgress {
   final int bestScore;
 
   const DailyProgress({this.lastPlayed, this.streak = 0, this.bestScore = 0});
+
+  Map<String, Object?> toJson() => {
+    'lastPlayed': lastPlayed?.toIso8601String(),
+    'streak': streak,
+    'bestScore': bestScore,
+  };
+
+  factory DailyProgress.fromJson(Map<String, dynamic> json) {
+    final last = json['lastPlayed'] as String?;
+    return DailyProgress(
+      lastPlayed: last == null ? null : DateTime.parse(last),
+      streak: json['streak'] as int? ?? 0,
+      bestScore: json['bestScore'] as int? ?? 0,
+    );
+  }
 }
 
 /// Same shape for guests and users (GAME_LOGIC.md Part 8). Totals, rank and
@@ -70,6 +105,45 @@ class PlayerProgress {
   });
 
   static const empty = PlayerProgress();
+
+  /// The saved form (on the phone now, the same shape for the server later).
+  /// Map keys must be text in JSON, so level numbers become '1', '2'...
+  Map<String, Object?> toJson() => {
+    'version': 1,
+    'levels': {for (final e in levels.entries) '${e.key}': e.value.toJson()},
+    'vocabulary': {for (final e in vocabulary.entries) e.key: e.value.toJson()},
+    'achievements': {
+      for (final e in achievements.entries) e.key: e.value.toIso8601String(),
+    },
+    'daily': daily.toJson(),
+    'bestCombo': bestCombo,
+  };
+
+  /// Reads what [toJson] wrote. Missing parts are left empty.
+  factory PlayerProgress.fromJson(Map<String, dynamic> json) {
+    Map<String, dynamic> part(String key) =>
+        (json[key] as Map?)?.cast<String, dynamic>() ?? const {};
+    return PlayerProgress(
+      levels: {
+        for (final e in part('levels').entries)
+          int.parse(e.key): LevelProgress.fromJson(
+            (e.value as Map).cast<String, dynamic>(),
+          ),
+      },
+      vocabulary: {
+        for (final e in part('vocabulary').entries)
+          e.key: WordProgress.fromJson(
+            (e.value as Map).cast<String, dynamic>(),
+          ),
+      },
+      achievements: {
+        for (final e in part('achievements').entries)
+          e.key: DateTime.parse(e.value as String),
+      },
+      daily: DailyProgress.fromJson(part('daily')),
+      bestCombo: json['bestCombo'] as int? ?? 0,
+    );
+  }
 
   int starsOf(int level) => levels[level]?.stars ?? 0;
 
