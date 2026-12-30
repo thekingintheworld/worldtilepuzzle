@@ -90,7 +90,41 @@ Run the safe seed entry point with:
 npm run seed
 ```
 
-There is no seed data yet. The command only connects to the database and reports that no seed data is configured. Auth, words, and levels tasks can add their seed data later.
+Before running it, provide `ADMIN_CONTACT` and `ADMIN_PASSWORD` in your local environment. Do not commit these values or print them in logs.
+
+The seed creates one admin account only when that contact does not already exist. If the account exists, it makes no changes. It never overwrites a password or role.
+
+## Authentication
+
+Authentication uses these environment variables:
+
+- `JWT_SECRET` — a strong secret used to sign access tokens
+- `ADMIN_CONTACT` — the initial admin email or phone number for the seed command
+- `ADMIN_PASSWORD` — the initial admin password for the seed command
+
+Register a normal user:
+
+```bash
+curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"contact":"<email-or-phone>","password":"<password>","confirmPassword":"<password>"}'
+```
+
+Log in:
+
+```bash
+curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"contact":"<email-or-phone>","password":"<password>"}'
+```
+
+The response contains an `accessToken` and safe user information. Send the token on protected requests:
+
+```text
+Authorization: Bearer <accessToken>
+```
+
+`GET /api/auth/me` requires a valid token. `GET /api/auth/admin-check` requires a valid token for an admin account. Access tokens expire after 15 minutes.
 
 ## Deployment
 
